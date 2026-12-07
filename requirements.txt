@@ -1,10 +1,19 @@
-pandas
-numpy
-scikit-learn
-matplotlib
-ydata-profiling
-setuptools<81
-jupyter
-ipykernel
-jupytext
-black
+# Data and SQL
+pandas==2.3.3
+numpy==2.3.5
+pyarrow==26.0.1
+duckdb==2.0.1
+
+# Analysis, visualisation and profiling
+scikit-learn==1.9.1
+matplotlib==3.10.0
+ydata-profiling==4.18.4
+
+# Notebook tools
+jupyter==1.1.1
+ipykernel==7.4.0
+jupytext==1.19.6
+
+# Formatting and packaging
+black==26.10.1
+setuptools==80.10.2

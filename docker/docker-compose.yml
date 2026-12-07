@@ -1,4 +1,4 @@
-name: dkr_py_template
+name: dkr_py_avd
 
 services:
   py_service:

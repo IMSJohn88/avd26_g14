@@ -1,8 +1,10 @@
 {
-  "name": "dev container template",
+  "name": "dkr_py_avd",
   "dockerComposeFile": "../docker/docker-compose.yml",
   "service": "py_service",
   "workspaceFolder": "/workspace",
+
+  "postCreateCommand": "mkdir -p \"$HOME/.codex\" && chmod 700 \"$HOME/.codex\"",
 
   "customizations": {
     "vscode": {
@@ -10,7 +12,8 @@
         "ms-python.python",
         "ms-python.vscode-pylance",
         "ms-toolsai.jupyter",
-        "ms-python.black-formatter"
+        "ms-python.black-formatter",
+        "openai.chatgpt"
       ]
     }
   }

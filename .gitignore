@@ -216,3 +216,58 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+# Local agent instructions
+/AGENTS.md
+
+# University materials and local dataset layers
+/_01_references/
+/_02_data/_01_raw/*
+!/_02_data/_01_raw/.gitkeep
+/_00_data/_01_raw/*
+!/_00_data/_01_raw/.gitkeep
+/_02_data/_02_processed/fogos_processed.parquet
+/_02_data/_02_processed/fogos.parquet
+
+# BI dataset stays local until reviewed and explicitly approved
+/_02_data/_03_bi/fogos.parquet
+
+# Local profiling reports and temporary generation directories
+/_05_analysis/_00_data_profiling.html
+/_05_analysis/tmp*/
+/_02_data/_02_processed/tmp*/
+/_02_data/_03_bi/tmp*/
+/.tmp/
+*.tmp
+*.swp
+
+# Credentials and local environment overrides
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+.netrc
+_netrc
+*.key
+*.pem
+*.p12
+*.pfx
+/credentials.json
+/secrets.toml
+/.aws/
+/.ssh/
+/.gnupg/
+/.codex/auth.json
+/.codex/history.jsonl
+/.codex/sessions/
+/.codex/archived_sessions/
+
+# Machine-specific settings
+/.vscode/*.local.json
+/.devcontainer/*.local.json
+/.idea/workspace.xml
+/docker/docker-compose.override.yml
+/docker/docker-compose.override.yaml
+.DS_Store
+Thumbs.db
