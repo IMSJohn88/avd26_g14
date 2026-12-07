@@ -1,0 +1,17 @@
+{
+  "name": "dev container template",
+  "dockerComposeFile": "../docker/docker-compose.yml",
+  "service": "py_service",
+  "workspaceFolder": "/workspace",
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "ms-toolsai.jupyter",
+        "ms-python.black-formatter"
+      ]
+    }
+  }
+}

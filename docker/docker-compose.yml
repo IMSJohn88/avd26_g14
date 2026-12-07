@@ -1,0 +1,14 @@
+name: dkr_py_template
+
+services:
+  py_service:
+    build:
+      context: ..
+      dockerfile: docker/dockerfile
+
+    volumes:
+      - ..:/workspace
+
+    working_dir: /workspace
+
+    command: sleep infinity

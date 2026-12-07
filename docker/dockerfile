@@ -1,0 +1,15 @@
+FROM python:3.13-slim-bookworm
+
+# System dependencies
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+        git && \
+    rm -rf /var/lib/apt/lists/*
+
+ENV PYTHONUNBUFFERED=1
+
+COPY requirements.txt .
+# Python / data science / notebook dependencies
+RUN pip install --no-cache-dir -r requirements.txt
+
+WORKDIR /workspace
