@@ -224,6 +224,8 @@ __marimo__/
 # University materials and local dataset layers
 /_01_references/
 /PBI_CLASS/
+/_02_data/**
+!/_02_data/_01_raw/
 /_02_data/_01_raw/*
 !/_02_data/_01_raw/.gitkeep
 /_00_data/_01_raw/*
@@ -231,9 +233,10 @@ __marimo__/
 /_02_data/_02_processed/fogos_processed.parquet
 /_02_data/_02_processed/fogos.parquet
 
-# BI datasets stay local until reviewed and explicitly approved
+# The approved report Parquet is the only publishable dataset
+!/_02_data/_03_bi/
 /_02_data/_03_bi/fogos.parquet
-/_02_data/_03_bi/fogos_report.parquet
+!/_02_data/_03_bi/fogos_report.parquet
 
 # Power BI Desktop local state
 **/.pbi/cache.abf

@@ -1,6 +1,6 @@
 # TerraGuard Analytics — Power BI source and semantic model
 
-## Local report source
+## Report dataset
 
 Use `_02_data/_03_bi/fogos_report.parquet`, a Zstandard Parquet made by projecting
 ten fields from the existing 53-field analytical file. It retains all 824,488
@@ -35,39 +35,39 @@ a file with the same SHA-256 digest. [Preparation notebook](../_03_notebooks/_00
 
 ## Initial build in Power BI Desktop
 
-The Linux development environment could generate and query the Parquet.
-There was no TerraGuard PBIP in `_06_reports/` and no available Desktop
-runtime. The model below is prepared for the Desktop-created project.
+After the approved report Parquet is published to the public repository,
+configure the source in Windows Power BI Desktop.
 
-1. On Windows, create a blank Power BI Desktop report. Save as a **Power BI
-   Project** at `_06_reports/TerraGuard_Analytics.pbip` if the installed
-   version supports it. Use the PBIR and TMDL outputs that Desktop generates.
-   If Power BI Project is unavailable, record the Desktop version and stop at
-   that point for review.
-2. In Power Query create the text parameter `ReportParquetPath` with the full
-   host path of the local report Parquet as the current value. Create a blank
-   query named `fact_fires` and use the M below. Apply the query in Import
-   mode and verify Whole Number for year/month, Decimal Number for the five
-   numeric measures or context variables, and Text for district, cause and
-   type. If Desktop fails to infer those types, set the corresponding types
-   explicitly. Preserve nulls and repeated rows.
-3. Save the project in the shared workspace. **Return control once Desktop
-   has saved the PBIP and its Report and SemanticModel directories with the
-   ten-field import applied.** The next step is to inspect the generated
-   definitions, apply the prepared calculations and reconcile DAX in Desktop.
+1. Open the existing project at
+   `_06_reports/TerraGuard_Analytics/TerraGuard_Analytics.pbip`.
+2. In Power Query create the text parameter `ReportParquetURL` and set its
+   current value to the URL below. Create a blank query named `fact_fires`
+   and use the M definition below.
+3. For `raw.githubusercontent.com`, set authentication to **Anonymous**
+   and privacy level to **Public**. Apply the query in **Import** mode.
+4. Refresh in Desktop and verify **824,488 rows and 10 columns**. Check
+   Whole Number for year/month, Decimal Number for the five numeric
+   measures or context variables, and Text for district, cause and type.
+   Preserve nulls and repeated rows. Save the PBIP after the refresh passes.
+
+```text
+https://raw.githubusercontent.com/IMSJohn88/avd26_g14/main/_02_data/_03_bi/fogos_report.parquet
+```
 
 ```powerquery
 let
-    Source = Parquet.Document(File.Contents(ReportParquetPath))
+    Source = Parquet.Document(
+        Binary.Buffer(
+            Web.Contents(ReportParquetURL)
+        )
+    )
 in
     Source
 ```
 
-The parameter value is a temporary local setting in the model definition.
-Before any public release, replace the local path with a neutral value and
-document how to configure it. Keep Desktop cache and local settings out of
-source control, and review the model's expressions and saved queries for
-paths. Test refresh with a new copy. No public source URL is configured.
+The URL parameter keeps the project portable. `Binary.Buffer` supplies the
+downloaded binary to the Parquet reader. Remote connectivity remains
+unverified until the post-publication Power BI Desktop refresh.
 [Power BI projects](https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-overview) ·
 [Parquet connector](https://learn.microsoft.com/en-us/power-query/connectors/parquet)
 
@@ -504,28 +504,28 @@ Keep the period, subgroup and weather contexts fixed. Page-wide slicers or
 cross-highlighting can change the cohorts. The executive page and its native
 visual tests belong to Phase 4B and later review.
 
-## Publication and remaining decisions
+## Publication and validation
 
 The ten-field extract omits record identifiers, coordinates, exact timestamps,
 municipality and parish, fire stations, operational response, concurrent
 fires, and unused environmental and linkage variables. Year, month, district,
 exact area and weather, and cause can still be combined to link distinctive
 events to public source records. At 11.71 MiB the file is below the regular
-GitHub limit of 100 MiB (104,857,600 bytes). File size makes distribution
-practical. The contents, disclosure risk and distribution route still require
-approval, and remote Power Query compatibility remains untested.
+GitHub limit of 100 MiB (104,857,600 bytes). The ten-field report Parquet
+has been reviewed and approved for public distribution. It is the only
+dataset eligible for staging under the current ignore rules.
 
 Credit the Portuguese Rural Fire Database v3, released 8 November 2026 by
 Rui Lopes Almeida, Sofia Cerasoli and Abílio Pacheco Pereira, with core data
 from ICNF/SGIF. Alongside the source link and CC BY 4.0 licence, record the
 project's renaming, typing, blank normalisation, NUTS II spelling correction
 and the analytical and ten-field report projections. No additional inputs
-were joined. Keep the report Parquet ignored pending approval.
+were joined.
 [PRFD v3 release](https://doi.org/10.5281/zenodo.24064308) ·
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) ·
 [GitHub file size limits](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github)
 
-The remaining Phase 4A check is a Windows Desktop import with the saved PBIP,
-followed by DAX reconciliation and a clean local refresh. Review paths and
-cache exclusions before sharing any model sources. Public connectivity and
-publication are separate user decisions.
+After publication, verify the GitHub import and refresh in the existing
+Desktop project, then reconcile the prepared DAX. Check that the project uses
+`ReportParquetURL` for its source and that local caches and settings stay
+outside version control.

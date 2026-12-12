@@ -1,0 +1,7 @@
+expression Data_URL = "https://raw.githubusercontent.com/IMSJohn88/avd26_g14/main/_02_data/_03_bi/" meta [IsParameterQuery=true, Type="Any", IsParameterQueryRequired=true]
+	lineageTag: 2f43016c-086c-4948-9390-166e3a2241b1
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
