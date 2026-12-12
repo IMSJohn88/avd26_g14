@@ -9,9 +9,13 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 1
 
-annotation PBI_ProTooling = ["DevMode"]
+annotation PBI_ProTooling = ["DevMode","DaxQueryView_Desktop"]
 
-annotation PBI_QueryOrder = ["Data_URL"]
+annotation PBI_QueryOrder = ["Data_URL","fact_fires"]
+
+ref table fact_fires
+ref table 'Comparison Period'
+ref table 'Q2 Districts'
 
 ref cultureInfo en-US
 

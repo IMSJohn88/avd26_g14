@@ -1,0 +1,16 @@
+/// Source-derived ranking population shared across all three scenarios.
+table 'Q2 Districts'
+	lineageTag: c2dc69fb-caf0-4115-b2e9-b17958fd8438
+
+	/// District of ignition used in Q2 visuals and national ranking.
+	column District
+		dataType: string
+		lineageTag: e828ac21-d2a6-4126-beaa-fc3d26029e68
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [District]
+
+	partition 'Q2 Districts' = calculated
+		mode: import
+		source = SELECTCOLUMNS ( DISTINCT ( fact_fires[distrito] ), "District", fact_fires[distrito] )
+

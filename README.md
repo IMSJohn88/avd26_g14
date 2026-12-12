@@ -44,12 +44,17 @@ Git-ignored. The report Parquet is the approved dataset for publication.
 
 ## Connect Power BI to GitHub
 
-After publication, set the Power Query text parameter `ReportParquetURL` to
-the [raw GitHub report Parquet](https://raw.githubusercontent.com/IMSJohn88/avd26_g14/main/_02_data/_03_bi/fogos_report.parquet). Use Anonymous authentication,
-Public privacy and Import storage mode. In Power BI Desktop, validate the
-remote refresh and verify that `fact_fires` loads **824,488 rows and 10
-columns**. The report source uses the URL without relying on a local path.
-[Power Query definition and Desktop setup](_09_documentation/_05_powerbi_semantic_model.md#initial-build-in-power-bi-desktop)
+Open the [TerraGuard Power BI project](_06_reports/TerraGuard_Analytics/TerraGuard_Analytics.pbip)
+in Desktop. The existing `fact_fires` Import partition reads
+`fogos_report.parquet` from the `Data_URL` base parameter using
+`Web.Contents` with `RelativePath`. Use Anonymous authentication and Public
+privacy for the GitHub source. Desktop validation of the updated model
+should confirm **824,488 events and 10 imported source fields**, then
+reconcile the measures.
+[Connection details and Desktop validation queries](_09_documentation/_05_powerbi_semantic_model.md#desktop-validation)
+
+The PBIP includes the single **Beyond Fire Counts** executive page.
+[Report layout, bindings and Desktop review checklist](_09_documentation/_06_powerbi_report.md)
 
 ## Report dataset attribution
 
