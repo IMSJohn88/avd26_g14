@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "TerraGuard_Analytics"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "4a2c1bd7-73f6-411d-9f32-37bed8f062bc"
+  }
+}
