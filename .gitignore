@@ -78,6 +78,9 @@ target/
 # Jupyter Notebook
 .ipynb_checkpoints
 
+# Temporary Jupyter kernel IPC sockets
+/_03_notebooks/kernel-ipc-*
+
 # IPython
 profile_default/
 ipython_config.py

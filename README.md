@@ -1,8 +1,43 @@
-# AVD wildfire data project
+# TerraGuard 2030 — Beyond Early Detection
 
 NOVA IMS · Analyzing and Visualizing Data · Fall 2026/2027 · Group 14
 
-The group is redefining the analytical approach.
+TerraGuard is a fictional Portuguese technology startup established in 2020. Its existing service provides autonomous thermal-drone early wildfire detection and monitoring through contracts with municipalities, forest owners’ associations and public-sector partners. The contracts define geographic coverage, monitoring periods and operating schedules.
+
+Founder and CEO Mei Chen is preparing the next investment round. She is reviewing the first strategic cycle and deciding where to improve core detection and which services merit investigation next.
+
+> Fewer fires are not enough. TerraGuard must evolve from detecting fires to prioritising, anticipating and monitoring the conditions and activities associated with the greatest wildfire impact.
+
+## Strategic timeline and scorecard
+
+The prepared 2000–2025 series provides extended historical context. The 2016–2020 period is the historical benchmark. The case places TerraGuard’s founding and initial investor strategy in 2020. It compares the 2021–2025 first cycle with the benchmark and informs the 2026–2030 plan.
+
+The fictional 2020 plan expected a 30% reduction in recorded fire frequency and summed reported burned area in 2021–2025 relative to 2016–2020, with no increase (change ≤0%) in mean reported size among fires above 100 ha. The two 30% targets express a round, ambitious reduction in frequency and environmental impact. The severity guardrail requires that large fires do not become larger on average. These expectations were constructed retrospectively for the academic case. They carry no status as genuine historical commitments, externally validated forecasts or actual company performance targets.
+
+FOGOS records national wildfire outcomes in mainland Portugal. Attributing changes to TerraGuard or assessing its commercial or operational performance would require separate evidence. Against the full historical benchmark, event count fell 41.85%, summed reported area fell 32.53%, and mean size among >100 ha fires rose 20.18%. Two illustrative reductions were met, while the severity guardrail was missed. The [explanatory notebook](_03_notebooks/_03_nb_explanation.ipynb) documents the gaps and the sensitivity of the area result to 2017.
+
+## Story and analytical questions
+
+| Strategic chapter | Strategic question | Objective analytical question | Decision supported |
+| --- | --- | --- | --- |
+| Context | Are we meeting the strategic plan? | **Q1.** How did recorded fire frequency, summed reported burned area and mean size among fires above 100 hectares change from the historical benchmark to the first strategic cycle relative to the illustrative investor expectations? | Retain severity as a central strategic performance indicator. |
+| Tension | What problem remains unresolved? | **Q2.** How did different fire-size categories contribute to recorded event frequency and total reported area across the two strategic periods? | Prioritise events by environmental impact alongside alert volume. |
+| Discovery | Where and under what conditions does the problem persist? | **Q3.** Which districts experienced declining fire frequency but increasing reported area, and which increases persisted after removing each district's peak cycle year? | Review geographical, temporal and environmental priorities for the existing monitoring service. |
+| Strategic opportunity | How should TerraGuard extend its monitoring capabilities? | **Q4.** Which recorded fire causes account for disproportionately high shares of environmental impact across the two strategic periods? | Investigate environmental risk intelligence and preventive surveillance, with scoped evaluation of complementary services. |
+
+## Capability framework and priorities
+
+1. **Optimise the core.** Improve intelligent early detection by reviewing geographic, seasonal and environmental coverage.
+2. **Investigate extensions.** Assess environmental risk intelligence and preventive surveillance for consequential conditions and recorded cause groups.
+3. **Evaluate complementary services.** Scope post-fire thermal monitoring after reported extinction for feasibility or a pilot. Investigate emergency response intelligence during incidents through partner consultation and workflow discovery.
+
+## Analytical status and roadmap
+
+- The [dataset notebook](_03_notebooks/_01_nb_dataset.ipynb) documents source validation, dataset preparation and the eight core metrics.
+- The [exploration notebook](_03_notebooks/_02_nb_exploration.ipynb) preserves the systematic and targeted EDA and derives the four final questions. Exploratory development is complete.
+- The [explanatory notebook](_03_notebooks/_03_nb_explanation.ipynb) records the approved business case, evidence and provisional visual concepts. The next phase will reconcile figures and denominators, prepare Power BI inputs and build the four baselines. Refinement, alternatives, the executive page and submission artefacts follow.
+
+Project development takes place on `terraguard_dev_integration`. See [AGENTS.md](AGENTS.md) for phase approval, Git, methodological and data protection rules.
 
 ## Dataset
 
