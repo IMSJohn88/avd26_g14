@@ -230,13 +230,12 @@ __marimo__/
 !/_02_data/_01_raw/.gitkeep
 /_00_data/_01_raw/*
 !/_00_data/_01_raw/.gitkeep
-/_02_data/_02_processed/fogos_processed.parquet
-/_02_data/_02_processed/fogos.parquet
 
-# The approved report Parquet is the only publishable dataset
+# Keep data layers local and allow empty directory placeholders
+!/_02_data/_02_processed/
+!/_02_data/_02_processed/.gitkeep
 !/_02_data/_03_bi/
-/_02_data/_03_bi/fogos.parquet
-!/_02_data/_03_bi/fogos_report.parquet
+!/_02_data/_03_bi/.gitkeep
 
 # Power BI Desktop local state
 **/.pbi/cache.abf
