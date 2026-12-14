@@ -239,6 +239,7 @@ __marimo__/
 !/_02_data/_02_processed/.gitkeep
 !/_02_data/_03_bi/
 !/_02_data/_03_bi/.gitkeep
+!/_02_data/_03_bi/fact_fires.parquet
 
 # Power BI Desktop local state
 **/.pbi/cache.abf

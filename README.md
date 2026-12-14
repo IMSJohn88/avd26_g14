@@ -35,7 +35,9 @@ FOGOS records national wildfire outcomes in mainland Portugal. Attributing chang
 
 - The [dataset notebook](_03_notebooks/_01_nb_dataset.ipynb) documents source validation, dataset preparation and the eight core metrics.
 - The [exploration notebook](_03_notebooks/_02_nb_exploration.ipynb) preserves the systematic and targeted EDA and derives the four final questions. Exploratory development is complete.
-- The [explanatory notebook](_03_notebooks/_03_nb_explanation.ipynb) records the approved business case, evidence and provisional visual concepts. The next phase will reconcile figures and denominators, prepare Power BI inputs and build the four baselines. Refinement, alternatives, the executive page and submission artefacts follow.
+- The [explanatory notebook](_03_notebooks/_03_nb_explanation.ipynb) records the approved business case, evidence, reproducible Phase 4A export and reconciliation. `_02_data/_03_bi/fact_fires.parquet` is the single 2000–2025 event-level input to Power BI and the only published data export planned for this repository. It is built from `fogos_analysis.parquet`, with the complete Parquet used only for parent linkage. The [BI field dictionary](_09_documentation/BI_FIELD_DICTIONARY.md) documents the projection and measure handoff.
+
+Phase 4B will verify the Power BI import, create reusable measures and build the four baselines. The planned report pages are Baseline, Refined, Alternatives, The Page, Wildfire Explorer and optional Strategic Service Opportunities. The first four are the principal academic deliverables.
 
 Project development takes place on `terraguard_dev_integration`. See [AGENTS.md](AGENTS.md) for phase approval, Git, methodological and data protection rules.
 
@@ -44,6 +46,16 @@ Project development takes place on `terraguard_dev_integration`. See [AGENTS.md]
 The source is the **Portuguese Rural Fire Database (PRFD), 1980–2025**, version 3, by Rui Lopes Almeida, Sofia Cerasoli and Abílio Pacheco Pereira. It draws on mainland Portugal's official rural fire records from the Institute for Nature Conservation and Forests (ICNF). [Zenodo release](https://zenodo.org/records/24064308) · [CC BY 4.0 licence](https://creativecommons.org/licenses/by/4.0/)
 
 Keep the original `FOGOS.csv` and `FOGOS-metadata.csv` in `_02_data/_01_raw/`.
+
+## Power BI data connection
+
+Publish only `_02_data/_03_bi/fact_fires.parquet` as a regular Git file in [IMSJohn88/avd26_g14](https://github.com/IMSJohn88/avd26_g14). The file is prepared for manual publication. After it is available on GitHub, set the Power Query text parameter `pRepositoryURL` to the raw repository URL ending with the published branch, tag or commit and a slash. For publication from the integration branch, use:
+
+```text
+https://raw.githubusercontent.com/IMSJohn88/avd26_g14/terraguard_dev_integration/
+```
+
+Use the repository-relative path `_02_data/_03_bi/fact_fires.parquet` with `Web.Contents` and anonymous access. The [BI field dictionary](_09_documentation/BI_FIELD_DICTIONARY.md#github-connection) contains the Power Query example, refresh checks, full attribution and linkage considerations. The raw source and intermediate Parquet files stay ignored.
 
 ## Development environment
 
