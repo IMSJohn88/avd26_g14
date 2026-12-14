@@ -7,9 +7,25 @@ model Model
 		legacyRedirects
 		returnErrorValuesAsNull
 
-annotation __PBI_TimeIntelligenceEnabled = 1
+queryGroup Parameters
 
-annotation PBI_ProTooling = ["DevMode"]
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup Tables
+
+	annotation PBI_QueryGroupOrder = 1
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode","DaxQueryView_Desktop"]
+
+annotation PBI_QueryOrder = ["pRepositoryURL","fact_fires"]
+
+ref table fact_fires
+ref table _Measures
+ref table _StrategicIndicators
+ref table _SummerSchedules
+ref table _RefinedCauseGroups
 
 ref cultureInfo en-US
 

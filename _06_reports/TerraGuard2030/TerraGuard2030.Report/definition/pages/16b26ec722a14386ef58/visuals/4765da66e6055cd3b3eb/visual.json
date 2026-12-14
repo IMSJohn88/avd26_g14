@@ -1,0 +1,52 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "4765da66e6055cd3b3eb",
+  "position": {
+    "x": 32,
+    "y": 1042,
+    "z": 24000,
+    "height": 30,
+    "width": 1856,
+    "tabOrder": 24000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Source for all charts · FOGOS / Portuguese Rural Fire Database v3 (ICNF/SGIF) · Mainland Portugal",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#2B2B2B",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

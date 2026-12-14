@@ -1,0 +1,51 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "538b7ac17297581d8c51",
+  "position": {
+    "x": 32,
+    "y": 1007,
+    "z": 28000,
+    "height": 31,
+    "width": 916,
+    "tabOrder": 28000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Within recorded events: 0.17% (2/1,167) to 6.29% (56/890). FWI ≥30 was associated with 81.04% of cycle area.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#2B2B2B"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

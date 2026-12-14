@@ -1,0 +1,40 @@
+/// Disconnected scorecard axis and retrospective fictional target inputs.
+table _StrategicIndicators
+	lineageTag: ae8a0742-73ba-4fe6-bf6f-d4ad9ee681a5
+
+	column Indicator
+		dataType: string
+		lineageTag: 6c83ff45-f983-45c5-b573-0c428403a0f5
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Indicator]
+		sortByColumn: IndicatorOrder
+
+	column IndicatorOrder
+		dataType: int64
+		isHidden
+		lineageTag: 9096b6c8-aa99-4b38-a34e-c6311f745085
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [IndicatorOrder]
+
+	column TargetRatio
+		dataType: double
+		isHidden
+		lineageTag: 29010b5a-6bc4-411c-882f-4fe6142c9aa0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [TargetRatio]
+
+	partition _StrategicIndicators = calculated
+		mode: import
+		source =
+				DATATABLE(
+				    "Indicator", STRING, "IndicatorOrder", INTEGER, "TargetRatio", DOUBLE,
+				    {
+				        { "Recorded events", 1, -0.3 },
+				        { "Reported area", 2, -0.3 },
+				        { "Mean large-fire size", 3, 0.0 }
+				    }
+				)
+

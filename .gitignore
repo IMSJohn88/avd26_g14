@@ -221,9 +221,6 @@ __marimo__/
 .streamlit/secrets.toml
 
 
-# Local agent instructions
-/AGENTS.md
-
 # University materials and local dataset layers
 /_01_references/
 /PBI_CLASS/
@@ -283,7 +280,3 @@ _netrc
 /docker/docker-compose.override.yaml
 .DS_Store
 Thumbs.db
-
-
-#CLASS
-/PBI_CLASS/

@@ -1,0 +1,40 @@
+/// Disconnected illustrative June–August local-time schedule options. Each is 1,104 hours per summer.
+table _SummerSchedules
+	lineageTag: 9d83faea-6c39-43af-8c6b-e27ac3deed35
+
+	column Schedule
+		dataType: string
+		lineageTag: dbe0b65f-5a81-4fb4-9bab-988b5f2a3bbb
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Schedule]
+		sortByColumn: StartHour
+
+	column StartHour
+		dataType: int64
+		isHidden
+		lineageTag: 31390e24-2c8f-4c54-85b0-20d6b0791216
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [StartHour]
+
+	column EndHour
+		dataType: int64
+		isHidden
+		lineageTag: 7947a89f-d191-4322-a564-b4cd1dfe19dc
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [EndHour]
+
+	partition _SummerSchedules = calculated
+		mode: import
+		source =
+				DATATABLE(
+				    "Schedule", STRING, "StartHour", INTEGER, "EndHour", INTEGER,
+				    {
+				        { "08:00–20:00", 8, 20 },
+				        { "10:00–22:00", 10, 22 },
+				        { "12:00–24:00", 12, 24 }
+				    }
+				)
+

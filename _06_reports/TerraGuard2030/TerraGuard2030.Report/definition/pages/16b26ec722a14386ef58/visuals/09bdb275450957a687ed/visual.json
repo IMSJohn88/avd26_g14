@@ -1,0 +1,71 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "09bdb275450957a687ed",
+  "position": {
+    "x": 32,
+    "y": 10,
+    "z": 1000,
+    "height": 56,
+    "width": 1856,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "TerraGuard 2030",
+                    "textStyle": {
+                      "fontSize": "22pt",
+                      "color": "#2E8B57",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": " · Baseline analysis",
+                    "textStyle": {
+                      "fontSize": "22pt",
+                      "color": "#2B2B2B",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Mainland Portugal · 2016–2020 reference and 2021–2025 first strategic cycle",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#2B2B2B"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

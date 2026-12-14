@@ -1,0 +1,737 @@
+/// Recorded SGIF events in mainland Portugal, one row per event.
+table fact_fires
+	lineageTag: 200a5e68-e751-41cc-817a-385dc4318731
+
+	/// Distinct SGIF fire-event key, including recorded reignitions.
+	column sgif_event_id
+		dataType: string
+		isHidden
+		lineageTag: d79d93a7-d4bc-497c-b326-245d6d6ef47e
+		summarizeBy: none
+		sourceColumn: sgif_event_id
+
+		annotation SummarizationSetBy = User
+
+	/// UTC alert calendar year.
+	column alert_year
+		dataType: int64
+		formatString: 0
+		lineageTag: cbd8f6d3-c236-49f6-af87-60a2733bd40d
+		summarizeBy: none
+		sourceColumn: alert_year
+
+		annotation SummarizationSetBy = User
+
+	/// UTC alert month, 1–12.
+	column alert_month_utc
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: fa989294-6ccb-401c-9532-275d8d903be3
+		summarizeBy: none
+		sourceColumn: alert_month_utc
+
+		annotation SummarizationSetBy = User
+
+	/// UTC alert hour, 0–23.
+	column alert_hour_utc
+		dataType: int64
+		formatString: 00
+		lineageTag: 9c907f4e-cf98-4837-8c7d-e2bfc45781d1
+		summarizeBy: none
+		sourceColumn: alert_hour_utc
+
+		annotation SummarizationSetBy = User
+
+	/// Recorded fire type.
+	column fire_type
+		dataType: string
+		lineageTag: b8714b85-f9d3-44d9-af80-50af71f2175d
+		summarizeBy: none
+		sourceColumn: fire_type
+
+		annotation SummarizationSetBy = User
+
+	/// Harmonised mainland Portuguese district associated with the event.
+	column district
+		dataType: string
+		lineageTag: 72f549b2-75dc-48da-aae5-25647f31667b
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: district
+
+		annotation SummarizationSetBy = User
+
+	/// Harmonised municipality. Use below district for geographical drill-down.
+	column municipality
+		dataType: string
+		lineageTag: 7f5d6bf1-a16f-4eb7-97b8-b043058d6a66
+		dataCategory: Place
+		summarizeBy: none
+		sourceColumn: municipality
+
+		annotation SummarizationSetBy = User
+
+	/// Reported event area in hectares. Eligible values are nonblank and nonnegative. Reported zeros are retained.
+	column reported_area_ha
+		dataType: double
+		formatString: #,##0.0000
+		lineageTag: d4465811-1075-4bd9-834c-7d8690ce46b3
+		summarizeBy: none
+		sourceColumn: reported_area_ha
+
+		annotation SummarizationSetBy = User
+
+	/// Estimated event area in hectares for area-definition sensitivity checks.
+	column estimated_area_ha
+		dataType: double
+		formatString: #,##0.0000
+		lineageTag: 66c7d478-ec3f-4d49-997e-dfcdd444bfd3
+		summarizeBy: none
+		sourceColumn: estimated_area_ha
+
+		annotation SummarizationSetBy = User
+
+	/// Original reported size code.
+	column source_size_class
+		dataType: string
+		isHidden
+		lineageTag: 3afc84b2-5580-460e-9034-6ae689f43c2c
+		summarizeBy: none
+		sourceColumn: source_size_class
+		sortByColumn: source_size_label_sort
+
+		annotation SummarizationSetBy = User
+
+	/// Recorded cause code. Null, blank and trimmed code 0 are unusable. Exact code 711 identifies recorded reignitions.
+	column cause_code
+		dataType: string
+		isHidden
+		lineageTag: 11da05f5-4691-44f3-8eaf-1da9105bc95e
+		summarizeBy: none
+		sourceColumn: cause_code
+
+		annotation SummarizationSetBy = User
+
+	/// Recorded broad cause type.
+	column cause_type
+		dataType: string
+		lineageTag: e62f746e-10c0-4261-987b-9903a899be11
+		summarizeBy: none
+		sourceColumn: cause_type
+
+		annotation SummarizationSetBy = User
+
+	/// Recorded cause group. Indeterminadas is separate from missing and blank groups.
+	column cause_group
+		dataType: string
+		lineageTag: 41e52028-005d-4268-844e-12c1f098e4f3
+		summarizeBy: none
+		sourceColumn: cause_group
+
+		annotation SummarizationSetBy = User
+
+	/// Recorded alert channel.
+	column alert_source
+		dataType: string
+		lineageTag: 7cb18977-c9c1-4447-8664-a7adfdda46ee
+		summarizeBy: none
+		sourceColumn: alert_source
+
+		annotation SummarizationSetBy = User
+
+	/// Recorded first-intervention interval in minutes. Preserve zero and the 120-minute ceiling.
+	column intervention_minutes
+		dataType: int64
+		formatString: 0
+		lineageTag: d2a7a8b7-a647-409a-b640-8fe8523b76a4
+		summarizeBy: none
+		sourceColumn: intervention_minutes
+
+		annotation SummarizationSetBy = User
+
+	/// Straight-line distance to nearest fire station, m.
+	column station_distance_m
+		dataType: int64
+		formatString: 0
+		lineageTag: fbdfe030-a3c5-4fca-9494-1fe7239d5774
+		summarizeBy: none
+		sourceColumn: station_distance_m
+
+		annotation SummarizationSetBy = User
+
+	/// Recorded active fires in district, count.
+	column simultaneous_fires_district
+		dataType: int64
+		formatString: 0
+		lineageTag: d31e72b7-d225-44ea-96af-d5260fc20d8c
+		summarizeBy: none
+		sourceColumn: simultaneous_fires_district
+
+		annotation SummarizationSetBy = User
+
+	/// Active fires within 5 km in the first 90 minutes, count.
+	column nearby_fires_5km_90min
+		dataType: int64
+		formatString: 0
+		lineageTag: a20ab452-fb36-4c11-a874-36285e3e3ef8
+		summarizeBy: none
+		sourceColumn: nearby_fires_5km_90min
+
+		annotation SummarizationSetBy = User
+
+	/// Reported event duration, hours.
+	column reported_duration_hours
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 78829016-905b-4fe1-bc70-6f7ae388df7f
+		summarizeBy: none
+		sourceColumn: reported_duration_hours
+
+		annotation SummarizationSetBy = User
+
+	/// Corrected or imputed duration, hours.
+	column estimated_duration_hours
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 34d6c18a-39c2-4e14-8927-655cf1b6066f
+		summarizeBy: none
+		sourceColumn: estimated_duration_hours
+
+		annotation SummarizationSetBy = User
+
+	/// Daily Fire Weather Index.
+	column daily_fwi
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 6ce32f8e-00df-403e-85be-e5df841e7f78
+		summarizeBy: none
+		sourceColumn: daily_fwi
+
+		annotation SummarizationSetBy = User
+
+	/// Hourly Fire Weather Index.
+	column hourly_fwi
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: da4e1e72-e192-4bcd-a2bb-5afb4e5cacf9
+		summarizeBy: none
+		sourceColumn: hourly_fwi
+
+		annotation SummarizationSetBy = User
+
+	/// Daily Initial Spread Index.
+	column daily_isi
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 2f52b175-89f4-4bfe-9e45-f2db1973905e
+		summarizeBy: none
+		sourceColumn: daily_isi
+
+		annotation SummarizationSetBy = User
+
+	/// Alert-hour ERA5 air temperature, °C.
+	column temperature_c
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 8c7e9b7c-ec45-4c0e-897c-0ef2fa7e1583
+		summarizeBy: none
+		sourceColumn: temperature_c
+
+		annotation SummarizationSetBy = User
+
+	/// Alert-hour ERA5 relative humidity, %.
+	column relative_humidity_pct
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 760fedd7-521e-4a13-8a19-da1c8137252f
+		summarizeBy: none
+		sourceColumn: relative_humidity_pct
+
+		annotation SummarizationSetBy = User
+
+	/// Alert-hour ERA5 wind speed, km/h.
+	column wind_speed_kmh
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 11e5a4fd-310f-416c-889c-0fd0eda46100
+		summarizeBy: none
+		sourceColumn: wind_speed_kmh
+
+		annotation SummarizationSetBy = User
+
+	/// Alert-hour ERA5 wind direction, degrees.
+	column wind_direction_deg
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: ce48431c-4073-4f4f-ba7c-5718bb920145
+		summarizeBy: none
+		sourceColumn: wind_direction_deg
+
+		annotation SummarizationSetBy = User
+
+	/// ERA5 precipitation, mm.
+	column precipitation_mm
+		dataType: double
+		formatString: #,##0.000
+		lineageTag: 7069c9b8-fb24-4e9c-9bef-d5fa21ce8ea5
+		summarizeBy: none
+		sourceColumn: precipitation_mm
+
+		annotation SummarizationSetBy = User
+
+	/// Structural hazard score. The source sentinel −1 remains separate from valid scores.
+	column structural_hazard
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: d7e91c56-b9f4-4018-bd02-7c35fd91ab34
+		summarizeBy: none
+		sourceColumn: structural_hazard
+
+		annotation SummarizationSetBy = User
+
+	/// Pre-event MODIS vegetation index, unitless.
+	column ndvi
+		dataType: double
+		formatString: #,##0.000
+		lineageTag: 5a309aaa-74e5-424e-8252-df3de93261ba
+		summarizeBy: none
+		sourceColumn: ndvi
+
+		annotation SummarizationSetBy = User
+
+	/// Pre-event MODIS moisture index, unitless.
+	column ndii7
+		dataType: double
+		formatString: #,##0.000
+		lineageTag: 8a4e2528-9bdf-4ffc-b9e0-8595e2886fbf
+		summarizeBy: none
+		sourceColumn: ndii7
+
+		annotation SummarizationSetBy = User
+
+	/// Mean terrain altitude at origin cell, m.
+	column altitude_m
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 68e97ab2-ff84-4a9b-9d33-729e7c7cf4d6
+		summarizeBy: none
+		sourceColumn: altitude_m
+
+		annotation SummarizationSetBy = User
+
+	/// Mean slope at origin cell, %.
+	column slope_pct
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 3535fcd4-eaec-4ee6-907c-d52c12c81798
+		summarizeBy: none
+		sourceColumn: slope_pct
+
+		annotation SummarizationSetBy = User
+
+	/// Terrain ruggedness at origin cell, m.
+	column ruggedness_m
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 0ad158d2-b4d2-4a1d-8432-e0181df751c3
+		summarizeBy: none
+		sourceColumn: ruggedness_m
+
+		annotation SummarizationSetBy = User
+
+	/// Recorded alert time expressed in UTC. Actual ignition time is unavailable.
+	column alert_utc
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn:ss
+		lineageTag: 7d790a9a-672e-4b78-b2ee-97b892f5bf1c
+		summarizeBy: none
+		sourceColumn: alert_utc
+
+		annotation SummarizationSetBy = User
+
+	/// Recorded first intervention in UTC.
+	column first_intervention_utc
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn:ss
+		lineageTag: 471838c2-8bf9-4943-904f-cefda6df1144
+		summarizeBy: none
+		sourceColumn: first_intervention_utc
+
+		annotation SummarizationSetBy = User
+
+	/// Reported end, based on last team departure, in UTC.
+	column reported_end_utc
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn:ss
+		lineageTag: 709d9185-17d0-4afa-b12d-1336fdee95f1
+		summarizeBy: none
+		sourceColumn: reported_end_utc
+
+		annotation SummarizationSetBy = User
+
+	/// 00–05, 06–11, 12–17, 18–23 UTC.
+	column utc_hour_band
+		dataType: string
+		lineageTag: de7d6521-e214-4139-97f3-ab98939e5d58
+		summarizeBy: none
+		sourceColumn: utc_hour_band
+
+		annotation SummarizationSetBy = User
+
+	/// Established daily FWI intervals.
+	column fwi_band
+		dataType: string
+		lineageTag: 9510194f-37c3-472c-b714-815213c98168
+		summarizeBy: none
+		sourceColumn: fwi_band
+		sortByColumn: fwi_band_sort
+
+		annotation SummarizationSetBy = User
+
+	/// Below 0, successive bands through 4–5.
+	column hazard_band
+		dataType: string
+		lineageTag: 0f2fcd1b-7f1e-4145-9102-df963de62abc
+		summarizeBy: none
+		sourceColumn: hazard_band
+		sortByColumn: hazard_band_sort
+
+		annotation SummarizationSetBy = User
+
+	/// Negative, zero, 1–<15, 15–<30, 30–<60, 60–<120, exact 120 and >120 minutes.
+	column intervention_band
+		dataType: string
+		lineageTag: acc21edd-a230-4e8a-b73c-44b56d07d509
+		summarizeBy: none
+		sourceColumn: intervention_band
+		sortByColumn: intervention_band_sort
+
+		annotation SummarizationSetBy = User
+
+	/// Recorded mainland Europe/Lisbon wall-clock alert time, used for local schedules.
+	column alert_local
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn:ss
+		lineageTag: dcfeb9c6-cd83-4864-9241-53bc7aef5a08
+		summarizeBy: none
+		sourceColumn: alert_local
+
+		annotation SummarizationSetBy = User
+
+	/// 2000–2015, 2016–2020 or 2021–2025.
+	column strategic_period
+		dataType: string
+		lineageTag: 97dd89d5-58e8-4801-9c32-dc17f28f3b97
+		summarizeBy: none
+		sourceColumn: strategic_period
+		sortByColumn: strategic_period_sort
+
+		annotation SummarizationSetBy = User
+
+	/// Winter DJF, spring MAM, summer JJA, autumn SON.
+	column season_utc
+		dataType: string
+		lineageTag: f782b135-fdf2-431c-8870-70fc13466df1
+		summarizeBy: none
+		sourceColumn: season_utc
+		sortByColumn: season_utc_sort
+
+		annotation SummarizationSetBy = User
+
+	/// Seven source-size bands, in ha.
+	column source_size_label
+		dataType: string
+		lineageTag: a20a98f2-4d2d-4b03-9e3c-121a1bf2aa4d
+		summarizeBy: none
+		sourceColumn: source_size_label
+		sortByColumn: source_size_label_sort
+
+		annotation SummarizationSetBy = User
+
+	/// ≤100, >100–1,000 and >1,000 ha.
+	column size_band
+		dataType: string
+		lineageTag: e2c27aa1-3b97-4a8b-a6b2-0addf1ba9938
+		summarizeBy: none
+		sourceColumn: size_band
+		sortByColumn: size_band_sort
+
+		annotation SummarizationSetBy = User
+
+	/// True for reported areas strictly above 100 hectares. Blank if reported area is ineligible.
+	column is_large
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: d451fa01-958f-4a00-b246-215c902507c2
+		summarizeBy: none
+		sourceColumn: is_large
+
+		annotation SummarizationSetBy = User
+
+	/// True for reported areas strictly above 1,000 hectares. Blank if reported area is ineligible.
+	column is_extreme
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 8379e765-bd76-41ef-aad0-274e1d4f4900
+		summarizeBy: none
+		sourceColumn: is_extreme
+
+		annotation SummarizationSetBy = User
+
+	/// True if the source cause code is usable under the shared cause-code rules.
+	column has_usable_cause_code
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: d1d4e71b-95d0-4fb2-9510-01efb10e2a15
+		summarizeBy: none
+		sourceColumn: has_usable_cause_code
+
+		annotation SummarizationSetBy = User
+
+	/// True for exact recorded cause code 711. Blank where the cause code is unusable.
+	column is_recorded_reignition
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 16092ed7-cdea-4ff6-b97c-2432f6316cad
+		summarizeBy: none
+		sourceColumn: is_recorded_reignition
+
+		annotation SummarizationSetBy = User
+
+	/// Key supplied by source for a code-711 child.
+	column has_parent_key
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 72ec37ba-6477-43c7-a3cd-241365a84b72
+		summarizeBy: none
+		sourceColumn: has_parent_key
+
+		annotation SummarizationSetBy = User
+
+	/// Matched parent SGIF key.
+	column parent_sgif_id
+		dataType: string
+		isHidden
+		lineageTag: 031a5ee7-ce35-434e-941b-1b5bbaf0a1ce
+		summarizeBy: none
+		sourceColumn: parent_sgif_id
+
+		annotation SummarizationSetBy = User
+
+	/// Exact-key linkage stage.
+	column parent_exact_match
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 86acb653-6e22-4ca1-ae21-e266f4c246fb
+		summarizeBy: none
+		sourceColumn: parent_exact_match
+
+		annotation SummarizationSetBy = User
+
+	/// Chronology and locality stage.
+	column parent_link_valid
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 4c851c1f-9233-43e9-afa6-8db7b3b31ca7
+		summarizeBy: none
+		sourceColumn: parent_link_valid
+
+		annotation SummarizationSetBy = User
+
+	/// Eligible reported-end timing.
+	column parent_end_timing_valid
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: e547a540-1754-4d57-b10b-d0bf8841ff1d
+		summarizeBy: none
+		sourceColumn: parent_end_timing_valid
+
+		annotation SummarizationSetBy = User
+
+	/// Hours from reported parent end to child alert for a validated and timing-eligible parent link.
+	column post_end_gap_hours
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 5d86f25b-9123-4b5b-aff2-c45c0e6adc49
+		summarizeBy: none
+		sourceColumn: post_end_gap_hours
+
+		annotation SummarizationSetBy = User
+
+	/// First timing-eligible observed child alert within each parent and child strategic period.
+	column is_first_timed_alert
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 0fda0495-2474-42d9-9b34-e174f2dc8596
+		summarizeBy: none
+		sourceColumn: is_first_timed_alert
+
+		annotation SummarizationSetBy = User
+
+	/// UTC date of recorded alert. Use with UTC year and month in the calendar hierarchy.
+	column alert_date_utc
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: c49fe788-f3e3-4086-bd28-37ce6e02f246
+		summarizeBy: none
+		sourceColumn: alert_date_utc
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Abbreviated month name.
+	column alert_month_name_utc
+		dataType: string
+		lineageTag: a604f1e6-64a6-4333-8b01-2d4670d063a1
+		summarizeBy: none
+		sourceColumn: alert_month_name_utc
+		sortByColumn: alert_month_utc
+
+		annotation SummarizationSetBy = User
+
+	/// Month 1–12.
+	column alert_month_local
+		dataType: int64
+		formatString: 0
+		lineageTag: 9d583317-dbd4-4c71-b626-36bb930caab0
+		summarizeBy: none
+		sourceColumn: alert_month_local
+
+		annotation SummarizationSetBy = User
+
+	/// Hour 0–23.
+	column alert_hour_local
+		dataType: int64
+		formatString: 00
+		lineageTag: 30142a40-ef46-47c5-8e01-c77a21551392
+		summarizeBy: none
+		sourceColumn: alert_hour_local
+
+		annotation SummarizationSetBy = User
+
+	/// 1–3.
+	column strategic_period_sort
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 00cae0c8-0f5d-4a4b-aa6d-0556b622859d
+		summarizeBy: none
+		sourceColumn: strategic_period_sort
+
+		annotation SummarizationSetBy = User
+
+	/// Winter through autumn, 1–4.
+	column season_utc_sort
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 328d8e0d-7e14-4480-ae85-2327615f0ffd
+		summarizeBy: none
+		sourceColumn: season_utc_sort
+
+		annotation SummarizationSetBy = User
+
+	/// Small to extreme, then missing.
+	column source_size_label_sort
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 958c1625-9e7f-40e7-bac5-2447ace887b8
+		summarizeBy: none
+		sourceColumn: source_size_label_sort
+
+		annotation SummarizationSetBy = User
+
+	/// Small to extreme, then missing.
+	column size_band_sort
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4d9d35a1-8688-46a4-a495-0b5a3dae2135
+		summarizeBy: none
+		sourceColumn: size_band_sort
+
+		annotation SummarizationSetBy = User
+
+	/// Low to high, then missing.
+	column fwi_band_sort
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 152feed4-1514-42bc-816f-2c8e2ca4a593
+		summarizeBy: none
+		sourceColumn: fwi_band_sort
+
+		annotation SummarizationSetBy = User
+
+	/// Below 0 to 4–5, then missing.
+	column hazard_band_sort
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 32f3b3ac-e076-4bbf-b737-1ceb48c435a0
+		summarizeBy: none
+		sourceColumn: hazard_band_sort
+
+		annotation SummarizationSetBy = User
+
+	/// Negative through >120, then missing.
+	column intervention_band_sort
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 45a7dace-46ce-46c3-9ddd-d5fcf5cbe7bd
+		summarizeBy: none
+		sourceColumn: intervention_band_sort
+
+		annotation SummarizationSetBy = User
+
+	/// Mainland Portugal district and municipality drill-down.
+	hierarchy Geography
+		lineageTag: 5e977717-bf63-41bf-b0ea-0b68804fa0f2
+
+		level District
+			lineageTag: 4997e9d4-c823-4ad4-92a5-2fdc1ab8916a
+			column: district
+
+		level Municipality
+			lineageTag: fb439231-8a3d-4cd6-9f37-f66a868af608
+			column: municipality
+
+	/// Calendar of recorded alerts using UTC dates throughout.
+	hierarchy 'UTC Alert Calendar'
+		lineageTag: 3f77408b-908f-4423-b0d1-aacb7b8f486d
+
+		level Year
+			lineageTag: 93996094-c66a-4865-9680-91b778a04ed0
+			column: alert_year
+
+		level Month
+			lineageTag: 3c53bc1d-c4e6-4c60-8bb7-36de12c43a88
+			column: alert_month_name_utc
+
+		level Date
+			lineageTag: 15cb331f-a635-4238-bc75-0f7607e19fdb
+			column: alert_date_utc
+
+	partition fact_fires = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(
+				        Binary.Buffer(
+				            Web.Contents(
+				                pRepositoryURL,
+				                [RelativePath = "_02_data/_03_bi/fact_fires.parquet"]
+				            )
+				        )
+				    )
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

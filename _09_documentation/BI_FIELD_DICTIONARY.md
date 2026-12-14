@@ -1,6 +1,6 @@
 # TerraGuard 2030 · Power BI fact table
 
-`_02_data/_03_bi/fact_fires.parquet` contains one row per distinct SGIF record in mainland Portugal from 2000 to 2025, including recorded reignitions. The workflow reads `fogos_analysis.parquet` and uses the complete `fogos.parquet` only for parent linkage. The [explanatory notebook](../_03_notebooks/_03_nb_explanation.ipynb) builds and validates the export. This is the single export prepared for manual publication in `IMSJohn88/avd26_g14`. Raw and intermediate datasets remain local.
+`_02_data/_03_bi/fact_fires.parquet` contains one row per distinct SGIF record in mainland Portugal from 2000 to 2025, including recorded reignitions. The workflow reads `fogos_analysis.parquet` and uses the complete `fogos.parquet` only for parent linkage. The [explanatory notebook](../_03_notebooks/_03_nb_explanation.ipynb) builds and validates the export. This is the single export published in `IMSJohn88/avd26_g14`. Raw and intermediate datasets remain local.
 
 ## Attribution and linkage
 
@@ -10,26 +10,13 @@ Group 14 adapted the source by selecting the 2000–2025 events and BI fields, r
 
 SGIF keys identify fire records and can be joined to the original public database, including its more precise location data. Exact timestamps, municipalities and validated parent links can make individual incidents and related records easier to locate. The export omits names of people, exact coordinates, the fine-grained location grid and free-text notes. Cause classifications describe recorded events. Treat reports about causes as aggregate findings and keep event and parent identifiers out of default report views.
 
-## GitHub connection
+## Import context
 
-Set `pRepositoryURL` to the raw repository URL through the published branch, tag or commit, with a trailing slash. See the [README](../README.md#power-bi-data-connection) for the integration-branch value. The Power Query source expression to test after manual publication is:
-
-```powerquery
-let
-    Source = Web.Contents(
-        pRepositoryURL,
-        [RelativePath = "_02_data/_03_bi/fact_fires.parquet"]
-    ),
-    FactFires = Parquet.Document(Binary.Buffer(Source))
-in
-    FactFires
-```
-
-Use anonymous access. Verify that the raw URL returns the Parquet binary and that Power BI imports 528,809 rows and reconciles the benchmark totals. GitHub web requests return streamed binaries. Microsoft documents buffering as a workaround for unsupported Parquet locations, with file-size and memory limitations, so test import and refresh with the published file. [Web.Contents reference](https://learn.microsoft.com/en-us/powerquery-m/web-contents) · [Parquet connector limitations](https://learn.microsoft.com/en-us/power-query/connectors/parquet#limitations-and-considerations)
+The published Parquet is the report's sole imported data file. The Power Query source uses `Web.Contents` with the repository-relative path, buffers the binary and passes it to `Parquet.Document`. See the [README connection instructions](../README.md#power-bi-data-connection) and [model checks](POWER_BI_GUIDE.md#validation-scope).
 
 ## Retained source fields
 
-The rows marked UTC conversion express the same source instant as a timezone-free UTC timestamp. Other retained fields keep the source values, types, nulls and text blanks. In the tables, integer widths and decimal precision describe the Parquet as read by DuckDB. Confirm the GitHub-backed Parquet import and benchmark totals in Phase 4B. The Power BI Decimal number type uses floating-point precision, and Fixed decimal number has four fractional digits. Keep the Parquet as the full-precision benchmark. Use explicit measures for hectares and counts and preserve reported zeroes. [Power Query Parquet connector](https://learn.microsoft.com/en-us/power-query/connectors/parquet) · [Power BI data types](https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-data-types)
+The rows marked UTC conversion express the same source instant as a timezone-free UTC timestamp. Other retained fields keep the source values, types, nulls and text blanks. In the tables, integer widths and decimal precision describe the Parquet as read by DuckDB. Use the Power BI guide to reconcile the import after refresh. The Power BI Decimal number type uses floating-point precision, and Fixed decimal number has four fractional digits. Keep the Parquet as the full-precision benchmark. Use explicit measures for hectares and counts and preserve reported zeroes. [Power Query Parquet connector](https://learn.microsoft.com/en-us/power-query/connectors/parquet) · [Power BI data types](https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-data-types)
 
 | BI field | Source | Type | Meaning and unit | Missing-value interpretation | Suggested use |
 | --- | --- | --- | --- | --- | --- |
@@ -122,18 +109,6 @@ The rows marked UTC conversion express the same source instant as a timezone-fre
 | NIncSimul5000, NIncSimul5000_Estimado, NIncSimulDistrito_Estimado, NIncSimul500090_Estimado | Retain the validated district and first-90-minute 5 km workload proxies for the report. Alternative and estimated versions remain available for sensitivity work |
 | gpp_8d, gpp_acum_ms, fapar, lai, evi | NDVI and NDII7 reproduce the selected vegetation findings. Additional MODIS indicators remain available upstream |
 
-## Phase 4B measure handoff
+## Metric definitions
 
-| Measure family | Decisions about filter context |
-| --- | --- |
-| M01–M08 | Distinct-count SGIF keys. Keep eligible zero areas. M02 is unavailable when no usable cause code exists in the current population. Return blank for shares with empty denominators. Follow the [shared definitions](../_08_src/_02_metrics.py) |
-| Strategic period and investor expectations | Keep the full 2016–2020 and 2021–2025 cohorts fixed on the story pages. Average the comparator without 2017 across four years. Scope the severity mean to >100 ha. Store fictional targets in measures or model configuration |
-| Event and reported-area shares | Remove the category axis filter when calculating the total. Keep the agreed period, geography and eligible population. Q2 bars and waffle use the same event and area denominators |
-| District changes and peak-year sensitivity | Preserve district while applying reference and cycle filters. Find the peak from that district’s annual cycle hectares. Compare the remaining four-year annual mean with the full five-year reference mean. Apply the same earliest-year tie rule as the validation |
-| Cause and classification coverage | Include missing and indeterminate groups in Q4 totals. Guard the event-share denominator against filtering on the displayed cause group. Report usable-code coverage separately |
-| Environmental and operational | Report eligible records per stratum. Preserve exposure limits and intervention caveats. Use the local month and hour for June–August schedule alignment, with inclusive start and exclusive end. The fixed shifts each budget 1,104 hours per summer |
-| Reignition and linked timing | Keep code 711, matched links and eligible timing denominators distinct. The earliest-alert flag refers to the fixed child-period cohort. Recompute eligibility and ordering if a later visual intentionally defines first alert in another population. The linked observations give no parent recurrence probability |
-
-The story pages use their agreed analytical populations. Wildfire Explorer can recalculate for selected periods, years, districts, municipalities, seasons, size bands, causes and FWI bands. The same fields support environmental risk intelligence through FWI, hazard and vegetation, preventive surveillance through recorded causes, intelligent early detection through alert geography and timing, emergency response intelligence through intervention and workload, and post-fire thermal monitoring through linked timing.
-
-Planned pages are Baseline, Refined, Alternatives, The Page, Wildfire Explorer and optional Strategic Service Opportunities. The first four are the principal academic deliverables. Phase 4B should verify import and filter behaviour before implementing the baseline visuals.
+The [dataset notebook, §06](../_03_notebooks/_01_nb_dataset.ipynb) defines M01–M08 and their denominators. Use the [Power BI guide](POWER_BI_GUIDE.md#filter-and-denominator-rules) for the fixed-period filters, grouped cause shares, schedule and linkage measures.

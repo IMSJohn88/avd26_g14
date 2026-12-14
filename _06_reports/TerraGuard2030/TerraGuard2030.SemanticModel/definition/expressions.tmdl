@@ -1,0 +1,8 @@
+expression pRepositoryURL = "https://raw.githubusercontent.com/IMSJohn88/avd26_g14/terraguard_dev_integration/" meta [IsParameterQuery=true, Type="Any", IsParameterQueryRequired=true]
+	lineageTag: 0b4553fc-675e-41be-8507-f62ee85f4ddd
+	queryGroup: Parameters
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
