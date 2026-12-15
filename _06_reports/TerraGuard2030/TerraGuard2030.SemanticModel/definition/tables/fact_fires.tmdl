@@ -688,6 +688,92 @@ table fact_fires
 
 		annotation SummarizationSetBy = User
 
+	/// Sort key for the revised two-category reported area axis.
+	column principal_size_sort = SWITCH(TRUE(), ISBLANK([reported_area_ha]) || [reported_area_ha] < 0, 3, [is_large], 2, 1)
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f550a188-8211-5c70-b87d-7a8e602f1365
+		summarizeBy: none
+
+	/// The two principal size bands use the validated upstream above-100-ha flag.
+	column principal_size = SWITCH([principal_size_sort], 1, "≤100 ha", 2, ">100 ha", "Unclassified")
+		dataType: string
+		lineageTag: 10628d46-6cb1-5c69-8cc1-422f274e7d29
+		summarizeBy: none
+		sortByColumn: principal_size_sort
+
+	/// ISO weekday of the recorded UTC alert, with Monday = 1 and Sunday = 7.
+	column alert_weekday_utc = IF(NOT ISBLANK([alert_utc]), WEEKDAY([alert_utc], 2))
+		dataType: int64
+		formatString: 0
+		lineageTag: c9d229a6-f081-5ee3-8f9a-1a333bc73ea7
+		summarizeBy: none
+
+	/// Fixed Baseline categories. Six largest pooled named causes by large-fire area, excluding Indeterminate.
+	column cause_display =
+			VAR Cause = [cause_group]
+			RETURN
+			    IF(
+			        LEN(TRIM(Cause)) = 0,
+			        "Missing classification",
+			        SWITCH(
+			            Cause,
+			            "Incendiarismo - Imputáveis", "Imputable deliberate fires",
+			            "Acidentais - Transportes e Comunicações", "Transport and communications",
+			            "Reacendimentos", "Reignitions",
+			            "Naturais", "Natural causes",
+			            "Queimadas para gestão de pasto para gado", "Pasture burning",
+			            "Uso do fogo - Fumar", "Smoking",
+			            "Indeterminadas", "Indeterminate",
+			            "Other populated causes"
+			        )
+			    )
+		dataType: string
+		lineageTag: 85cef578-ad63-5436-acef-25f5f431ae68
+		summarizeBy: none
+
+	/// Month of the recorded mainland Portugal local alert.
+	column alert_month_name_local = IF(NOT ISBLANK([alert_local]), FORMAT([alert_local], "MMM", "en-US"))
+		dataType: string
+		lineageTag: b7ebfb5d-6d1e-51c5-ba1a-7cae806a0faf
+		summarizeBy: none
+		sortByColumn: alert_month_local
+
+	/// Monday = 1 to Sunday = 7, on the local alert date.
+	column alert_weekday_local_sort = IF(NOT ISBLANK([alert_local]), WEEKDAY([alert_local], 2))
+		dataType: int64
+		isHidden
+		lineageTag: 48800b5b-6f82-5a23-afb7-28d1be3886df
+		summarizeBy: none
+
+	/// Weekday of the recorded mainland Portugal local alert.
+	column alert_weekday_name_local = IF(NOT ISBLANK([alert_local]), FORMAT([alert_local], "ddd", "en-US"))
+		dataType: string
+		lineageTag: 115d7f3e-c526-5aa5-978c-640db224d8a8
+		summarizeBy: none
+		sortByColumn: alert_weekday_local_sort
+
+	/// Lower bound for five-unit daily FWI intervals, with the sparse 70+ tail pooled.
+	column daily_fwi_5_lower = IF(NOT ISBLANK([daily_fwi]) && [daily_fwi] >= 0, MIN(70, 5 * INT([daily_fwi] / 5)))
+		dataType: int64
+		isHidden
+		lineageTag: 276aca6c-2a7e-5e92-9a9b-d2a97a4f0e3a
+		summarizeBy: none
+
+	/// Visible interval boundaries for numerical daily FWI.
+	column daily_fwi_5_interval =
+			VAR LowerEdge = [daily_fwi_5_lower]
+			RETURN
+			    IF(
+			        NOT ISBLANK(LowerEdge),
+			        IF(LowerEdge = 70, "≥70", FORMAT(LowerEdge, "0") & "–<" & FORMAT(LowerEdge + 5, "0"))
+			    )
+		dataType: string
+		lineageTag: ec90364f-daf0-5e07-a954-704de01d0eaf
+		summarizeBy: none
+		sortByColumn: daily_fwi_5_lower
+
 	/// Mainland Portugal district and municipality drill-down.
 	hierarchy Geography
 		lineageTag: 5e977717-bf63-41bf-b0ea-0b68804fa0f2

@@ -1,0 +1,100 @@
+/// Observed first valid linked alert by parent period at seven fixed elapsed times.
+table _LargeParentReignitionCurve
+	lineageTag: 32ddab4a-e64e-5a59-96a8-2f88a2dc4dbe
+
+	column 'Parent period'
+		dataType: string
+		lineageTag: f389fe4c-998b-535d-9eb8-419fa26866b0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Parent period]
+
+	column 'Elapsed hours'
+		dataType: int64
+		lineageTag: bd8163b3-045d-5bca-b73e-88a0baa95370
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Elapsed hours]
+
+	column 'Eligible parents'
+		dataType: int64
+		lineageTag: 44cdeca0-3a7a-5b62-97c9-f86b8d66e6b1
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Eligible parents]
+
+	column 'Affected parents'
+		dataType: int64
+		lineageTag: dce96067-d287-5090-8809-5f8a34654d3c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Affected parents]
+
+	column 'Affected within seven days'
+		dataType: int64
+		lineageTag: 2eb9b892-ef6e-5f37-9c27-ae39e6a3b324
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Affected within seven days]
+
+	partition _LargeParentReignitionCurve = calculated
+		mode: import
+		source =
+				VAR Cutoff = MAX(fact_fires[alert_utc])
+				VAR EligibleParents =
+				    SELECTCOLUMNS(
+				        FILTER(
+				            fact_fires,
+				            fact_fires[strategic_period] IN { "2016–2020", "2021–2025" }
+				                && fact_fires[reported_area_ha] > 100
+				                && fact_fires[has_usable_cause_code] = TRUE()
+				                && fact_fires[is_recorded_reignition] == FALSE()
+				                && LEN(TRIM(fact_fires[sgif_event_id])) > 0
+				                && LEN(TRIM(fact_fires[district])) > 0
+				                && LEN(TRIM(fact_fires[municipality])) > 0
+				                && NOT ISBLANK(fact_fires[alert_utc])
+				                && NOT ISBLANK(fact_fires[reported_end_utc])
+				                && fact_fires[reported_end_utc] >= fact_fires[alert_utc]
+				                && fact_fires[reported_end_utc] + 7 <= Cutoff
+				        ),
+				        "ParentKey", fact_fires[sgif_event_id] & "",
+				        "CohortPeriod", fact_fires[strategic_period]
+				    )
+				VAR FirstAlerts =
+				    SELECTCOLUMNS(
+				        GROUPBY(
+				            FILTER(
+				                fact_fires,
+				                fact_fires[is_recorded_reignition] = TRUE()
+				                    && fact_fires[parent_link_valid] = TRUE()
+				                    && fact_fires[parent_end_timing_valid] = TRUE()
+				                    && fact_fires[post_end_gap_hours] > 0
+				                    && fact_fires[post_end_gap_hours] <= 168
+				            ),
+				            fact_fires[parent_sgif_id],
+				            "FirstGapHours", MINX(CURRENTGROUP(), fact_fires[post_end_gap_hours])
+				        ),
+				        "ParentKey", fact_fires[parent_sgif_id] & "",
+				        "FirstWithinWindow", [FirstGapHours]
+				    )
+				VAR ParentsWithTiming = NATURALLEFTOUTERJOIN(EligibleParents, FirstAlerts)
+				VAR Grid =
+				    CROSSJOIN(
+				        DATATABLE("Parent period", STRING, {{ "2016–2020" }, { "2021–2025" }}),
+				        DATATABLE("Elapsed hours", INTEGER, {{ 0 }, { 6 }, { 12 }, { 24 }, { 48 }, { 72 }, { 168 }})
+				    )
+				RETURN
+				    GENERATE(
+				        Grid,
+				        VAR Period = [Parent period]
+				        VAR Elapsed = [Elapsed hours]
+				        VAR Cohort = FILTER(ParentsWithTiming, [CohortPeriod] = Period)
+				        VAR Affected = FILTER(Cohort, NOT ISBLANK([FirstWithinWindow]))
+				        RETURN
+				            ROW(
+				                "Eligible parents", COALESCE(COUNTROWS(Cohort), 0),
+				                "Affected parents", COALESCE(COUNTROWS(FILTER(Affected, [FirstWithinWindow] <= Elapsed)), 0),
+				                "Affected within seven days", COALESCE(COUNTROWS(Affected), 0)
+				            )
+				    )
+

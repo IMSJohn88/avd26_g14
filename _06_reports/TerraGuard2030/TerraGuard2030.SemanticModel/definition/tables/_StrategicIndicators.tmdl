@@ -32,9 +32,9 @@ table _StrategicIndicators
 				DATATABLE(
 				    "Indicator", STRING, "IndicatorOrder", INTEGER, "TargetRatio", DOUBLE,
 				    {
-				        { "Recorded events", 1, -0.3 },
-				        { "Reported area", 2, -0.3 },
-				        { "Mean large-fire size", 3, 0.0 }
+				        { "Number of fires", 1, -0.3 },
+				        { "Reported burned area", 2, -0.3 },
+				        { "Mean fire size", 3, 0.0 }
 				    }
 				)
 

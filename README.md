@@ -2,20 +2,29 @@
 
 NOVA IMS · Analyzing and Visualizing Data · Fall 2026/2027 · Group 14
 
-TerraGuard is a fictional Portuguese startup founded in 2020. It provides autonomous thermal-drone wildfire detection and monitoring under contracts with municipalities, forest owners’ associations and public-sector partners. The contracts define geographic coverage, monitoring periods and operating schedules. Founder and CEO Mei Chen is preparing the next investment round and deciding where to improve core detection and which services merit feasibility work in 2026–2030.
+TerraGuard is a fictional Portuguese startup founded in 2020. It provides early wildfire detection and monitoring with thermal drones. Founder and CEO Mei Chen is preparing the next investment round. She is assessing the first strategic cycle and deciding where to improve the core service and which capabilities to investigate in 2026–2030.
 
 ## Strategic questions
 
-> Fewer fires are not enough. TerraGuard must evolve from detecting fires to prioritising, anticipating and monitoring the conditions and activities associated with the greatest wildfire impact.
+> Fewer fires are not enough. TerraGuard must focus on high-impact fires and extend its monitoring capabilities across the wildfire lifecycle.
 
-| Chapter | Strategic question |
+| Question | Principal analytical scope |
 | --- | --- |
-| Context | Are we meeting the strategic plan? |
-| Tension | What problem remains unresolved? |
-| Discovery | Where and under what conditions does the problem persist? |
-| Strategic opportunity | How should TerraGuard extend its monitoring capabilities? |
+| Q1. Are we meeting the plan? | Compare national recorded events, reported area and overall mean fire size against fictional targets in both periods. |
+| Q2. What problem remains unresolved? | Compare how fires ≤100 ha and >100 ha contributed to the increase in overall mean fire size. |
+| Q3. Why do large fires occur? | Compare mean size by retrospective recorded cause for fires >100 ha in 2021–2025. |
+| Q4. Where, when and under what conditions do large fires occur? | Compare district, local alert month, weekday and individual hour counts and conditional environmental rates in 2021–2025. |
+| Q5. What happens after large fires? | Track first observed linked reignitions following eligible large non-reignition parents in 2021–2025 with seven days of observation coverage. |
 
-The academic scenario assumes that from 2016–2020 to 2021–2025 recorded events and summed reported area would each fall by 30%, and that mean reported size among fires above 100 ha would stay flat or fall. The observed national changes were −41.85%, −32.53% and +20.18%, respectively. The fictional targets are illustrative. Assessing TerraGuard’s contribution, service effectiveness or financial return would require operational evidence. The [explanatory notebook](_03_notebooks/_03_nb_explanation.ipynb) gives the objective analytical questions, sensitivity checks and capability priorities.
+Use 2016–2020 as the reference, 2021–2025 as the cycle and 2026–2030 for proposed decisions. Large fires exceed 100 reported hectares. The fictional targets are −30% for recorded events and reported area, and 0% for overall mean fire size. Observed national changes were −41.85%, −32.53% and +16.03%. The >100 ha category supplied 90.82% of the increase in overall mean. Historical comparisons and sensitivity checks support Q3–Q5. The records describe national outcomes and cannot establish TerraGuard’s contribution, service effectiveness or financial return.
+
+## Strategic conclusion
+
+1. **Risk Intelligence & Prevention (Q3).** Investigate environmental risk intelligence and targeted preventive surveillance before fires. Recorded causes and severity guide feasibility assessment.
+2. **Optimise Core (Q4).** Review existing detection coverage at fire onset using place, local alert timing and conditions.
+3. **Post-Fire Monitoring (Q5).** Compare the feasibility of 48- and 72-hour thermal monitoring after reported incident end. The fixed cohort has 24 and 30 affected parents by these times among 330 eligible large parents.
+
+The three opportunities connect evidence before, at and after fires. Each calls for feasibility assessment. [Five answers and their evidence](_03_notebooks/_03_nb_explanation.ipynb)
 
 ## Get started
 
@@ -27,35 +36,52 @@ git clone --branch terraguard_dev_integration https://github.com/IMSJohn88/avd26
 
 For the notebooks, start Docker and open the repository in VS Code with the Dev Containers extension. Run **Dev Containers: Reopen in Container**. The configuration starts the Compose `py_service` from Python 3.13, installs the pinned [requirements](requirements.txt) and mounts the checkout at `/workspace`. Open the notebooks with the container’s Python kernel. Power BI Desktop runs separately on Windows.
 
-## Data and reproduction
+## Reading order and local reproduction
 
-FOGOS records rural fires in mainland Portugal. The full release spans **1980–2025**, with **824,488 events and 136 fields**. The analytical layer retains **528,809 events from 2000–2025**. The primary comparison uses **2016–2020** as the historical reference and **2021–2025** as the first strategic cycle. Use 2000–2015 for historical context and the complete release for parent-fire lookup.
+Start here, then read **Dataset → Exploration → Explanation → Power BI**. Run the notebooks in that order to reproduce the analysis. Run them from the repository root or notebook folder using the container kernel.
 
-| Order | Notebook | What to run or read |
+For local preparation, create `_02_data/_01_raw/` and `_02_data/_02_processed/` if needed. Download `FOGOS.csv` and `FOGOS-metadata.csv` from the exact v3 release and place both files in `_02_data/_01_raw/`. Allow roughly **1.2 GB** for the data layers, plus temporary and Docker space. [Zenodo v3 release](https://doi.org/10.5281/zenodo.24064308)
+
+| Order | Component | Inputs and outputs |
 | --- | --- | --- |
-| 1 | [Dataset](_03_notebooks/_01_nb_dataset.ipynb) | Download the exact v3 `FOGOS.csv` and `FOGOS-metadata.csv` from the linked source release below. Put them in `_02_data/_01_raw/`. Run the notebook from the repository root or notebook folder. It checks the source files and creates or validates `fogos.parquet` and `fogos_analysis.parquet` in `_02_data/_02_processed/`. Section 06 defines the core metrics. |
-| 2 | [Exploration](_03_notebooks/_02_nb_exploration.ipynb) | Use the two prepared Parquets. The saved figures and tables show how the exploratory findings led to four data-answerable questions. |
-| 3 | [Explanation](_03_notebooks/_03_nb_explanation.ipynb) | Read the saved BI reconciliation, conventional and refined chart rationale, and recommendations. Run the export cells only when intentionally rebuilding `fact_fires.parquet` from the prepared files. These cells replace the local export after validation. |
+| 1 | [Dataset](_03_notebooks/_01_nb_dataset.ipynb) | Verifies the two CSV files and creates or validates the complete `fogos.parquet` and the analytical `fogos_analysis.parquet` in `_02_data/_02_processed/`. The complete release covers 824,488 events and 136 fields in 1980–2025. The analytical layer retains 528,809 events from 2000–2025. |
+| 2 | [Exploration](_03_notebooks/_02_nb_exploration.ipynb) | Uses the prepared Parquets and the published BI extract to trace systematic and targeted findings to the selected questions. The complete file supports parent lookup. |
+| 3 | [Explanation](_03_notebooks/_03_nb_explanation.ipynb) | Reads the published BI extract and reconciles the five answers, Baseline designs, Q1/Q2 refinement and recommendations. |
+| 4 | [Power BI](_06_reports/TerraGuard2030/TerraGuard2030.pbip) | Opens the editable report and semantic model. The import reads the published BI extract directly. |
 
-The full data layers need roughly **1.2 GB** locally before staging and Docker space. The raw and intermediate files stay local. The **53.7 MB** BI export is the sole versioned dataset. The [BI field dictionary](_09_documentation/BI_FIELD_DICTIONARY.md) documents its grain, fields, missingness and linkage caveats.
+Raw and processed data stay local. The **53.7 MB** `_02_data/_03_bi/fact_fires.parquet` is the sole versioned dataset. Use the existing copy for notebook reconciliation. An intentional export builds a separate local candidate. [BI field dictionary](_09_documentation/BI_FIELD_DICTIONARY.md) · [Intentional export procedure](#intentional-bi-export)
+
+## Intentional BI export
+
+Use the published Parquet for routine report refresh and notebook reconciliation. To build a local export candidate, prepare both Parquets with the dataset notebook and run the existing export entry point from the repository root in the pinned environment.
+
+```bash
+PYTHONPATH=_08_src python - <<'PYTHON'
+from pathlib import Path
+
+from _01_common import ANALYTICAL_PARQUET, COMPLETE_PARQUET
+from _32_bi_export import export_fact_fires
+
+destination = Path(".tmp/terraguard-export/fact_fires.parquet")
+destination.parent.mkdir(parents=True, exist_ok=True)
+audit = export_fact_fires(ANALYTICAL_PARQUET, COMPLETE_PARQUET, destination)
+print(f"{audit['rows']:,} rows and {audit['columns']} columns in {destination}")
+PYTHON
+```
+
+The exporter validates the staged file before replacing this local destination. The analytical Parquet supplies the events and the complete Parquet supplies the parent lookup. Expect 528,809 rows and 68 fields. Review the audit before any user-managed replacement of the published file.
 
 ## Power BI data connection
 
-Open [TerraGuard2030.pbip](_06_reports/TerraGuard2030/TerraGuard2030.pbip) from the full project folder in a current Windows Power BI Desktop that can open enhanced PBIR and TMDL. If the local cache is absent, refresh the model. The import uses anonymous access to the published Parquet at `_02_data/_03_bi/fact_fires.parquet` through the `pRepositoryURL` parameter:
+`TerraGuard2030.pbip` is the editable project. Keep the report and semantic model folders together. The dated PBIX files are snapshots. Open the PBIP in a current Windows Power BI Desktop with enhanced PBIR and TMDL support. Refresh when the cache is absent or the published source needs to be reloaded, and choose **Anonymous** credentials when prompted. The model imports `_02_data/_03_bi/fact_fires.parquet` relative to `pRepositoryURL` and rebuilds the calculated Q5 table. Local data preparation is independent of report refresh. [Open TerraGuard2030.pbip](_06_reports/TerraGuard2030/TerraGuard2030.pbip) · [Desktop validation](_03_notebooks/_03_nb_explanation.ipynb#power-bi-desktop-verification)
 
 ```text
 https://raw.githubusercontent.com/IMSJohn88/avd26_g14/terraguard_dev_integration/
 ```
 
-Select **01 - Baseline** for the conventional comparisons and **02 - Refined** for the explanatory versions. Use the [Power BI guide and validation queries](_09_documentation/POWER_BI_GUIDE.md) to check the import, grouped cause shares and visual rendering.
-
 ## Current status and remaining work
 
-The data preparation, exploration, business scenario, questions, BI export and semantic model are implemented. The Baseline and Refined pages are implemented in a shared 1920 × 1080 native layout. The current report definitions and published data have passed static and numerical checks. **The current visual revision still needs group approval in Power BI Desktop.**
-
-- **Required** · Review and polish the analytical pages as needed, build the main executive story page, prepare the preliminary presentation and submit the academic PDF with reproducible artefacts. [Academic requirements and deadlines](_09_documentation/ACADEMIC_DELIVERY.md)
-- **Planned enhancements** · Evaluate a native matrix-based Q2 waffle with exact small-share labels, select a second same-evidence alternative and build the Alternatives page for optional extra credit. The planned second executive page will tell the same story with a different composition. The waffle is preferred for the main executive version and grouped bars are a candidate for the second. Both compositions remain open.
-- **Stretch goals** · Wildfire Explorer and Strategic Opportunities.
+The five-question notebooks, semantic model and ten-chart **01 - Baseline** are implemented. **02 - Refined** and **03 - Refined Alternative** contain Q1 and Q2 in PBIR and await Desktop review. Q3–Q5 refinement, The Page, the presentation and final academic report remain outstanding. [Academic requirements and deadlines](AGENTS.md#academic-evidence-and-delivery)
 
 ## Repository structure
 
@@ -67,7 +93,7 @@ _03_notebooks/              Dataset, exploration and explanation
 _05_analysis/               Reserved for generated analysis outputs
 _06_reports/TerraGuard2030/  PBIP report, semantic model and saved DAX query
 _08_src/                    Shared metrics and notebook support modules
-_09_documentation/          BI dictionary, Power BI guide and academic requirements
+_09_documentation/          BI field dictionary and Story Overview briefing PDF
 ```
 
 ## Attribution

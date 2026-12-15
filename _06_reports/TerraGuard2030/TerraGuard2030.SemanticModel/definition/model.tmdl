@@ -25,7 +25,8 @@ ref table fact_fires
 ref table _Measures
 ref table _StrategicIndicators
 ref table _SummerSchedules
-ref table _RefinedCauseGroups
+ref table _LargeParentReignitionCurve
+ref table _Q2WaterfallSteps
 
 ref cultureInfo en-US
 

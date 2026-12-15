@@ -68,14 +68,7 @@ table _Measures
 
 	/// Distinct events strictly above 100 reported hectares. Blank if no reported area is eligible.
 	measure _06_LargeEvents =
-			VAR EligibleEvents =
-			    CALCULATE(
-			        [_01_RecordedEvents],
-			        KEEPFILTERS(
-			            NOT ISBLANK(fact_fires[reported_area_ha])
-			                && fact_fires[reported_area_ha] >= 0
-			        )
-			    )
+			VAR EligibleEvents = [_87_AreaEligibleEvents]
 			RETURN
 			    IF(
 			        EligibleEvents > 0,
@@ -87,14 +80,7 @@ table _Measures
 
 	/// Large events divided by events with eligible reported area. Blank if the denominator is empty.
 	measure _07_LargeEventShare =
-			VAR EligibleEvents =
-			    CALCULATE(
-			        [_01_RecordedEvents],
-			        KEEPFILTERS(
-			            NOT ISBLANK(fact_fires[reported_area_ha])
-			                && fact_fires[reported_area_ha] >= 0
-			        )
-			    )
+			VAR EligibleEvents = [_87_AreaEligibleEvents]
 			RETURN
 			    DIVIDE([_06_LargeEvents], EligibleEvents)
 		formatString: 0.00%
@@ -124,9 +110,10 @@ table _Measures
 			    REMOVEFILTERS(
 			        fact_fires[alert_year], fact_fires[strategic_period], fact_fires[strategic_period_sort],
 			        fact_fires[alert_date_utc], fact_fires[alert_utc], fact_fires[alert_local],
-			        fact_fires[alert_month_utc], fact_fires[alert_month_name_utc], fact_fires[alert_month_local],
+			        fact_fires[alert_month_utc], fact_fires[alert_month_name_utc], fact_fires[alert_month_local], fact_fires[alert_month_name_local],
 			        fact_fires[season_utc], fact_fires[season_utc_sort], fact_fires[alert_hour_utc],
-			        fact_fires[utc_hour_band], fact_fires[alert_hour_local],
+			        fact_fires[utc_hour_band], fact_fires[alert_hour_local], fact_fires[alert_weekday_utc],
+			        fact_fires[alert_weekday_name_local], fact_fires[alert_weekday_local_sort],
 			        fact_fires[first_intervention_utc], fact_fires[reported_end_utc]
 			    ),
 			    TREATAS({ 2016, 2017, 2018, 2019, 2020 }, fact_fires[alert_year])
@@ -142,9 +129,10 @@ table _Measures
 			    REMOVEFILTERS(
 			        fact_fires[alert_year], fact_fires[strategic_period], fact_fires[strategic_period_sort],
 			        fact_fires[alert_date_utc], fact_fires[alert_utc], fact_fires[alert_local],
-			        fact_fires[alert_month_utc], fact_fires[alert_month_name_utc], fact_fires[alert_month_local],
+			        fact_fires[alert_month_utc], fact_fires[alert_month_name_utc], fact_fires[alert_month_local], fact_fires[alert_month_name_local],
 			        fact_fires[season_utc], fact_fires[season_utc_sort], fact_fires[alert_hour_utc],
-			        fact_fires[utc_hour_band], fact_fires[alert_hour_local],
+			        fact_fires[utc_hour_band], fact_fires[alert_hour_local], fact_fires[alert_weekday_utc],
+			        fact_fires[alert_weekday_name_local], fact_fires[alert_weekday_local_sort],
 			        fact_fires[first_intervention_utc], fact_fires[reported_end_utc]
 			    ),
 			    TREATAS({ 2021, 2022, 2023, 2024, 2025 }, fact_fires[alert_year])
@@ -170,9 +158,10 @@ table _Measures
 			    REMOVEFILTERS(
 			        fact_fires[alert_year], fact_fires[strategic_period], fact_fires[strategic_period_sort],
 			        fact_fires[alert_date_utc], fact_fires[alert_utc], fact_fires[alert_local],
-			        fact_fires[alert_month_utc], fact_fires[alert_month_name_utc], fact_fires[alert_month_local],
+			        fact_fires[alert_month_utc], fact_fires[alert_month_name_utc], fact_fires[alert_month_local], fact_fires[alert_month_name_local],
 			        fact_fires[season_utc], fact_fires[season_utc_sort], fact_fires[alert_hour_utc],
-			        fact_fires[utc_hour_band], fact_fires[alert_hour_local],
+			        fact_fires[utc_hour_band], fact_fires[alert_hour_local], fact_fires[alert_weekday_utc],
+			        fact_fires[alert_weekday_name_local], fact_fires[alert_weekday_local_sort],
 			        fact_fires[first_intervention_utc], fact_fires[reported_end_utc]
 			    ),
 			    TREATAS({ 2016, 2017, 2018, 2019, 2020 }, fact_fires[alert_year])
@@ -188,9 +177,10 @@ table _Measures
 			    REMOVEFILTERS(
 			        fact_fires[alert_year], fact_fires[strategic_period], fact_fires[strategic_period_sort],
 			        fact_fires[alert_date_utc], fact_fires[alert_utc], fact_fires[alert_local],
-			        fact_fires[alert_month_utc], fact_fires[alert_month_name_utc], fact_fires[alert_month_local],
+			        fact_fires[alert_month_utc], fact_fires[alert_month_name_utc], fact_fires[alert_month_local], fact_fires[alert_month_name_local],
 			        fact_fires[season_utc], fact_fires[season_utc_sort], fact_fires[alert_hour_utc],
-			        fact_fires[utc_hour_band], fact_fires[alert_hour_local],
+			        fact_fires[utc_hour_band], fact_fires[alert_hour_local], fact_fires[alert_weekday_utc],
+			        fact_fires[alert_weekday_name_local], fact_fires[alert_weekday_local_sort],
 			        fact_fires[first_intervention_utc], fact_fires[reported_end_utc]
 			    ),
 			    TREATAS({ 2021, 2022, 2023, 2024, 2025 }, fact_fires[alert_year])
@@ -216,9 +206,10 @@ table _Measures
 			    REMOVEFILTERS(
 			        fact_fires[alert_year], fact_fires[strategic_period], fact_fires[strategic_period_sort],
 			        fact_fires[alert_date_utc], fact_fires[alert_utc], fact_fires[alert_local],
-			        fact_fires[alert_month_utc], fact_fires[alert_month_name_utc], fact_fires[alert_month_local],
+			        fact_fires[alert_month_utc], fact_fires[alert_month_name_utc], fact_fires[alert_month_local], fact_fires[alert_month_name_local],
 			        fact_fires[season_utc], fact_fires[season_utc_sort], fact_fires[alert_hour_utc],
-			        fact_fires[utc_hour_band], fact_fires[alert_hour_local],
+			        fact_fires[utc_hour_band], fact_fires[alert_hour_local], fact_fires[alert_weekday_utc],
+			        fact_fires[alert_weekday_name_local], fact_fires[alert_weekday_local_sort],
 			        fact_fires[first_intervention_utc], fact_fires[reported_end_utc]
 			    ),
 			    TREATAS({ 2016, 2017, 2018, 2019, 2020 }, fact_fires[alert_year])
@@ -234,9 +225,10 @@ table _Measures
 			    REMOVEFILTERS(
 			        fact_fires[alert_year], fact_fires[strategic_period], fact_fires[strategic_period_sort],
 			        fact_fires[alert_date_utc], fact_fires[alert_utc], fact_fires[alert_local],
-			        fact_fires[alert_month_utc], fact_fires[alert_month_name_utc], fact_fires[alert_month_local],
+			        fact_fires[alert_month_utc], fact_fires[alert_month_name_utc], fact_fires[alert_month_local], fact_fires[alert_month_name_local],
 			        fact_fires[season_utc], fact_fires[season_utc_sort], fact_fires[alert_hour_utc],
-			        fact_fires[utc_hour_band], fact_fires[alert_hour_local],
+			        fact_fires[utc_hour_band], fact_fires[alert_hour_local], fact_fires[alert_weekday_utc],
+			        fact_fires[alert_weekday_name_local], fact_fires[alert_weekday_local_sort],
 			        fact_fires[first_intervention_utc], fact_fires[reported_end_utc]
 			    ),
 			    TREATAS({ 2021, 2022, 2023, 2024, 2025 }, fact_fires[alert_year])
@@ -261,7 +253,7 @@ table _Measures
 			    SELECTEDVALUE(_StrategicIndicators[IndicatorOrder]),
 			    1, [_12_EventChange],
 			    2, [_15_AreaChange],
-			    3, [_18_MeanLargeFireSizeChange]
+			    3, IF(NOT ISBLANK([_78_CycleMeanFireSize]), DIVIDE([_78_CycleMeanFireSize] - [_77_ReferenceMeanFireSize], [_77_ReferenceMeanFireSize]))
 			)
 		formatString: +0.00%;-0.00%;0.00%
 		displayFolder: 02 - Strategic Performance
@@ -302,9 +294,10 @@ table _Measures
 			    REMOVEFILTERS(
 			        fact_fires[alert_year], fact_fires[strategic_period], fact_fires[strategic_period_sort],
 			        fact_fires[alert_date_utc], fact_fires[alert_utc], fact_fires[alert_local],
-			        fact_fires[alert_month_utc], fact_fires[alert_month_name_utc], fact_fires[alert_month_local],
+			        fact_fires[alert_month_utc], fact_fires[alert_month_name_utc], fact_fires[alert_month_local], fact_fires[alert_month_name_local],
 			        fact_fires[season_utc], fact_fires[season_utc_sort], fact_fires[alert_hour_utc],
-			        fact_fires[utc_hour_band], fact_fires[alert_hour_local],
+			        fact_fires[utc_hour_band], fact_fires[alert_hour_local], fact_fires[alert_weekday_utc],
+			        fact_fires[alert_weekday_name_local], fact_fires[alert_weekday_local_sort],
 			        fact_fires[first_intervention_utc], fact_fires[reported_end_utc]
 			    ),
 			    TREATAS({ 2016, 2018, 2019, 2020 }, fact_fires[alert_year])
@@ -368,9 +361,10 @@ table _Measures
 			        REMOVEFILTERS(
 			            fact_fires[alert_year], fact_fires[strategic_period], fact_fires[strategic_period_sort],
 			            fact_fires[alert_date_utc], fact_fires[alert_utc], fact_fires[alert_local],
-			            fact_fires[alert_month_utc], fact_fires[alert_month_name_utc], fact_fires[alert_month_local],
+			            fact_fires[alert_month_utc], fact_fires[alert_month_name_utc], fact_fires[alert_month_local], fact_fires[alert_month_name_local],
 			            fact_fires[season_utc], fact_fires[season_utc_sort], fact_fires[alert_hour_utc],
-			            fact_fires[utc_hour_band], fact_fires[alert_hour_local],
+			            fact_fires[utc_hour_band], fact_fires[alert_hour_local], fact_fires[alert_weekday_utc],
+			        fact_fires[alert_weekday_name_local], fact_fires[alert_weekday_local_sort],
 			            fact_fires[first_intervention_utc], fact_fires[reported_end_utc]
 			        )
 			    )
@@ -383,9 +377,10 @@ table _Measures
 			                REMOVEFILTERS(
 			                    fact_fires[alert_year], fact_fires[strategic_period], fact_fires[strategic_period_sort],
 			                    fact_fires[alert_date_utc], fact_fires[alert_utc], fact_fires[alert_local],
-			                    fact_fires[alert_month_utc], fact_fires[alert_month_name_utc], fact_fires[alert_month_local],
+			                    fact_fires[alert_month_utc], fact_fires[alert_month_name_utc], fact_fires[alert_month_local], fact_fires[alert_month_name_local],
 			                    fact_fires[season_utc], fact_fires[season_utc_sort], fact_fires[alert_hour_utc],
-			                    fact_fires[utc_hour_band], fact_fires[alert_hour_local],
+			                    fact_fires[utc_hour_band], fact_fires[alert_hour_local], fact_fires[alert_weekday_utc],
+			        fact_fires[alert_weekday_name_local], fact_fires[alert_weekday_local_sort],
 			                    fact_fires[first_intervention_utc], fact_fires[reported_end_utc]
 			                ),
 			                TREATAS({ 2021, 2022, 2023, 2024, 2025 }, fact_fires[alert_year])
@@ -412,9 +407,10 @@ table _Measures
 			            REMOVEFILTERS(
 			                fact_fires[alert_year], fact_fires[strategic_period], fact_fires[strategic_period_sort],
 			                fact_fires[alert_date_utc], fact_fires[alert_utc], fact_fires[alert_local],
-			                fact_fires[alert_month_utc], fact_fires[alert_month_name_utc], fact_fires[alert_month_local],
+			                fact_fires[alert_month_utc], fact_fires[alert_month_name_utc], fact_fires[alert_month_local], fact_fires[alert_month_name_local],
 			                fact_fires[season_utc], fact_fires[season_utc_sort], fact_fires[alert_hour_utc],
-			                fact_fires[utc_hour_band], fact_fires[alert_hour_local],
+			                fact_fires[utc_hour_band], fact_fires[alert_hour_local], fact_fires[alert_weekday_utc],
+			        fact_fires[alert_weekday_name_local], fact_fires[alert_weekday_local_sort],
 			                fact_fires[first_intervention_utc], fact_fires[reported_end_utc]
 			            ),
 			            TREATAS({ PeakYear }, fact_fires[alert_year])
@@ -452,9 +448,10 @@ table _Measures
 			        REMOVEFILTERS(
 			            fact_fires[alert_year], fact_fires[strategic_period], fact_fires[strategic_period_sort],
 			            fact_fires[alert_date_utc], fact_fires[alert_utc], fact_fires[alert_local],
-			            fact_fires[alert_month_utc], fact_fires[alert_month_name_utc], fact_fires[alert_month_local],
+			            fact_fires[alert_month_utc], fact_fires[alert_month_name_utc], fact_fires[alert_month_local], fact_fires[alert_month_name_local],
 			            fact_fires[season_utc], fact_fires[season_utc_sort], fact_fires[alert_hour_utc],
-			            fact_fires[utc_hour_band], fact_fires[alert_hour_local],
+			            fact_fires[utc_hour_band], fact_fires[alert_hour_local], fact_fires[alert_weekday_utc],
+			        fact_fires[alert_weekday_name_local], fact_fires[alert_weekday_local_sort],
 			            fact_fires[first_intervention_utc], fact_fires[reported_end_utc]
 			        )
 			    )
@@ -666,9 +663,10 @@ table _Measures
 			                [_01_RecordedEvents],
 			                REMOVEFILTERS(
 			                    fact_fires[alert_date_utc], fact_fires[alert_utc], fact_fires[alert_local],
-			                    fact_fires[alert_month_utc], fact_fires[alert_month_name_utc], fact_fires[alert_month_local],
+			                    fact_fires[alert_month_utc], fact_fires[alert_month_name_utc], fact_fires[alert_month_local], fact_fires[alert_month_name_local],
 			                    fact_fires[season_utc], fact_fires[season_utc_sort], fact_fires[alert_hour_utc],
-			                    fact_fires[utc_hour_band], fact_fires[alert_hour_local]
+			                    fact_fires[utc_hour_band], fact_fires[alert_hour_local], fact_fires[alert_weekday_utc],
+			        fact_fires[alert_weekday_name_local], fact_fires[alert_weekday_local_sort]
 			                ),
 			                TREATAS({ 6, 7, 8 }, fact_fires[alert_month_local]),
 			                TREATAS(GENERATESERIES(StartHour, EndHour - 1), fact_fires[alert_hour_local])
@@ -692,9 +690,10 @@ table _Measures
 			                [_06_LargeEvents],
 			                REMOVEFILTERS(
 			                    fact_fires[alert_date_utc], fact_fires[alert_utc], fact_fires[alert_local],
-			                    fact_fires[alert_month_utc], fact_fires[alert_month_name_utc], fact_fires[alert_month_local],
+			                    fact_fires[alert_month_utc], fact_fires[alert_month_name_utc], fact_fires[alert_month_local], fact_fires[alert_month_name_local],
 			                    fact_fires[season_utc], fact_fires[season_utc_sort], fact_fires[alert_hour_utc],
-			                    fact_fires[utc_hour_band], fact_fires[alert_hour_local]
+			                    fact_fires[utc_hour_band], fact_fires[alert_hour_local], fact_fires[alert_weekday_utc],
+			        fact_fires[alert_weekday_name_local], fact_fires[alert_weekday_local_sort]
 			                ),
 			                TREATAS({ 6, 7, 8 }, fact_fires[alert_month_local]),
 			                TREATAS(GENERATESERIES(StartHour, EndHour - 1), fact_fires[alert_hour_local])
@@ -714,9 +713,10 @@ table _Measures
 			        [_06_LargeEvents],
 			        REMOVEFILTERS(
 			            fact_fires[alert_date_utc], fact_fires[alert_utc], fact_fires[alert_local],
-			            fact_fires[alert_month_utc], fact_fires[alert_month_name_utc], fact_fires[alert_month_local],
+			            fact_fires[alert_month_utc], fact_fires[alert_month_name_utc], fact_fires[alert_month_local], fact_fires[alert_month_name_local],
 			            fact_fires[season_utc], fact_fires[season_utc_sort], fact_fires[alert_hour_utc],
-			            fact_fires[utc_hour_band], fact_fires[alert_hour_local]
+			            fact_fires[utc_hour_band], fact_fires[alert_hour_local], fact_fires[alert_weekday_utc],
+			        fact_fires[alert_weekday_name_local], fact_fires[alert_weekday_local_sort]
 			        ),
 			        TREATAS({ 6, 7, 8 }, fact_fires[alert_month_local])
 			    )
@@ -737,9 +737,10 @@ table _Measures
 			                [_03_ReportedArea],
 			                REMOVEFILTERS(
 			                    fact_fires[alert_date_utc], fact_fires[alert_utc], fact_fires[alert_local],
-			                    fact_fires[alert_month_utc], fact_fires[alert_month_name_utc], fact_fires[alert_month_local],
+			                    fact_fires[alert_month_utc], fact_fires[alert_month_name_utc], fact_fires[alert_month_local], fact_fires[alert_month_name_local],
 			                    fact_fires[season_utc], fact_fires[season_utc_sort], fact_fires[alert_hour_utc],
-			                    fact_fires[utc_hour_band], fact_fires[alert_hour_local]
+			                    fact_fires[utc_hour_band], fact_fires[alert_hour_local], fact_fires[alert_weekday_utc],
+			        fact_fires[alert_weekday_name_local], fact_fires[alert_weekday_local_sort]
 			                ),
 			                TREATAS({ 6, 7, 8 }, fact_fires[alert_month_local]),
 			                TREATAS(GENERATESERIES(StartHour, EndHour - 1), fact_fires[alert_hour_local])
@@ -749,9 +750,10 @@ table _Measures
 			                [_03_ReportedArea],
 			                REMOVEFILTERS(
 			                    fact_fires[alert_date_utc], fact_fires[alert_utc], fact_fires[alert_local],
-			                    fact_fires[alert_month_utc], fact_fires[alert_month_name_utc], fact_fires[alert_month_local],
+			                    fact_fires[alert_month_utc], fact_fires[alert_month_name_utc], fact_fires[alert_month_local], fact_fires[alert_month_name_local],
 			                    fact_fires[season_utc], fact_fires[season_utc_sort], fact_fires[alert_hour_utc],
-			                    fact_fires[utc_hour_band], fact_fires[alert_hour_local]
+			                    fact_fires[utc_hour_band], fact_fires[alert_hour_local], fact_fires[alert_weekday_utc],
+			        fact_fires[alert_weekday_name_local], fact_fires[alert_weekday_local_sort]
 			                ),
 			                TREATAS({ 6, 7, 8 }, fact_fires[alert_month_local])
 			            )
@@ -761,88 +763,228 @@ table _Measures
 		displayFolder: 06 - Supporting Evidence
 		lineageTag: fd165b77-91af-4ccb-9e70-f2d11c455b30
 
-	/// Display-group share of recorded events. The original cause share measure keeps the full period denominator.
-	measure _68_RefinedCauseEventShare =
-			VAR DisplayGroup = SELECTEDVALUE(_RefinedCauseGroups[Cause group])
-			VAR SourceGroup = SELECTEDVALUE(_RefinedCauseGroups[SourceCause])
-			VAR NamedCauses =
-			    SELECTCOLUMNS(
-			        FILTER(ALL(_RefinedCauseGroups), NOT ISBLANK(_RefinedCauseGroups[SourceCause])),
-			        "Cause", _RefinedCauseGroups[SourceCause]
-			    )
+	/// Share of national large fires in the current strategic period(s).
+	measure _71_NationalLargeEventShare =
+			VAR Periods = VALUES(fact_fires[strategic_period])
 			RETURN
-			    IF(
-			        NOT ISBLANK(DisplayGroup),
-			        CALCULATE(
-			            [_38_CauseEventShare],
+			    DIVIDE([_06_LargeEvents], CALCULATE([_06_LargeEvents], REMOVEFILTERS(fact_fires), Periods))
+		formatString: 0.00%
+		displayFolder: 08 - Large-Fire Burden
+		lineageTag: e5221f75-bdbc-5008-9e48-a0b453440ed0
+
+	/// Share of national large-fire hectares in the current strategic period(s).
+	measure _72_NationalLargeAreaShare =
+			VAR Periods = VALUES(fact_fires[strategic_period])
+			RETURN
+			    DIVIDE([_28_LargeEventArea], CALCULATE([_28_LargeEventArea], REMOVEFILTERS(fact_fires), Periods))
+		formatString: 0.00%
+		displayFolder: 08 - Large-Fire Burden
+		lineageTag: d60b17a5-4c47-5191-8620-fe771989913c
+
+	/// Large fires divided by all recorded events in the current population.
+	measure _73_LargeRateOfRecordedEvents = DIVIDE([_06_LargeEvents], [_01_RecordedEvents])
+		formatString: 0.00%
+		displayFolder: 08 - Large-Fire Burden
+		lineageTag: 6154da75-38da-52a4-8f8c-ba0222b61926
+
+	/// Distinct matched parents of timing-eligible recorded child alerts.
+	measure _74_DistinctTimedParents =
+			CALCULATE(
+			    DISTINCTCOUNTNOBLANK(fact_fires[parent_sgif_id]),
+			    KEEPFILTERS(fact_fires[parent_end_timing_valid] = TRUE())
+			)
+		formatString: #,##0
+		displayFolder: 06 - Supporting Evidence
+		lineageTag: e0355d4c-ea23-5c1c-8b3d-c9468e167088
+
+	/// Median reported hectares for events marked large upstream, strictly above 100 ha.
+	measure _75_MedianLargeFireSize = CALCULATE([_05_MedianFireSize], KEEPFILTERS(fact_fires[is_large] = TRUE()))
+		formatString: #,##0.0000
+		displayFolder: 08 - Large-Fire Burden
+		lineageTag: bf68690c-24ca-5dc4-a829-e77919b3c0fa
+
+	/// Category area per recorded event, clearing the principal size label and sort only.
+	measure _76_SizeCategoryMeanContribution =
+			VAR AllSizeEvents = CALCULATE([_01_RecordedEvents], REMOVEFILTERS(fact_fires[principal_size], fact_fires[principal_size_sort]))
+			RETURN
+			    DIVIDE([_03_ReportedArea], AllSizeEvents)
+		formatString: #,##0.0000
+		displayFolder: 08 - Large-Fire Burden
+		lineageTag: 7d8fdcbb-c1fe-5c85-bfc7-eb5fa9ef5c88
+
+	/// Mean eligible reported fire size in the full reference.
+	measure _77_ReferenceMeanFireSize =
+			CALCULATE(
+			    [_04_MeanFireSize],
+			    REMOVEFILTERS(
+			        fact_fires[alert_year], fact_fires[strategic_period], fact_fires[strategic_period_sort],
+			        fact_fires[alert_date_utc], fact_fires[alert_utc], fact_fires[alert_local],
+			        fact_fires[alert_month_utc], fact_fires[alert_month_name_utc], fact_fires[alert_month_local], fact_fires[alert_month_name_local],
+			        fact_fires[season_utc], fact_fires[season_utc_sort], fact_fires[alert_hour_utc],
+			        fact_fires[utc_hour_band], fact_fires[alert_hour_local], fact_fires[alert_weekday_utc],
+			        fact_fires[alert_weekday_name_local], fact_fires[alert_weekday_local_sort],
+			        fact_fires[first_intervention_utc], fact_fires[reported_end_utc]
+			    ),
+			    TREATAS({ 2016, 2017, 2018, 2019, 2020 }, fact_fires[alert_year])
+			)
+		formatString: #,##0.0000
+		displayFolder: 02 - Strategic Performance
+		lineageTag: aee814c2-250c-5f3b-96a2-685a9a4df327
+
+	/// Mean eligible reported fire size in the full cycle.
+	measure _78_CycleMeanFireSize =
+			CALCULATE(
+			    [_04_MeanFireSize],
+			    REMOVEFILTERS(
+			        fact_fires[alert_year], fact_fires[strategic_period], fact_fires[strategic_period_sort],
+			        fact_fires[alert_date_utc], fact_fires[alert_utc], fact_fires[alert_local],
+			        fact_fires[alert_month_utc], fact_fires[alert_month_name_utc], fact_fires[alert_month_local], fact_fires[alert_month_name_local],
+			        fact_fires[season_utc], fact_fires[season_utc_sort], fact_fires[alert_hour_utc],
+			        fact_fires[utc_hour_band], fact_fires[alert_hour_local], fact_fires[alert_weekday_utc],
+			        fact_fires[alert_weekday_name_local], fact_fires[alert_weekday_local_sort],
+			        fact_fires[first_intervention_utc], fact_fires[reported_end_utc]
+			    ),
+			    TREATAS({ 2021, 2022, 2023, 2024, 2025 }, fact_fires[alert_year])
+			)
+		formatString: #,##0.0000
+		displayFolder: 02 - Strategic Performance
+		lineageTag: c1056b55-601d-5035-a516-3dda1c55e299
+
+	/// Reference value for the selected scorecard indicator.
+	measure _79_StrategicReferenceValue = SWITCH(SELECTEDVALUE(_StrategicIndicators[IndicatorOrder]), 1, [_10_ReferenceEvents], 2, [_13_ReferenceArea], 3, [_77_ReferenceMeanFireSize])
+		displayFolder: 02 - Strategic Performance
+		lineageTag: ad2cd106-7045-5de6-a0a3-884248d1236e
+
+		formatStringDefinition = SWITCH(SELECTEDVALUE(_StrategicIndicators[IndicatorOrder]), 1, "#,##0", 2, "#,##0.00", "#,##0.0000")
+
+	/// Cycle value for the selected scorecard indicator.
+	measure _80_StrategicCycleValue = SWITCH(SELECTEDVALUE(_StrategicIndicators[IndicatorOrder]), 1, [_11_CycleEvents], 2, [_14_CycleArea], 3, [_78_CycleMeanFireSize])
+		displayFolder: 02 - Strategic Performance
+		lineageTag: d38d04c6-a345-592e-b21a-1cd829a0bc65
+
+		formatStringDefinition = SWITCH(SELECTEDVALUE(_StrategicIndicators[IndicatorOrder]), 1, "#,##0", 2, "#,##0.00", "#,##0.0000")
+
+	/// Recorded events of the principal size category divided by all recorded events in the context.
+	measure _81_PrincipalSizeEventShare = DIVIDE([_01_RecordedEvents], CALCULATE([_01_RecordedEvents], REMOVEFILTERS(fact_fires[principal_size], fact_fires[principal_size_sort])))
+		formatString: 0.00%
+		displayFolder: 08 - Large-Fire Burden
+		lineageTag: 374a7356-8e1f-5b83-98f3-0f6e5fd3a715
+
+	/// Reported area of the principal size category divided by total reported area in the context.
+	measure _82_PrincipalSizeAreaShare = DIVIDE([_03_ReportedArea], CALCULATE([_03_ReportedArea], REMOVEFILTERS(fact_fires[principal_size], fact_fires[principal_size_sort])))
+		formatString: 0.00%
+		displayFolder: 08 - Large-Fire Burden
+		lineageTag: f1583548-8c20-54cd-b286-d72448baae17
+
+	/// Eligible large parents with a first linked alert by the displayed checkpoint.
+	measure _83_ReignitionAffectedParents = SELECTEDVALUE(_LargeParentReignitionCurve[Affected parents])
+		formatString: #,##0
+		displayFolder: 09 - Parent Follow-up
+		lineageTag: 9a48a193-a9d0-5737-97eb-a524399c899e
+
+	/// Fixed seven-day-eligible large parent cohort for the displayed parent period.
+	measure _84_ReignitionEligibleParents = SELECTEDVALUE(_LargeParentReignitionCurve[Eligible parents])
+		formatString: #,##0
+		displayFolder: 09 - Parent Follow-up
+		lineageTag: 5eb36a64-df62-52b7-8b1e-a1d5a3500a81
+
+	/// Cumulative affected parents divided by the fixed eligible-parent cohort.
+	measure _85_CumulativeObservedReignitionRate = DIVIDE([_83_ReignitionAffectedParents], [_84_ReignitionEligibleParents])
+		formatString: 0.00%
+		displayFolder: 09 - Parent Follow-up
+		lineageTag: cbbb5504-5291-58c9-bf3f-099b04e2fa69
+
+	/// Cumulative affected parents divided by parents affected within seven days.
+	measure _86_CumulativeAffectedParentShare = DIVIDE([_83_ReignitionAffectedParents], SELECTEDVALUE(_LargeParentReignitionCurve[Affected within seven days]))
+		formatString: 0.00%
+		displayFolder: 09 - Parent Follow-up
+		lineageTag: 098613f9-3d51-5cf1-91e2-f739e48de58f
+
+	/// Distinct recorded events with nonblank, nonnegative reported area.
+	measure _87_AreaEligibleEvents = CALCULATE([_01_RecordedEvents], KEEPFILTERS(NOT ISBLANK(fact_fires[reported_area_ha]) && fact_fires[reported_area_ha] >= 0))
+		formatString: #,##0
+		displayFolder: 01 - Core Metrics
+		lineageTag: 9c067689-9740-50bd-9a12-9ced788e9629
+
+	/// 2016–2020 size contribution in reported hectares per nationally recorded fire.
+	measure _88_ReferenceSizeContribution =
+			VAR StepOrder = SELECTEDVALUE(_Q2WaterfallSteps[StepOrder])
+			VAR SizeCategory = SELECTEDVALUE(_Q2WaterfallSteps[Step])
+			RETURN
+			    CALCULATE(
+			        [_76_SizeCategoryMeanContribution],
+			        REMOVEFILTERS(fact_fires[strategic_period_sort]),
+			        fact_fires[strategic_period] = "2016–2020",
+			        KEEPFILTERS(
 			            FILTER(
-			                ALL(fact_fires[cause_group]),
-			                VAR IsPopulated = LEN(TRIM(fact_fires[cause_group])) > 0
-			                RETURN
-			                    SWITCH(
-			                        DisplayGroup,
-			                        "Other populated causes", IsPopulated && NOT (fact_fires[cause_group] IN NamedCauses),
-			                        "Missing classification", NOT IsPopulated,
-			                        fact_fires[cause_group] == SourceGroup
-			                    )
+			                ALL(fact_fires[principal_size]),
+			                NOT (StepOrder IN { 2, 3 })
+			                    || fact_fires[principal_size] = SizeCategory
 			            )
 			        )
 			    )
-		formatString: 0.00%
-		displayFolder: 07 - Refined Cause Display
-		lineageTag: 329f8887-ab50-5a86-8c97-eb195011eb91
+		formatString: #,##0.0000
+		displayFolder: 08 - Large-Fire Burden
+		lineageTag: 82d5115d-2727-51c6-a46d-7637ec44bf54
 
-	/// Display-group share of reported hectares. The original cause share measure keeps the full period denominator.
-	measure _69_RefinedCauseAreaShare =
-			VAR DisplayGroup = SELECTEDVALUE(_RefinedCauseGroups[Cause group])
-			VAR SourceGroup = SELECTEDVALUE(_RefinedCauseGroups[SourceCause])
-			VAR NamedCauses =
-			    SELECTCOLUMNS(
-			        FILTER(ALL(_RefinedCauseGroups), NOT ISBLANK(_RefinedCauseGroups[SourceCause])),
-			        "Cause", _RefinedCauseGroups[SourceCause]
-			    )
+	/// 2021–2025 size contribution in reported hectares per nationally recorded fire.
+	measure _89_CycleSizeContribution =
+			VAR StepOrder = SELECTEDVALUE(_Q2WaterfallSteps[StepOrder])
+			VAR SizeCategory = SELECTEDVALUE(_Q2WaterfallSteps[Step])
 			RETURN
-			    IF(
-			        NOT ISBLANK(DisplayGroup),
-			        CALCULATE(
-			            [_39_CauseAreaShare],
+			    CALCULATE(
+			        [_76_SizeCategoryMeanContribution],
+			        REMOVEFILTERS(fact_fires[strategic_period_sort]),
+			        fact_fires[strategic_period] = "2021–2025",
+			        KEEPFILTERS(
 			            FILTER(
-			                ALL(fact_fires[cause_group]),
-			                VAR IsPopulated = LEN(TRIM(fact_fires[cause_group])) > 0
-			                RETURN
-			                    SWITCH(
-			                        DisplayGroup,
-			                        "Other populated causes", IsPopulated && NOT (fact_fires[cause_group] IN NamedCauses),
-			                        "Missing classification", NOT IsPopulated,
-			                        fact_fires[cause_group] == SourceGroup
-			                    )
+			                ALL(fact_fires[principal_size]),
+			                NOT (StepOrder IN { 2, 3 })
+			                    || fact_fires[principal_size] = SizeCategory
 			            )
 			        )
 			    )
-		formatString: 0.00%
-		displayFolder: 07 - Refined Cause Display
-		lineageTag: dd694d14-5017-5697-9f82-6274341cd15d
+		formatString: #,##0.0000
+		displayFolder: 08 - Large-Fire Burden
+		lineageTag: cb223688-7af7-5b60-8203-26e5f7ec3a37
 
-	/// Display-group reported-area share minus recorded-event share, in percentage points.
-	measure _70_RefinedCauseGapPP =
-			VAR AreaShare = [_69_RefinedCauseAreaShare]
-			VAR EventShare = [_68_RefinedCauseEventShare]
+	/// Cycle contribution minus reference contribution, before rounding.
+	measure _90_SizeContributionChange = [_89_CycleSizeContribution] - [_88_ReferenceSizeContribution]
+		formatString: +0.00" ha";-0.00" ha";0.00" ha"
+		displayFolder: 08 - Large-Fire Burden
+		lineageTag: 0d164cf2-ddbc-58b7-8898-7afc34722da6
+
+	/// Share of the national increase in contribution, with size and waterfall-step filters cleared.
+	measure _91_SizeContributionShareOfIncrease =
+			VAR NationalIncrease =
+			    CALCULATE(
+			        [_90_SizeContributionChange],
+			        REMOVEFILTERS(_Q2WaterfallSteps),
+			        REMOVEFILTERS(fact_fires[principal_size], fact_fires[principal_size_sort])
+			    )
 			RETURN
-			    IF(NOT ISBLANK(AreaShare) && NOT ISBLANK(EventShare), 100 * (AreaShare - EventShare))
-		formatString: +0.00" pp";-0.00" pp";0.00" pp"
-		displayFolder: 07 - Refined Cause Display
-		lineageTag: 50376636-789f-5e82-9819-d9894d5bb19a
+			    DIVIDE([_90_SizeContributionChange], NationalIncrease)
+		formatString: 0.00%
+		displayFolder: 08 - Large-Fire Burden
+		lineageTag: 69288141-5e70-55ae-993d-92679382db5c
+
+	/// Starting contribution and two additive steps. The visual calculates the final total.
+	measure _92_Q2WaterfallAmount =
+			SWITCH(
+			    SELECTEDVALUE(_Q2WaterfallSteps[StepOrder]),
+			    1, [_88_ReferenceSizeContribution],
+			    2, [_90_SizeContributionChange],
+			    3, [_90_SizeContributionChange]
+			)
+		displayFolder: 08 - Large-Fire Burden
+		lineageTag: bf5b1d38-5550-5609-ba39-2a1c3c8609da
+
+		formatStringDefinition = IF(SELECTEDVALUE(_Q2WaterfallSteps[StepOrder]) IN { 2, 3 }, "+0.00;-0.00;0.00", "0.00")
 
 	column Placeholder
-		dataType: int64
-		isHidden
-		formatString: 0
-		lineageTag: fb9cab04-9cb8-4e96-bacf-4c1ea4902674
-		summarizeBy: none
+		lineageTag: 63066990-c4d7-4785-be91-d7f374bca651
 		isNameInferred
 		sourceColumn: [Placeholder]
-
-		annotation SummarizationSetBy = User
 
 	partition _Measures = calculated
 		mode: import

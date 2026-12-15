@@ -280,3 +280,6 @@ _netrc
 /docker/docker-compose.override.yaml
 .DS_Store
 Thumbs.db
+
+# Local AI development instructions
+/AGENTS.md

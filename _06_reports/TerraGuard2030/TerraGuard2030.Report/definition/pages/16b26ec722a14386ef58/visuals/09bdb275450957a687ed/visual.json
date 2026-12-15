@@ -3,9 +3,9 @@
   "name": "09bdb275450957a687ed",
   "position": {
     "x": 32,
-    "y": 10,
+    "y": 12,
     "z": 1000,
-    "height": 56,
+    "height": 44,
     "width": 1856,
     "tabOrder": 1000
   },
@@ -32,17 +32,6 @@
                       "fontSize": "22pt",
                       "color": "#2B2B2B",
                       "fontWeight": "bold"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "Mainland Portugal · 2016–2020 reference and 2021–2025 first strategic cycle",
-                    "textStyle": {
-                      "fontSize": "10pt",
-                      "color": "#2B2B2B"
                     }
                   }
                 ]

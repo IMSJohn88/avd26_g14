@@ -12,19 +12,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "cause_group"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Recorded cause group": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "fact_fires.size_band": {
 			      "Definition": {
@@ -33,29 +21,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "size_band"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Fire-size band": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        },
-			        {
-			          "Size band": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "fact_fires.district": {
 			      "Definition": {
@@ -67,7 +33,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "District": {
+			          "Mainland district": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -85,19 +51,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "_38_CauseEventShare"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Event share": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.column_39_causeareashare": {
 			      "Definition": {
@@ -106,19 +60,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "_39_CauseAreaShare"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Reported area share": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.column_01_recordedevents": {
 			      "Definition": {
@@ -130,7 +72,17 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Recorded events": {
+			          "Category events": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "2021–2025 recorded fires": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -151,7 +103,17 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Reported area (ha)": {
+			          "Category reported area (ha)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "2021–2025 reported area (ha)": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -169,19 +131,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "_40_CauseAreaEventGapPP"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Area minus event share (pp)": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.column_06_largeevents": {
 			      "Definition": {
@@ -193,17 +143,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Events above 100 ha": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        },
-			        {
-			          "Large alerts": {
+			          "Large fires": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -221,19 +161,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "_43_CauseLargeEventShare"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Share of events above 100 ha": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.column_19_strategicactualchange": {
 			      "Definition": {
@@ -246,6 +174,26 @@ cultureInfo en-US
 			      "Terms": [
 			        {
 			          "Observed national change": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Actual change": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Mean fire size": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -267,6 +215,16 @@ cultureInfo en-US
 			      "Terms": [
 			        {
 			          "Fictional investor target": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Fictional target": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -305,29 +263,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "_26_SizeBandEventShare"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Event share": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        },
-			        {
-			          "Events": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.column_27_sizebandareashare": {
 			      "Definition": {
@@ -336,29 +272,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "_27_SizeBandAreaShare"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Reported area share": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        },
-			        {
-			          "Area": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.column_12_eventchange": {
 			      "Definition": {
@@ -367,19 +281,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "_12_EventChange"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Recorded event change": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.column_15_areachange": {
 			      "Definition": {
@@ -388,19 +290,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "_15_AreaChange"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Reported area change": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.column_10_referenceevents": {
 			      "Definition": {
@@ -409,19 +299,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "_10_ReferenceEvents"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "2016–2020 recorded events": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.column_11_cycleevents": {
 			      "Definition": {
@@ -430,19 +308,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "_11_CycleEvents"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "2021–2025 recorded events": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.column_13_referencearea": {
 			      "Definition": {
@@ -451,19 +317,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "_13_ReferenceArea"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "2016–2020 reported area (ha)": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.column_14_cyclearea": {
 			      "Definition": {
@@ -472,19 +326,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "_14_CycleArea"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "2021–2025 reported area (ha)": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.column_32_peakcycleyear": {
 			      "Definition": {
@@ -493,19 +335,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "_32_PeakCycleYear"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Peak cycle year": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.column_33_peakcyclearea": {
 			      "Definition": {
@@ -514,19 +344,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "_33_PeakCycleArea"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Peak cycle area (ha)": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.column_22_referenceannualarea": {
 			      "Definition": {
@@ -535,19 +353,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "_22_ReferenceAnnualArea"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Reference annual area (ha/year)": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.column_34_cycleannualareaexcludingpeak": {
 			      "Definition": {
@@ -556,19 +362,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "_34_CycleAnnualAreaExcludingPeak"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Cycle annual area excluding peak (ha/year)": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.column_35_areachangeexcludingpeak": {
 			      "Definition": {
@@ -577,19 +371,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "_35_AreaChangeExcludingPeak"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Annual area change excluding peak": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.column_36_divergentdistrict": {
 			      "Definition": {
@@ -598,19 +380,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "_36_DivergentDistrict"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Fewer events and more area (1 = yes)": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.column_37_persistentareaincrease": {
 			      "Definition": {
@@ -619,19 +389,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "_37_PersistentAreaIncrease"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Increase persists excluding peak (1 = yes)": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_strategicindicators.indicator": {
 			      "Definition": {
@@ -644,6 +402,16 @@ cultureInfo en-US
 			      "Terms": [
 			        {
 			          "Strategic indicator": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Indicator": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -664,7 +432,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Structural hazard band": {
+			          "Structural-hazard band": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -682,19 +450,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "season_utc"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Season": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "fact_fires.utc_hour_band": {
 			      "Definition": {
@@ -703,19 +459,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "utc_hour_band"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "UTC alert hour": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.column_07_largeeventshare": {
 			      "Definition": {
@@ -727,7 +471,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Large-fire share": {
+			          "Observed large-fire rate": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -738,80 +482,728 @@ cultureInfo en-US
 			        }
 			      ]
 			    },
-			    "table_measures.column_70_refinedcausegappp": {
+			    "fact_fires.cause_display": {
 			      "Definition": {
 			        "Binding": {
-			          "ConceptualEntity": "_Measures",
-			          "ConceptualProperty": "_70_RefinedCauseGapPP"
-			        }
-			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Area share minus event share (pp)": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
-			    },
-			    "table_measures.column_68_refinedcauseeventshare": {
-			      "Definition": {
-			        "Binding": {
-			          "ConceptualEntity": "_Measures",
-			          "ConceptualProperty": "_68_RefinedCauseEventShare"
-			        }
-			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Recorded-event share": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
-			    },
-			    "table_measures.column_69_refinedcauseareashare": {
-			      "Definition": {
-			        "Binding": {
-			          "ConceptualEntity": "_Measures",
-			          "ConceptualProperty": "_69_RefinedCauseAreaShare"
-			        }
-			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Reported-area share": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
-			    },
-			    "table_refinedcausegroups.cause_group": {
-			      "Definition": {
-			        "Binding": {
-			          "ConceptualEntity": "_RefinedCauseGroups",
-			          "ConceptualProperty": "Cause group"
+			          "ConceptualEntity": "fact_fires",
+			          "ConceptualProperty": "cause_display"
 			        }
 			      },
 			      "State": "Generated",
 			      "Terms": [
 			        {
 			          "Recorded cause group": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_fires.daily_fwi_5_interval": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_fires",
+			          "ConceptualProperty": "daily_fwi_5_interval"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Daily FWI interval": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_fires.alert_weekday_name_local": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_fires",
+			          "ConceptualProperty": "alert_weekday_name_local"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Local weekday": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_fires.alert_hour_local": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_fires",
+			          "ConceptualProperty": "alert_hour_local"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Local alert hour": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_fires.strategic_period": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_fires",
+			          "ConceptualProperty": "strategic_period"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Strategic period": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_fires.principal_size": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_fires",
+			          "ConceptualProperty": "principal_size"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Fire size category": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Fire size": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_fires.alert_month_name_local": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_fires",
+			          "ConceptualProperty": "alert_month_name_local"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Local month": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.column_09_meanlargefiresize": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "_09_MeanLargeFireSize"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Mean large-fire size (ha)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.column_75_medianlargefiresize": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "_75_MedianLargeFireSize"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Median large-fire size (ha)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.column_28_largeeventarea": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "_28_LargeEventArea"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Reported large-fire area (ha)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.column_16_referencemeanlargefiresize": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "_16_ReferenceMeanLargeFireSize"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "2016–2020 mean large-fire size (ha)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.column_87_areaeligibleevents": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "_87_AreaEligibleEvents"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Eligible recorded fires": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.column_85_cumulativeobservedreignitionrate": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "_85_CumulativeObservedReignitionRate"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Cumulative observed linked reignition rate": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.column_83_reignitionaffectedparents": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "_83_ReignitionAffectedParents"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Cumulative affected parents": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.column_84_reignitioneligibleparents": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "_84_ReignitionEligibleParents"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Eligible large parents": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.column_86_cumulativeaffectedparentshare": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "_86_CumulativeAffectedParentShare"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Share of seven-day affected parents": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.column_79_strategicreferencevalue": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "_79_StrategicReferenceValue"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Reference value": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.column_80_strategiccyclevalue": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "_80_StrategicCycleValue"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Cycle value": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.column_76_sizecategorymeancontribution": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "_76_SizeCategoryMeanContribution"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Category contribution": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.column_81_principalsizeeventshare": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "_81_PrincipalSizeEventShare"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Category event share": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.column_82_principalsizeareashare": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "_82_PrincipalSizeAreaShare"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Category area share": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.column_04_meanfiresize": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "_04_MeanFireSize"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Category mean (ha)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.column_05_medianfiresize": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "_05_MedianFireSize"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Category median (ha)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_largeparentreignitioncurve.elapsed_hours": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_LargeParentReignitionCurve",
+			          "ConceptualProperty": "Elapsed hours"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Elapsed hours after reported end": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.column_91_sizecontributionshareofincrease": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "_91_SizeContributionShareOfIncrease"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "of the increase from fires >100 ha": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Share of the increase": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Of the increase in mean fire size": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.column_92_q2waterfallamount": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "_92_Q2WaterfallAmount"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Reported ha per recorded fire": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.column_88_referencesizecontribution": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "_88_ReferenceSizeContribution"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "2016–2020 contribution": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.column_89_cyclesizecontribution": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "_89_CycleSizeContribution"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "2021–2025 contribution": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.column_90_sizecontributionchange": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "_90_SizeContributionChange"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Change in contribution (ha per recorded fire)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Change (ha per recorded fire)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.column_77_referencemeanfiresize": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "_77_ReferenceMeanFireSize"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "2016–2020 national mean (ha)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "2016–2020": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.column_78_cyclemeanfiresize": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "_78_CycleMeanFireSize"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "2021–2025 national mean (ha)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "2021–2025": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_q2waterfallsteps.step": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Q2WaterfallSteps",
+			          "ConceptualProperty": "Step"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Decomposition step": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
