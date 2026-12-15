@@ -1,9 +1,9 @@
 # Data, course materials and generated outputs
-_02_data/
-_01_references/
+_01_data/
+_00_references/
 PBI_CLASS/
 _05_analysis/
-_06_reports/
+_03_reports/
 **/*.pbix
 **/.pbi/
 

@@ -810,7 +810,7 @@ table fact_fires
 				        Binary.Buffer(
 				            Web.Contents(
 				                pRepositoryURL,
-				                [RelativePath = "_02_data/_03_bi/fact_fires.parquet"]
+				                [RelativePath = "_01_data/_03_bi/fact_fires.parquet"]
 				            )
 				        )
 				    )

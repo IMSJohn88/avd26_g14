@@ -79,7 +79,7 @@ target/
 .ipynb_checkpoints
 
 # Temporary Jupyter kernel IPC sockets
-/_03_notebooks/kernel-ipc-*
+/_02_notebooks/kernel-ipc-*
 
 # IPython
 profile_default/
@@ -222,31 +222,32 @@ __marimo__/
 
 
 # University materials and local dataset layers
-/_01_references/
+/_00_references/
 /PBI_CLASS/
-/_02_data/**
-!/_02_data/_01_raw/
-/_02_data/_01_raw/*
-!/_02_data/_01_raw/.gitkeep
+/_01_data/**
+!/_01_data/_01_raw/
+/_01_data/_01_raw/*
+!/_01_data/_01_raw/.gitkeep
 /_00_data/_01_raw/*
 !/_00_data/_01_raw/.gitkeep
 
 # Keep data layers local and allow empty directory placeholders
-!/_02_data/_02_processed/
-!/_02_data/_02_processed/.gitkeep
-!/_02_data/_03_bi/
-!/_02_data/_03_bi/.gitkeep
-!/_02_data/_03_bi/fact_fires.parquet
+!/_01_data/_02_processed/
+!/_01_data/_02_processed/.gitkeep
+!/_01_data/_03_bi/
+!/_01_data/_03_bi/.gitkeep
+!/_01_data/_03_bi/fact_fires.parquet
 
 # Power BI Desktop local state
 **/.pbi/cache.abf
 **/.pbi/localSettings.json
 
-# Local profiling reports and temporary generation directories
-/_05_analysis/_00_data_profiling.html
-/_05_analysis/tmp*/
-/_02_data/_02_processed/tmp*/
-/_02_data/_03_bi/tmp*/
+# Local recovery archives awaiting an external archive location
+/_05_analysis/
+
+# Temporary generation directories
+/_01_data/_02_processed/tmp*/
+/_01_data/_03_bi/tmp*/
 /.tmp/
 *.tmp
 *.swp

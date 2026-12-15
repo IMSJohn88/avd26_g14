@@ -4,8 +4,8 @@ from pathlib import Path
 
 import duckdb
 
-COMPLETE_PARQUET = Path("_02_data/_02_processed/fogos.parquet")
-ANALYTICAL_PARQUET = Path("_02_data/_02_processed/fogos_analysis.parquet")
+COMPLETE_PARQUET = Path("_01_data/_02_processed/fogos.parquet")
+ANALYTICAL_PARQUET = Path("_01_data/_02_processed/fogos_analysis.parquet")
 
 
 def open_connection(*, temp_directory=None):

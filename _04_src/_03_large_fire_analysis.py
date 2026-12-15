@@ -7,7 +7,7 @@ import pandas as pd
 from _01_common import quoted, quoted_value
 from _02_metrics import LARGE_FIRE_HECTARES
 
-BI_FACT_PARQUET = Path("_02_data/_03_bi/fact_fires.parquet")
+BI_FACT_PARQUET = Path("_01_data/_03_bi/fact_fires.parquet")
 REFERENCE, CYCLE = "2016–2020", "2021–2025"
 PERIODS = [REFERENCE, CYCLE]
 SIZE_CATEGORIES = ["≤100 ha", ">100 ha"]

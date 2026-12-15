@@ -1,6 +1,6 @@
 # TerraGuard 2030 · Power BI fact table
 
-`_02_data/_03_bi/fact_fires.parquet` contains one row per distinct SGIF record in mainland Portugal from 2000 to 2025, including recorded reignitions. The workflow reads `fogos_analysis.parquet` and uses the complete `fogos.parquet` only for parent linkage. The [explanatory notebook](../_03_notebooks/_03_nb_explanation.ipynb) reconciles the existing export and links to the validated export procedure. This is the single export published in `IMSJohn88/avd26_g14`. Raw and intermediate datasets remain local.
+`_01_data/_03_bi/fact_fires.parquet` contains one row per distinct SGIF record in mainland Portugal from 2000 to 2025, including recorded reignitions. The workflow reads `fogos_analysis.parquet` and uses the complete `fogos.parquet` only for parent linkage. The [explanatory notebook](../_02_notebooks/_03_nb_explanation.ipynb) reconciles the existing export and links to the validated export procedure. This is the single export published in `IMSJohn88/avd26_g14`. Raw and intermediate datasets remain local.
 
 ## Attribution and linkage
 
@@ -12,7 +12,7 @@ SGIF keys identify fire records and can be joined to the original public databas
 
 ## Import context
 
-The published Parquet is the report's sole imported data file. The Power Query source uses `Web.Contents` with the repository-relative path, buffers the binary and passes it to `Parquet.Document`. Use the README for the anonymous connection and the explanatory notebook for model checks. [Open and refresh](../README.md#power-bi-data-connection) · [Model checks](../_03_notebooks/_03_nb_explanation.ipynb#power-bi-desktop-verification)
+The published Parquet is the report's sole imported data file. The Power Query source uses `Web.Contents` with the repository-relative path, buffers the binary and passes it to `Parquet.Document`. Use the README for the anonymous connection and the explanatory notebook for model checks. [Open and refresh](../README.md#power-bi-data-connection) · [Model checks](../_02_notebooks/_03_nb_explanation.ipynb#power-bi-desktop-verification)
 
 ## Retained source fields
 
@@ -128,7 +128,7 @@ The calculated `_LargeParentReignitionCurve` table has 14 rows, seven elapsed-ho
 
 ## Metric definitions
 
-The dataset notebook defines M01–M08. The principal report populations and units are summarised below. [Dataset notebook, §06](../_03_notebooks/_01_nb_dataset.ipynb)
+The dataset notebook defines M01–M08. The principal report populations and units are summarised below. [Dataset notebook, §06](../_02_notebooks/_01_nb_dataset.ipynb)
 
 | Question and measure | Population and denominator |
 | --- | --- |
@@ -148,4 +148,4 @@ The dataset notebook defines M01–M08. The principal report populations and uni
 | Q4 | `_06` counts large fires across all 18 mainland districts and the local calendar. Categories with eligible recorded fires can show zero large fires. `_87` counts records with eligible reported area. `_07` divides `_06` by `_87` in the weather or hazard stratum. The structural-hazard chart uses broad daily FWI 30–<50 and excludes the source sentinel −1. |
 | Q5 | `_83` counts affected parents, `_84` counts the fixed seven-day eligible cohort, `_85` is the cumulative observed rate, and `_86` is the share among parents affected within seven days. The administrative cutoff is the latest UTC alert in the same fact release. The line connects calculated checkpoints. |
 
-The explanatory notebook documents design and reconciliation. The model’s saved supporting DAX query retains FWI and vegetation coverage, intervention and summer schedules, and the separate child-period linkage audit. [Desktop verification](../_03_notebooks/_03_nb_explanation.ipynb#power-bi-desktop-verification) · [Saved supporting DAX query](<../_06_reports/TerraGuard2030/TerraGuard2030.SemanticModel/DAXQueries/Query 1.dax>)
+The explanatory notebook documents design and reconciliation. The model’s saved supporting DAX query retains FWI and vegetation coverage, intervention and summer schedules, and the separate child-period linkage audit. [Desktop verification](../_02_notebooks/_03_nb_explanation.ipynb#power-bi-desktop-verification) · [Saved supporting DAX query](<../_03_reports/TerraGuard2030/TerraGuard2030.SemanticModel/DAXQueries/Query 1.dax>)
