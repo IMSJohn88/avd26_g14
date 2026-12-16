@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "8da9d96d386560f1cc5e",
   "position": {
-    "x": 558,
-    "y": 72,
+    "x": 562,
+    "y": 66,
     "z": 10000,
-    "height": 72,
-    "width": 354,
+    "height": 65,
+    "width": 345,
     "tabOrder": 10000
   },
   "visual": {
@@ -21,9 +21,10 @@
                   {
                     "value": "Q2 · What problem remains unresolved?",
                     "textStyle": {
-                      "fontSize": "9pt",
+                      "fontSize": "9.5pt",
                       "color": "#535D57",
-                      "fontWeight": "bold"
+                      "fontWeight": "bold",
+                      "fontFamily": "Segoe UI"
                     }
                   }
                 ]
@@ -31,11 +32,24 @@
               {
                 "textRuns": [
                   {
-                    "value": "Almost the entire increase comes from large fires",
+                    "value": "Large fires drive the increase",
                     "textStyle": {
-                      "fontSize": "15pt",
+                      "fontSize": "13pt",
                       "color": "#2B2B2B",
-                      "fontWeight": "bold"
+                      "fontWeight": "bold",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Share of the national mean-size increase",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#2B2B2B",
+                      "fontFamily": "Segoe UI"
                     }
                   }
                 ]

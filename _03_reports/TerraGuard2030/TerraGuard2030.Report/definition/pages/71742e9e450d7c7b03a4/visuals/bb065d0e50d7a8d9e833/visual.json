@@ -3,10 +3,10 @@
   "name": "bb065d0e50d7a8d9e833",
   "position": {
     "x": 32,
-    "y": 255,
+    "y": 328,
     "z": 7000,
-    "height": 36,
-    "width": 148,
+    "height": 43,
+    "width": 174,
     "tabOrder": 7000
   },
   "visual": {
@@ -21,9 +21,10 @@
                   {
                     "value": "Mean fire size",
                     "textStyle": {
-                      "fontSize": "9.5pt",
+                      "fontSize": "10pt",
                       "color": "#2B2B2B",
-                      "fontWeight": "bold"
+                      "fontWeight": "bold",
+                      "fontFamily": "Segoe UI"
                     }
                   }
                 ]
@@ -33,8 +34,9 @@
                   {
                     "value": "0% target · missed",
                     "textStyle": {
-                      "fontSize": "9pt",
-                      "color": "#535D57"
+                      "fontSize": "9.5pt",
+                      "color": "#535D57",
+                      "fontFamily": "Segoe UI"
                     }
                   }
                 ]

@@ -3,10 +3,10 @@
   "name": "e8818631ba3ca2cfd2c2",
   "position": {
     "x": 32,
-    "y": 72,
+    "y": 66,
     "z": 2000,
-    "height": 72,
-    "width": 354,
+    "height": 65,
+    "width": 337,
     "tabOrder": 2000
   },
   "visual": {
@@ -21,9 +21,10 @@
                   {
                     "value": "Q1 · Are we meeting the plan?",
                     "textStyle": {
-                      "fontSize": "9pt",
+                      "fontSize": "9.5pt",
                       "color": "#535D57",
-                      "fontWeight": "bold"
+                      "fontWeight": "bold",
+                      "fontFamily": "Segoe UI"
                     }
                   }
                 ]
@@ -31,11 +32,12 @@
               {
                 "textRuns": [
                   {
-                    "value": "Fewer fires, but greater average severity",
+                    "value": "Fewer fires, larger on average",
                     "textStyle": {
-                      "fontSize": "14pt",
+                      "fontSize": "13pt",
                       "color": "#2B2B2B",
-                      "fontWeight": "bold"
+                      "fontWeight": "bold",
+                      "fontFamily": "Segoe UI"
                     }
                   }
                 ]
@@ -43,10 +45,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Two targets met. Mean size rose from 12.34 to 14.31 ha.",
+                    "value": "National mean size · 12.34 → 14.31 ha",
                     "textStyle": {
-                      "fontSize": "9pt",
-                      "color": "#2B2B2B"
+                      "fontSize": "10pt",
+                      "color": "#2B2B2B",
+                      "fontFamily": "Segoe UI"
                     }
                   }
                 ]

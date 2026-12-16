@@ -3,10 +3,10 @@
   "name": "de125ac5061a81ff16b4",
   "position": {
     "x": 32,
-    "y": 144,
+    "y": 137,
     "z": 4000,
-    "height": 110,
-    "width": 506,
+    "height": 266,
+    "width": 510,
     "tabOrder": 4000
   },
   "visual": {
@@ -171,7 +171,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "9.5D"
                 }
               }
             },
@@ -185,7 +185,7 @@
             "innerPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "28D"
+                  "Value": "26D"
                 }
               }
             },
@@ -193,6 +193,13 @@
               "expr": {
                 "Literal": {
                   "Value": "10D"
+                }
+              }
+            },
+            "preferredCategoryWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
                 }
               }
             }
@@ -247,11 +254,18 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "9D"
                 }
               }
             },
             "gridlineShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "logAxisScale": {
               "expr": {
                 "Literal": {
                   "Value": "false"
@@ -301,7 +315,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "10D"
                 }
               }
             },
@@ -467,28 +481,28 @@
             "left": {
               "expr": {
                 "Literal": {
-                  "Value": "7D"
+                  "Value": "3D"
                 }
               }
             },
             "right": {
               "expr": {
                 "Literal": {
-                  "Value": "7D"
+                  "Value": "3D"
                 }
               }
             },
             "top": {
               "expr": {
                 "Literal": {
-                  "Value": "1D"
+                  "Value": "0D"
                 }
               }
             },
             "bottom": {
               "expr": {
                 "Literal": {
-                  "Value": "1D"
+                  "Value": "0D"
                 }
               }
             }
@@ -508,7 +522,14 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Favourable variance against fictional targets (pp)'"
+                  "Value": "'Favourable variance against fictional targets'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10.5D"
                 }
               }
             },
@@ -523,13 +544,6 @@
                 }
               }
             },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "9D"
-                }
-              }
-            },
             "bold": {
               "expr": {
                 "Literal": {
@@ -541,6 +555,44 @@
               "expr": {
                 "Literal": {
                   "Value": "'left'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Percentage points · positive is favourable · hover for actuals and targets'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9.5D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#535D57'"
+                    }
+                  }
                 }
               }
             }

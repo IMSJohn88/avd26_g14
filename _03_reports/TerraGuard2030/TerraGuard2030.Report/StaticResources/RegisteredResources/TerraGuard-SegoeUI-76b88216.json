@@ -1,0 +1,17 @@
+{
+  "name": "TerraGuard-SegoeUI-76b88216.json",
+  "textClasses": {
+    "label": {
+      "fontFace": "Segoe UI"
+    },
+    "title": {
+      "fontFace": "Segoe UI Semibold"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold"
+    }
+  }
+}

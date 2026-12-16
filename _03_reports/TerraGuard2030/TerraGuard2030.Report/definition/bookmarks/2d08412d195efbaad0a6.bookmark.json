@@ -1,0 +1,63 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "During",
+  "name": "2d08412d195efbaad0a6",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "2ced3e064daba15be73b",
+      "bce7d564213bd7608e9e",
+      "b1533f2cbda1e4763f34",
+      "a3450210147f415ed4e3",
+      "5e072c8a4991f6972142",
+      "66efce1f3d64b05f5c1a",
+      "a13d3f8cc7038e758d73",
+      "de244354f55a095b0106",
+      "ff54d316d1093934db8f",
+      "6bea7290e6b5ed8adb9a",
+      "6adb1bbc8f1ab11eedf5",
+      "680599d30120ae781557",
+      "65e4e0c1894ef8c0782c",
+      "a0ed988cee35176b5524",
+      "73cf153c9d854fb72cfb",
+      "64710e57d0e64e3697b9",
+      "de90f89072716f3ddd69",
+      "82666cdeb1b7dae497e9",
+      "3b73468777fda9d4425a",
+      "dde6336bc20b0fe6feb9",
+      "632a5494225b295d274b",
+      "654cc0658aec5964a6d8",
+      "1025b1c26086efadd3db",
+      "f864089ce36b6d40937d",
+      "7bddf98beb81cf0772d1",
+      "5bcca2f8bc4ad04ab263",
+      "5efa2b70cb4820f82527",
+      "5f1d958bb349f0453a87",
+      "7cd97486fe2128f0c323",
+      "74c7fc03ccda7583b32d",
+      "cc95aeeb613c0940434b"
+    ],
+    "suppressActiveSection": true,
+    "suppressData": true
+  },
+  "explorationState": {
+    "version": "1.0",
+    "activeSection": "b9ec134fe4e8bda1b871",
+    "sections": {
+      "b9ec134fe4e8bda1b871": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "2ced3e064daba15be73b": {
+            "isHidden": true
+          },
+          "6bea7290e6b5ed8adb9a": {
+            "isHidden": false
+          },
+          "632a5494225b295d274b": {
+            "isHidden": true
+          }
+        }
+      }
+    }
+  }
+}

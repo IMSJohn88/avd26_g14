@@ -774,6 +774,19 @@ table fact_fires
 		summarizeBy: none
 		sortByColumn: daily_fwi_5_lower
 
+	/// Broad daily FWI labels for Q4. Valid joint observations are selected in the Q4 visuals.
+	column q4_fwi_band = IF([fwi_band] = "<10", "0–<10", [fwi_band])
+		dataType: string
+		lineageTag: bb497929-cfae-5184-a6d8-4408c0c67de4
+		summarizeBy: none
+		sortByColumn: fwi_band_sort
+
+	/// One native bubble category for each joint band.
+	column q4_environment_cell = [q4_fwi_band] & " FWI × " & [hazard_band] & " hazard"
+		dataType: string
+		lineageTag: ce07f89d-c7ef-5a2f-a898-7995939f11d5
+		summarizeBy: none
+
 	/// Mainland Portugal district and municipality drill-down.
 	hierarchy Geography
 		lineageTag: 5e977717-bf63-41bf-b0ea-0b68804fa0f2

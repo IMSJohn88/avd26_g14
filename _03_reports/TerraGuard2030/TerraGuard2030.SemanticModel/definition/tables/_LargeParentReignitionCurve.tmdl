@@ -37,6 +37,13 @@ table _LargeParentReignitionCurve
 		isNameInferred
 		sourceColumn: [Affected within seven days]
 
+	/// Display windows in the same chronological order as the numerical checkpoints.
+	column 'Monitoring window' = IF([Elapsed hours] = 168, "7 days", FORMAT([Elapsed hours], "0") & " hours")
+		dataType: string
+		lineageTag: 772b450a-e31b-56fc-a996-6a9dbff97983
+		summarizeBy: none
+		sortByColumn: 'Elapsed hours'
+
 	partition _LargeParentReignitionCurve = calculated
 		mode: import
 		source =

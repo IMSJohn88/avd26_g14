@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "41171b4308e99983405a",
   "position": {
-    "x": 184,
-    "y": 249,
+    "x": 210,
+    "y": 310,
     "z": 8000,
-    "height": 68,
-    "width": 354,
+    "height": 78,
+    "width": 332,
     "tabOrder": 8000
   },
   "visual": {
@@ -185,14 +185,14 @@
             "innerPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "28D"
+                  "Value": "25D"
                 }
               }
             },
-            "outerPadding": {
+            "preferredCategoryWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "18D"
                 }
               }
             }
@@ -247,7 +247,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "8.5D"
                 }
               }
             },
@@ -255,6 +255,31 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "logAxisScale": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "scaleToFit": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#535D57'"
+                    }
+                  }
                 }
               }
             }
@@ -301,7 +326,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "9.5D"
                 }
               }
             },
@@ -313,6 +338,13 @@
                       "Value": "'#2B2B2B'"
                     }
                   }
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
                 }
               }
             }
@@ -426,28 +458,28 @@
             "left": {
               "expr": {
                 "Literal": {
-                  "Value": "7D"
+                  "Value": "5D"
                 }
               }
             },
             "right": {
               "expr": {
                 "Literal": {
-                  "Value": "7D"
+                  "Value": "5D"
                 }
               }
             },
             "top": {
               "expr": {
                 "Literal": {
-                  "Value": "1D"
+                  "Value": "0D"
                 }
               }
             },
             "bottom": {
               "expr": {
                 "Literal": {
-                  "Value": "1D"
+                  "Value": "0D"
                 }
               }
             }

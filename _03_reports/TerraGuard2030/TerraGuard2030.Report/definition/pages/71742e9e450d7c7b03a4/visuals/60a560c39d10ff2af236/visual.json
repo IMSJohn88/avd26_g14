@@ -3,10 +3,10 @@
   "name": "60a560c39d10ff2af236",
   "position": {
     "x": 32,
-    "y": 204,
+    "y": 246,
     "z": 5000,
-    "height": 36,
-    "width": 148,
+    "height": 43,
+    "width": 174,
     "tabOrder": 5000
   },
   "visual": {
@@ -21,9 +21,10 @@
                   {
                     "value": "Reported burned area",
                     "textStyle": {
-                      "fontSize": "9.5pt",
+                      "fontSize": "10pt",
                       "color": "#2B2B2B",
-                      "fontWeight": "bold"
+                      "fontWeight": "bold",
+                      "fontFamily": "Segoe UI"
                     }
                   }
                 ]
@@ -33,8 +34,9 @@
                   {
                     "value": "−30% target · met",
                     "textStyle": {
-                      "fontSize": "9pt",
-                      "color": "#535D57"
+                      "fontSize": "9.5pt",
+                      "color": "#535D57",
+                      "fontFamily": "Segoe UI"
                     }
                   }
                 ]

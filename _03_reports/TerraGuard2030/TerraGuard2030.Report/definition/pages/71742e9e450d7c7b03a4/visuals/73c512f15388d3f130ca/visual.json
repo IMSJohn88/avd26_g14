@@ -1,0 +1,203 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "73c512f15388d3f130ca",
+  "position": {
+    "x": 1400,
+    "y": 677,
+    "z": 41000,
+    "height": 54,
+    "width": 488,
+    "tabOrder": 41000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Rate among eligible fires ",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#535D57",
+                      "fontFamily": "Segoe UI"
+                    }
+                  },
+                  {
+                    "value": "  ● ",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#F3FAF5",
+                      "fontFamily": "Segoe UI"
+                    }
+                  },
+                  {
+                    "value": "0%",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#2B2B2B",
+                      "fontFamily": "Segoe UI"
+                    }
+                  },
+                  {
+                    "value": "  ● ",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#D9EFE1",
+                      "fontFamily": "Segoe UI"
+                    }
+                  },
+                  {
+                    "value": ">0–<1%",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#2B2B2B",
+                      "fontFamily": "Segoe UI"
+                    }
+                  },
+                  {
+                    "value": "  ● ",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#B4DCC3",
+                      "fontFamily": "Segoe UI"
+                    }
+                  },
+                  {
+                    "value": "1–<3%",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#2B2B2B",
+                      "fontFamily": "Segoe UI"
+                    }
+                  },
+                  {
+                    "value": "  ● ",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#79B993",
+                      "fontFamily": "Segoe UI"
+                    }
+                  },
+                  {
+                    "value": "3–<7%",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#2B2B2B",
+                      "fontFamily": "Segoe UI"
+                    }
+                  },
+                  {
+                    "value": "  ● ",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#226B44",
+                      "fontFamily": "Segoe UI"
+                    }
+                  },
+                  {
+                    "value": "≥7%",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#2B2B2B",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Blank · no eligible fires. 0% · eligible fires, none above 100 ha.",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#535D57",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Most large fires · 56/890 at FWI 30–<50 and hazard 4–5.",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#535D57",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

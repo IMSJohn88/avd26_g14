@@ -981,6 +981,158 @@ table _Measures
 
 		formatStringDefinition = IF(SELECTEDVALUE(_Q2WaterfallSteps[StepOrder]) IN { 2, 3 }, "+0.00;-0.00;0.00", "0.00")
 
+	/// National median of individually eligible large fires, including missing cause classifications.
+	measure _93_NationalMedianLargeFireSize = CALCULATE([_75_MedianLargeFireSize], REMOVEFILTERS(fact_fires[cause_display], fact_fires[cause_group]))
+		formatString: #,##0.00
+		displayFolder: 08 - Large-Fire Burden
+		lineageTag: f33b6522-8367-5e68-9c6f-8f68b3f1a3bf
+
+	/// Q3 scatter point colour by displayed recorded cause.
+	measure _94_Q3CauseAccentColour = IF(SELECTEDVALUE(fact_fires[cause_display]) = "Imputable deliberate fires", "#2E8B57", "#B4B8B5")
+		displayFolder: 08 - Large-Fire Burden
+		lineageTag: 50cb9798-ad16-50ff-b553-34ec0af424c2
+
+	/// Q4 national median across individual large fires, independent of district.
+	measure _95_Q4NationalMedianLargeFireSize = CALCULATE([_93_NationalMedianLargeFireSize], REMOVEFILTERS(fact_fires[district]))
+		formatString: #,##0.00
+		displayFolder: 09 - Q4 Operational Intelligence
+		lineageTag: e7dc106c-fb78-5028-b80d-0ac2aa02f3a6
+
+	/// Q4 focus districts, selected for frequency and typical severity.
+	measure _96_Q4DistrictColour = IF(SELECTEDVALUE(fact_fires[district]) IN { "Vila Real", "Viseu", "Guarda" }, "#2E8B57", "#B4B8B5")
+		displayFolder: 09 - Q4 Operational Intelligence
+		lineageTag: 8af0811a-c7a1-5e55-88c4-bb1c1a6e8dc4
+
+	/// Q4 count for populated cells. No eligible recorded fires leaves a blank.
+	measure _97_Q4EligibleLargeFireCount = IF([_87_AreaEligibleEvents] > 0, COALESCE([_06_LargeEvents], 0))
+		formatString: #,##0
+		displayFolder: 09 - Q4 Operational Intelligence
+		lineageTag: 917eaa50-41a1-559f-9111-95653d4e099b
+
+	/// Q4 within-cell observed rate. Populated cells with no large fires are zero; an empty denominator is blank.
+	measure _98_Q4ObservedLargeFireRate = IF([_87_AreaEligibleEvents] > 0, COALESCE([_07_LargeEventShare], 0))
+		formatString: 0.00%
+		displayFolder: 09 - Q4 Operational Intelligence
+		lineageTag: 26939fdc-9b7c-5b29-87d4-83d3e6f34237
+
+	/// Numeric Q4 rate with the numerator and denominator displayed in the matrix cell.
+	measure _99_Q4EnvironmentalRateCell = [_98_Q4ObservedLargeFireRate]
+		displayFolder: 09 - Q4 Operational Intelligence
+		lineageTag: 84608aeb-35e5-518b-be67-5f9feee5d2be
+
+		formatStringDefinition =
+				VAR Quote = UNICHAR(34)
+				VAR LargeCount = FORMAT([_97_Q4EligibleLargeFireCount], "0")
+				VAR EligibleCount = FORMAT([_87_AreaEligibleEvents], "0")
+				RETURN "0.00% " & Quote & LargeCount & "/" & EligibleCount & Quote
+
+	/// Ordinal daily FWI position for the Q4 bubbles.
+	measure _100_Q4FwiBandPosition = IF([_87_AreaEligibleEvents] > 0, SELECTEDVALUE(fact_fires[fwi_band_sort]))
+		formatString: 0
+		displayFolder: 09 - Q4 Operational Intelligence
+		lineageTag: b94b21d5-e45e-5bba-9468-a108c27d00ee
+
+	/// Ordinal hazard position for the Q4 bubbles, excluding the existing below-zero category.
+	measure _101_Q4HazardBandPosition = IF([_87_AreaEligibleEvents] > 0 && HASONEVALUE(fact_fires[hazard_band_sort]), SELECTEDVALUE(fact_fires[hazard_band_sort]) - 1)
+		formatString: 0
+		displayFolder: 09 - Q4 Operational Intelligence
+		lineageTag: b7bf4343-35f2-50e8-aebc-1c9d592db8a0
+
+	/// Common descriptive environmental colours for the Q4 matrix and bubbles.
+	measure _102_Q4EnvironmentalColour =
+			VAR Rate = [_98_Q4ObservedLargeFireRate]
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(Rate), "#F1F3F2",
+			        Rate = 0, "#F3FAF5",
+			        Rate < 0.01, "#D9EFE1",
+			        Rate < 0.03, "#B4DCC3",
+			        Rate < 0.07, "#79B993",
+			        "#226B44"
+			    )
+		displayFolder: 09 - Q4 Operational Intelligence
+		lineageTag: 0b23a113-b71b-55c4-a7c1-5eedec91d63c
+
+	/// Affected large parents in the selected parent period, independent of the displayed checkpoint.
+	measure _103_Q5AffectedWithinSevenDays =
+			CALCULATE(SELECTEDVALUE(_LargeParentReignitionCurve[Affected within seven days]),
+			    REMOVEFILTERS(_LargeParentReignitionCurve[Elapsed hours], _LargeParentReignitionCurve[Monitoring window]))
+		formatString: #,##0
+		displayFolder: 09 - Parent Follow-up
+		lineageTag: f53d83e8-0bae-5afd-9eae-097eeb01700b
+
+	/// Observed seven-day linked reignition rate for all eligible large parents.
+	measure _104_Q5LargeSevenDayRate =
+			CALCULATE([_85_CumulativeObservedReignitionRate], REMOVEFILTERS(_LargeParentReignitionCurve[Monitoring window]),
+			    _LargeParentReignitionCurve[Elapsed hours] = 168)
+		formatString: 0.00%
+		displayFolder: 09 - Parent Follow-up
+		lineageTag: 1f999117-7f21-5088-a1ba-49adff8f5e15
+
+	/// Observed seven-day linked reignition rate for eligible parents up to 100 reported hectares.
+	measure _105_Q5SmallerSevenDayRate =
+			VAR ParentPeriod = SELECTEDVALUE(_LargeParentReignitionCurve[Parent period])
+			VAR Cutoff = CALCULATE(MAX(fact_fires[alert_utc]), REMOVEFILTERS(fact_fires))
+			VAR EligibleSmallerParents =
+			    CALCULATETABLE(
+			        VALUES(fact_fires[sgif_event_id]),
+			        FILTER(
+			            ALL(fact_fires),
+			            fact_fires[strategic_period] = ParentPeriod
+			                && NOT ISBLANK(fact_fires[reported_area_ha])
+			                && fact_fires[reported_area_ha] >= 0
+			                && fact_fires[reported_area_ha] <= 100
+			                && fact_fires[has_usable_cause_code] = TRUE()
+			                && fact_fires[is_recorded_reignition] == FALSE()
+			                && LEN(TRIM(fact_fires[sgif_event_id])) > 0
+			                && LEN(TRIM(fact_fires[district])) > 0
+			                && LEN(TRIM(fact_fires[municipality])) > 0
+			                && NOT ISBLANK(fact_fires[alert_utc])
+			                && NOT ISBLANK(fact_fires[reported_end_utc])
+			                && fact_fires[reported_end_utc] >= fact_fires[alert_utc]
+			                && fact_fires[reported_end_utc] + 7 <= Cutoff
+			        )
+			    )
+			VAR AffectedSmallerParents =
+			    CALCULATE(
+			        [_74_DistinctTimedParents],
+			        REMOVEFILTERS(fact_fires),
+			        TREATAS(EligibleSmallerParents, fact_fires[parent_sgif_id]),
+			        fact_fires[is_recorded_reignition] = TRUE(),
+			        fact_fires[parent_link_valid] = TRUE(),
+			        fact_fires[post_end_gap_hours] > 0 && fact_fires[post_end_gap_hours] <= 168
+			    )
+			RETURN DIVIDE(COALESCE(AffectedSmallerParents, 0), COUNTROWS(EligibleSmallerParents))
+		formatString: 0.00%
+		displayFolder: 09 - Parent Follow-up
+		lineageTag: 960f9a1f-399c-5f11-988f-82d91d633415
+
+	/// Ratio of the two unrounded seven-day observed rates.
+	measure _106_Q5SevenDayRateRatio = DIVIDE([_104_Q5LargeSevenDayRate], [_105_Q5SmallerSevenDayRate])
+		formatString: 0.00"×"
+		displayFolder: 09 - Parent Follow-up
+		lineageTag: 8ce782bf-c5d3-5bb0-923b-a650104c1780
+
+	/// Absolute rates shown alongside the relative-rate headline.
+	measure _107_Q5SevenDayRateComparison =
+			IF(NOT ISBLANK([_106_Q5SevenDayRateRatio]),
+			    FORMAT([_104_Q5LargeSevenDayRate], "0.00%") & " large vs " & FORMAT([_105_Q5SmallerSevenDayRate], "0.00%") & " smaller")
+		displayFolder: 09 - Parent Follow-up
+		lineageTag: 5a5cc000-f23b-5101-afa5-98bb5228bbcf
+
+	/// Q5 presentation series for the pilot window, including the 48-hour checkpoint.
+	measure _108_Q5PilotWindowLine = IF(SELECTEDVALUE(_LargeParentReignitionCurve[Elapsed hours]) <= 48, [_86_CumulativeAffectedParentShare])
+		formatString: 0.00%
+		displayFolder: 09 - Parent Follow-up
+		lineageTag: 4731bcbc-e8aa-562b-91f2-583dcdc32ea3
+
+	/// Q5 presentation series from the shared 48-hour checkpoint through seven days.
+	measure _109_Q5AfterPilotWindowLine = IF(SELECTEDVALUE(_LargeParentReignitionCurve[Elapsed hours]) >= 48, [_86_CumulativeAffectedParentShare])
+		formatString: 0.00%
+		displayFolder: 09 - Parent Follow-up
+		lineageTag: d15c070b-48ea-568b-9b3a-2a8bf58a686c
+
 	column Placeholder
 		lineageTag: 63066990-c4d7-4785-be91-d7f374bca651
 		isNameInferred

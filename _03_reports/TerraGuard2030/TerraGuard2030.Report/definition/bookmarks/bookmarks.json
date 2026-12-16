@@ -1,0 +1,24 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmarksMetadata/1.0.0/schema.json",
+  "items": [
+    {
+      "name": "52e2fd83fdf6cebcce78",
+      "displayName": "TerraGuard Interactive Lifecycle",
+      "children": [
+        "bf7266c826a346ce6c4b",
+        "2d08412d195efbaad0a6",
+        "b0d4bfa225636012f28a"
+      ]
+    },
+    {
+      "name": "3ee653d9a8a5a03fd8f3",
+      "displayName": "TerraGuard Interactive Lifecycle V2",
+      "children": [
+        "064de3fa726eb82cc396",
+        "0b0a3abc97e47007b19e",
+        "000b260f15e16d565357",
+        "168ceffafb3b1bf80c24"
+      ]
+    }
+  ]
+}

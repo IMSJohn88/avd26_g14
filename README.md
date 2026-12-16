@@ -81,7 +81,7 @@ https://raw.githubusercontent.com/IMSJohn88/avd26_g14/terraguard_dev_integration
 
 ## Current status and remaining work
 
-The five-question notebooks, semantic model and ten-chart **01 - Baseline** are implemented. **02 - Refined** and **03 - Refined Alternative** contain Q1 and Q2 in PBIR and await Desktop review. Q3–Q5 refinement, The Page, the presentation and final academic report remain outstanding. [Academic requirements and deadlines](AGENTS.md#academic-evidence-and-delivery)
+The five-question notebooks, semantic model and ten-chart **01 - Baseline** are implemented. **02 - Refined** and **03 - Refined Alternative** contain Q1–Q5 in PBIR and await Desktop review. Two initial executive candidates, **04 - The Page - Strategic Narrative** and **05 - The Page - Investor Briefing**, await Desktop review and final selection. The presentation and final academic report remain outstanding. [Academic requirements and deadlines](AGENTS.md#academic-evidence-and-delivery)
 
 ## Repository structure
 
