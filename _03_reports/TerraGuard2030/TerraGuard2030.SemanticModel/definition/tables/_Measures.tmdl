@@ -3,32 +3,32 @@ table _Measures
 	lineageTag: 7781ba24-b62e-4b1b-8532-b71bd0dbea09
 
 	/// Distinct nonblank SGIF event count, including recorded reignitions.
-	measure _01_RecordedEvents = COALESCE(DISTINCTCOUNTNOBLANK(fact_fires[sgif_event_id]), 0)
+	measure 'Recorded Fire Count' = COALESCE(DISTINCTCOUNTNOBLANK(fact_fires[sgif_event_id]), 0)
 		formatString: #,##0
-		displayFolder: 01 - Core Metrics
+		displayFolder: 00 - Base Measures
 		lineageTag: f9ec5564-6309-43d9-a597-212d3cde252f
 
 	/// Distinct exact code-711 events. Blank if the selected population has no usable cause codes.
-	measure _02_RecordedReignitions =
+	measure 'Recorded Reignition Count' =
 			VAR UsableCauseEvents =
 			    CALCULATE(
-			        [_01_RecordedEvents],
+			        [Recorded Fire Count],
 			        KEEPFILTERS(fact_fires[has_usable_cause_code] = TRUE())
 			    )
 			RETURN
 			    IF(
 			        UsableCauseEvents > 0,
 			        CALCULATE(
-			            [_01_RecordedEvents],
+			            [Recorded Fire Count],
 			            KEEPFILTERS(fact_fires[is_recorded_reignition] = TRUE())
 			        )
 			    )
 		formatString: #,##0
-		displayFolder: 01 - Core Metrics
+		displayFolder: 05 - Post-Fire Monitoring\Recorded Reignition Alerts
 		lineageTag: 4fe21880-ece0-4307-bbd5-c1fc6fc7af09
 
 	/// Sum of nonblank, nonnegative reported event area in hectares. Includes reported zeros.
-	measure _03_ReportedArea =
+	measure 'Reported Burned Area' =
 			CALCULATE(
 			    SUM(fact_fires[reported_area_ha]),
 			    KEEPFILTERS(
@@ -37,11 +37,11 @@ table _Measures
 			    )
 			)
 		formatString: #,##0.00
-		displayFolder: 01 - Core Metrics
+		displayFolder: 00 - Base Measures
 		lineageTag: b3d03b42-d617-4c51-bc8a-d53df8ba1b40
 
 	/// Mean reported hectares per eligible event. Includes reported zeros.
-	measure _04_MeanFireSize =
+	measure 'Mean Fire Size' =
 			CALCULATE(
 			    AVERAGE(fact_fires[reported_area_ha]),
 			    KEEPFILTERS(
@@ -50,11 +50,11 @@ table _Measures
 			    )
 			)
 		formatString: #,##0.0000
-		displayFolder: 01 - Core Metrics
+		displayFolder: 00 - Base Measures
 		lineageTag: ece43c74-8028-4d60-a0be-f5ee48bc786f
 
 	/// Median reported hectares per eligible event. Includes reported zeros.
-	measure _05_MedianFireSize =
+	measure 'Median Fire Size' =
 			CALCULATE(
 			    MEDIAN(fact_fires[reported_area_ha]),
 			    KEEPFILTERS(
@@ -63,50 +63,50 @@ table _Measures
 			    )
 			)
 		formatString: #,##0.0000
-		displayFolder: 01 - Core Metrics
+		displayFolder: 00 - Base Measures
 		lineageTag: 454b2ba9-e21e-4cb5-adf9-42e2ff2d2daa
 
 	/// Distinct events strictly above 100 reported hectares. Blank if no reported area is eligible.
-	measure _06_LargeEvents =
-			VAR EligibleEvents = [_87_AreaEligibleEvents]
+	measure 'Large Fire Count' =
+			VAR EligibleEvents = [Recorded Fires with Eligible Reported Area]
 			RETURN
 			    IF(
 			        EligibleEvents > 0,
-			        CALCULATE([_01_RecordedEvents], KEEPFILTERS(fact_fires[is_large] = TRUE()))
+			        CALCULATE([Recorded Fire Count], KEEPFILTERS(fact_fires[is_large] = TRUE()))
 			    )
 		formatString: #,##0
-		displayFolder: 01 - Core Metrics
+		displayFolder: 00 - Base Measures
 		lineageTag: aa6a67cf-99e4-4dad-ac90-1fc8b14e3557
 
 	/// Large events divided by events with eligible reported area. Blank if the denominator is empty.
-	measure _07_LargeEventShare =
-			VAR EligibleEvents = [_87_AreaEligibleEvents]
+	measure 'Large Fire Rate Among Area-Eligible Records %' =
+			VAR EligibleEvents = [Recorded Fires with Eligible Reported Area]
 			RETURN
-			    DIVIDE([_06_LargeEvents], EligibleEvents)
+			    DIVIDE([Large Fire Count], EligibleEvents)
 		formatString: 0.00%
-		displayFolder: 01 - Core Metrics
+		displayFolder: 00 - Base Measures
 		lineageTag: be9a99de-1d8f-4c74-b16e-d2522a9d1f82
 
 	/// Reported area from large events divided by total eligible reported area. Blank if the denominator is zero or blank.
-	measure _08_LargeEventAreaShare =
+	measure 'Large Fire Share of Reported Burned Area %' =
 			VAR LargeArea =
-			    CALCULATE([_03_ReportedArea], KEEPFILTERS(fact_fires[is_large] = TRUE()))
+			    CALCULATE([Reported Burned Area], KEEPFILTERS(fact_fires[is_large] = TRUE()))
 			RETURN
-			    DIVIDE(COALESCE(LargeArea, 0), [_03_ReportedArea])
+			    DIVIDE(COALESCE(LargeArea, 0), [Reported Burned Area])
 		formatString: 0.00%
-		displayFolder: 01 - Core Metrics
+		displayFolder: 00 - Base Measures
 		lineageTag: 7cb9f981-4dd0-48f7-8df2-f160ccb2c8ae
 
 	/// Mean reported hectares for events marked large upstream, strictly above 100 ha.
-	measure _09_MeanLargeFireSize = CALCULATE([_04_MeanFireSize], KEEPFILTERS(fact_fires[is_large] = TRUE()))
+	measure 'Mean Large Fire Size' = CALCULATE([Mean Fire Size], KEEPFILTERS(fact_fires[is_large] = TRUE()))
 		formatString: #,##0.00
-		displayFolder: 02 - Strategic Performance
+		displayFolder: 00 - Base Measures
 		lineageTag: 6a2f963e-180c-4c22-a671-5ffd10fc5d45
 
 	/// Recorded events in the full 2016–2020 reference. Retains the selected non-temporal population.
-	measure _10_ReferenceEvents =
+	measure 'Recorded Fire Count - Reference Period' =
 			CALCULATE(
-			    [_01_RecordedEvents],
+			    [Recorded Fire Count],
 			    REMOVEFILTERS(
 			        fact_fires[alert_year], fact_fires[strategic_period], fact_fires[strategic_period_sort],
 			        fact_fires[alert_date_utc], fact_fires[alert_utc], fact_fires[alert_local],
@@ -119,13 +119,13 @@ table _Measures
 			    TREATAS({ 2016, 2017, 2018, 2019, 2020 }, fact_fires[alert_year])
 			)
 		formatString: #,##0
-		displayFolder: 02 - Strategic Performance
+		displayFolder: 01 - Strategic Performance\Reference and Cycle
 		lineageTag: a4b4e430-541c-49d5-9894-6a7cfef01a4c
 
 	/// Recorded events in the 2021–2025 cycle. Retains the selected non-temporal population.
-	measure _11_CycleEvents =
+	measure 'Recorded Fire Count - Strategic Cycle' =
 			CALCULATE(
-			    [_01_RecordedEvents],
+			    [Recorded Fire Count],
 			    REMOVEFILTERS(
 			        fact_fires[alert_year], fact_fires[strategic_period], fact_fires[strategic_period_sort],
 			        fact_fires[alert_date_utc], fact_fires[alert_utc], fact_fires[alert_local],
@@ -138,23 +138,23 @@ table _Measures
 			    TREATAS({ 2021, 2022, 2023, 2024, 2025 }, fact_fires[alert_year])
 			)
 		formatString: #,##0
-		displayFolder: 02 - Strategic Performance
+		displayFolder: 01 - Strategic Performance\Reference and Cycle
 		lineageTag: a6d329ea-df72-42fd-ab22-9845da221255
 
 	/// Cycle minus reference recorded events, divided by reference recorded events.
-	measure _12_EventChange =
-			VAR CurrentValue = [_11_CycleEvents]
-			VAR ReferenceValue = [_10_ReferenceEvents]
+	measure 'Recorded Fire Count Change %' =
+			VAR CurrentValue = [Recorded Fire Count - Strategic Cycle]
+			VAR ReferenceValue = [Recorded Fire Count - Reference Period]
 			RETURN
 			    IF(NOT ISBLANK(CurrentValue), DIVIDE(CurrentValue - ReferenceValue, ReferenceValue))
 		formatString: +0.00%;-0.00%;0.00%
-		displayFolder: 02 - Strategic Performance
+		displayFolder: 01 - Strategic Performance\Changes and Targets
 		lineageTag: 0655fcf4-b95b-47b0-bf40-cea2dec4020e
 
 	/// Summed reported hectares in the full 2016–2020 reference.
-	measure _13_ReferenceArea =
+	measure 'Reported Burned Area - Reference Period' =
 			CALCULATE(
-			    [_03_ReportedArea],
+			    [Reported Burned Area],
 			    REMOVEFILTERS(
 			        fact_fires[alert_year], fact_fires[strategic_period], fact_fires[strategic_period_sort],
 			        fact_fires[alert_date_utc], fact_fires[alert_utc], fact_fires[alert_local],
@@ -167,13 +167,13 @@ table _Measures
 			    TREATAS({ 2016, 2017, 2018, 2019, 2020 }, fact_fires[alert_year])
 			)
 		formatString: #,##0.00
-		displayFolder: 02 - Strategic Performance
+		displayFolder: 01 - Strategic Performance\Reference and Cycle
 		lineageTag: 16323d19-d228-4553-b692-ff7ce27fa07b
 
 	/// Summed reported hectares in the 2021–2025 cycle.
-	measure _14_CycleArea =
+	measure 'Reported Burned Area - Strategic Cycle' =
 			CALCULATE(
-			    [_03_ReportedArea],
+			    [Reported Burned Area],
 			    REMOVEFILTERS(
 			        fact_fires[alert_year], fact_fires[strategic_period], fact_fires[strategic_period_sort],
 			        fact_fires[alert_date_utc], fact_fires[alert_utc], fact_fires[alert_local],
@@ -186,23 +186,23 @@ table _Measures
 			    TREATAS({ 2021, 2022, 2023, 2024, 2025 }, fact_fires[alert_year])
 			)
 		formatString: #,##0.00
-		displayFolder: 02 - Strategic Performance
+		displayFolder: 01 - Strategic Performance\Reference and Cycle
 		lineageTag: 7017965e-8656-49c5-8898-895e0e1be673
 
 	/// Cycle minus reference reported hectares, divided by reference reported hectares.
-	measure _15_AreaChange =
-			VAR CurrentValue = [_14_CycleArea]
-			VAR ReferenceValue = [_13_ReferenceArea]
+	measure 'Reported Burned Area Change %' =
+			VAR CurrentValue = [Reported Burned Area - Strategic Cycle]
+			VAR ReferenceValue = [Reported Burned Area - Reference Period]
 			RETURN
 			    IF(NOT ISBLANK(CurrentValue), DIVIDE(CurrentValue - ReferenceValue, ReferenceValue))
 		formatString: +0.00%;-0.00%;0.00%
-		displayFolder: 02 - Strategic Performance
+		displayFolder: 01 - Strategic Performance\Changes and Targets
 		lineageTag: 484b026e-f5e9-48bc-be3d-6bbf371a559b
 
 	/// Mean reported hectares among upstream large events in 2016–2020.
-	measure _16_ReferenceMeanLargeFireSize =
+	measure 'Mean Large Fire Size - Reference Period' =
 			CALCULATE(
-			    [_09_MeanLargeFireSize],
+			    [Mean Large Fire Size],
 			    REMOVEFILTERS(
 			        fact_fires[alert_year], fact_fires[strategic_period], fact_fires[strategic_period_sort],
 			        fact_fires[alert_date_utc], fact_fires[alert_utc], fact_fires[alert_local],
@@ -215,145 +215,75 @@ table _Measures
 			    TREATAS({ 2016, 2017, 2018, 2019, 2020 }, fact_fires[alert_year])
 			)
 		formatString: #,##0.00
-		displayFolder: 02 - Strategic Performance
+		displayFolder: 01 - Strategic Performance\Reference and Cycle
 		lineageTag: 6c886896-3081-4b68-8f41-4bb6eec7e117
 
-	/// Mean reported hectares among upstream large events in 2021–2025.
-	measure _17_CycleMeanLargeFireSize =
-			CALCULATE(
-			    [_09_MeanLargeFireSize],
-			    REMOVEFILTERS(
-			        fact_fires[alert_year], fact_fires[strategic_period], fact_fires[strategic_period_sort],
-			        fact_fires[alert_date_utc], fact_fires[alert_utc], fact_fires[alert_local],
-			        fact_fires[alert_month_utc], fact_fires[alert_month_name_utc], fact_fires[alert_month_local], fact_fires[alert_month_name_local],
-			        fact_fires[season_utc], fact_fires[season_utc_sort], fact_fires[alert_hour_utc],
-			        fact_fires[utc_hour_band], fact_fires[alert_hour_local], fact_fires[alert_weekday_utc],
-			        fact_fires[alert_weekday_name_local], fact_fires[alert_weekday_local_sort],
-			        fact_fires[first_intervention_utc], fact_fires[reported_end_utc]
-			    ),
-			    TREATAS({ 2021, 2022, 2023, 2024, 2025 }, fact_fires[alert_year])
-			)
-		formatString: #,##0.00
-		displayFolder: 02 - Strategic Performance
-		lineageTag: 85e35285-c92e-433f-9116-7f3e463844fd
-
-	/// Relative change in mean size among large events, using the full reference as the denominator.
-	measure _18_MeanLargeFireSizeChange =
-			VAR CurrentValue = [_17_CycleMeanLargeFireSize]
-			VAR ReferenceValue = [_16_ReferenceMeanLargeFireSize]
-			RETURN
-			    IF(NOT ISBLANK(CurrentValue), DIVIDE(CurrentValue - ReferenceValue, ReferenceValue))
-		formatString: +0.00%;-0.00%;0.00%
-		displayFolder: 02 - Strategic Performance
-		lineageTag: eb86b9aa-2a84-4699-90e8-74f48cffb790
-
 	/// Observed relative change for the selected indicator. Blank for multiple or no indicators.
-	measure _19_StrategicActualChange =
+	measure 'Strategic Indicator Observed Change %' =
 			SWITCH(
 			    SELECTEDVALUE(_StrategicIndicators[IndicatorOrder]),
-			    1, [_12_EventChange],
-			    2, [_15_AreaChange],
-			    3, IF(NOT ISBLANK([_78_CycleMeanFireSize]), DIVIDE([_78_CycleMeanFireSize] - [_77_ReferenceMeanFireSize], [_77_ReferenceMeanFireSize]))
+			    1, [Recorded Fire Count Change %],
+			    2, [Reported Burned Area Change %],
+			    3, IF(NOT ISBLANK([Mean Fire Size - Strategic Cycle]), DIVIDE([Mean Fire Size - Strategic Cycle] - [Mean Fire Size - Reference Period], [Mean Fire Size - Reference Period]))
 			)
 		formatString: +0.00%;-0.00%;0.00%
-		displayFolder: 02 - Strategic Performance
+		displayFolder: 01 - Strategic Performance\Changes and Targets
 		lineageTag: 4bd0bf0d-de92-4914-8c0c-26b1b94faf18
 
 	/// Retrospective fictional investor target for the selected indicator. Observed outcomes are national.
-	measure _20_StrategicTargetChange = SELECTEDVALUE(_StrategicIndicators[TargetRatio])
+	measure 'Fictional Investor Target %' = SELECTEDVALUE(_StrategicIndicators[TargetRatio])
 		formatString: +0.00%;-0.00%;0.00%
-		displayFolder: 02 - Strategic Performance
+		displayFolder: 01 - Strategic Performance\Changes and Targets
 		lineageTag: 89437545-f865-4c57-a74f-9d1becd909e3
 
 	/// Fictional target minus observed change in percentage points. Positive is favourable.
-	measure _21_FavourableVariancePP =
-			VAR Actual = [_19_StrategicActualChange]
-			VAR Target = [_20_StrategicTargetChange]
+	measure 'Favourable Target Variance pp' =
+			VAR Actual = [Strategic Indicator Observed Change %]
+			VAR Target = [Fictional Investor Target %]
 			RETURN
 			    IF(NOT ISBLANK(Actual) && NOT ISBLANK(Target), 100 * (Target - Actual))
 		formatString: +0.00" pp";-0.00" pp";0.00" pp"
-		displayFolder: 02 - Strategic Performance
+		displayFolder: 01 - Strategic Performance\Changes and Targets
 		lineageTag: d66e5377-06bb-4eb1-a974-e8887cf8bdf8
 
 	/// Full 2016–2020 reported area divided by five calendar years, in ha/year.
-	measure _22_ReferenceAnnualArea = DIVIDE([_13_ReferenceArea], 5)
+	measure 'Annual Reported Burned Area - Reference Period' = DIVIDE([Reported Burned Area - Reference Period], 5)
 		formatString: #,##0.00
-		displayFolder: 02 - Strategic Performance
+		displayFolder: 01 - Strategic Performance\Reference and Cycle
 		lineageTag: 02f5f35d-006d-4c5c-b99b-e9938737522a
 
-	/// Full 2021–2025 reported area divided by five calendar years, in ha/year.
-	measure _23_CycleAnnualArea = DIVIDE([_14_CycleArea], 5)
-		formatString: #,##0.00
-		displayFolder: 02 - Strategic Performance
-		lineageTag: ddd85db5-ec52-438d-a3e2-8679f77a0b5b
-
-	/// Reference reported area excluding 2017, divided by four calendar years, in ha/year.
-	measure _24_ReferenceAnnualAreaExcluding2017 =
-			CALCULATE(
-			    DIVIDE([_03_ReportedArea], 4),
-			    REMOVEFILTERS(
-			        fact_fires[alert_year], fact_fires[strategic_period], fact_fires[strategic_period_sort],
-			        fact_fires[alert_date_utc], fact_fires[alert_utc], fact_fires[alert_local],
-			        fact_fires[alert_month_utc], fact_fires[alert_month_name_utc], fact_fires[alert_month_local], fact_fires[alert_month_name_local],
-			        fact_fires[season_utc], fact_fires[season_utc_sort], fact_fires[alert_hour_utc],
-			        fact_fires[utc_hour_band], fact_fires[alert_hour_local], fact_fires[alert_weekday_utc],
-			        fact_fires[alert_weekday_name_local], fact_fires[alert_weekday_local_sort],
-			        fact_fires[first_intervention_utc], fact_fires[reported_end_utc]
-			    ),
-			    TREATAS({ 2016, 2018, 2019, 2020 }, fact_fires[alert_year])
-			)
-		formatString: #,##0.00
-		displayFolder: 02 - Strategic Performance
-		lineageTag: 5c0ee80f-fb78-4217-9077-e5212c08ed95
-
-	/// Cycle annual area relative to the four-year reference that omits 2017.
-	measure _25_AreaChangeVsReferenceExcluding2017 =
-			VAR CurrentValue = [_23_CycleAnnualArea]
-			VAR ReferenceValue = [_24_ReferenceAnnualAreaExcluding2017]
-			RETURN
-			    IF(NOT ISBLANK(CurrentValue), DIVIDE(CurrentValue - ReferenceValue, ReferenceValue))
-		formatString: +0.00%;-0.00%;0.00%
-		displayFolder: 02 - Strategic Performance
-		lineageTag: a3f71ad2-dca8-4474-8dc0-83c32ab0c4cc
-
 	/// Share of all recorded events. Clears only the size-band label and sort key for the denominator.
-	measure _26_SizeBandEventShare = DIVIDE([_01_RecordedEvents], CALCULATE([_01_RecordedEvents], REMOVEFILTERS(fact_fires[size_band], fact_fires[size_band_sort])))
+	measure 'Size Band Share of Recorded Fires %' = DIVIDE([Recorded Fire Count], CALCULATE([Recorded Fire Count], REMOVEFILTERS(fact_fires[size_band], fact_fires[size_band_sort])))
 		formatString: 0.00%
-		displayFolder: 03 - Impact Concentration
+		displayFolder: 02 - Large-Fire Contribution\Size Categories
 		lineageTag: 95a72c95-ff61-4696-9f35-77e41448ff99
 
 	/// Share of reported hectares. Clears only the size-band label and sort key for the denominator.
-	measure _27_SizeBandAreaShare = DIVIDE([_03_ReportedArea], CALCULATE([_03_ReportedArea], REMOVEFILTERS(fact_fires[size_band], fact_fires[size_band_sort])))
+	measure 'Size Band Share of Reported Burned Area %' = DIVIDE([Reported Burned Area], CALCULATE([Reported Burned Area], REMOVEFILTERS(fact_fires[size_band], fact_fires[size_band_sort])))
 		formatString: 0.00%
-		displayFolder: 03 - Impact Concentration
+		displayFolder: 02 - Large-Fire Contribution\Size Categories
 		lineageTag: 2a6194e2-3637-4cea-90ea-1544b3b65a8d
 
 	/// Summed reported hectares for events classified strictly above 100 ha upstream.
-	measure _28_LargeEventArea = CALCULATE([_03_ReportedArea], KEEPFILTERS(fact_fires[is_large] = TRUE()))
+	measure 'Reported Burned Area of Large Fires' = CALCULATE([Reported Burned Area], KEEPFILTERS(fact_fires[is_large] = TRUE()))
 		formatString: #,##0.00
-		displayFolder: 03 - Impact Concentration
+		displayFolder: 00 - Base Measures
 		lineageTag: 5d24f044-037d-4c61-87f2-f297849ff3cd
 
 	/// Distinct events classified strictly above 1,000 ha upstream.
-	measure _29_ExtremeEvents = CALCULATE([_01_RecordedEvents], KEEPFILTERS(fact_fires[is_extreme] = TRUE()))
+	measure 'Extreme Fire Count' = CALCULATE([Recorded Fire Count], KEEPFILTERS(fact_fires[is_extreme] = TRUE()))
 		formatString: #,##0
-		displayFolder: 03 - Impact Concentration
+		displayFolder: 02 - Large-Fire Contribution\Size Categories
 		lineageTag: adb9483e-2862-445c-8025-7844f9634803
 
 	/// Summed reported hectares for events classified strictly above 1,000 ha upstream.
-	measure _30_ExtremeArea = CALCULATE([_03_ReportedArea], KEEPFILTERS(fact_fires[is_extreme] = TRUE()))
+	measure 'Reported Burned Area of Extreme Fires' = CALCULATE([Reported Burned Area], KEEPFILTERS(fact_fires[is_extreme] = TRUE()))
 		formatString: #,##0.00
-		displayFolder: 03 - Impact Concentration
+		displayFolder: 02 - Large-Fire Contribution\Size Categories
 		lineageTag: e652cee8-b2e4-4f88-b59e-411f389e9697
 
-	/// Extreme-event hectares divided by all reported hectares in the selected population.
-	measure _31_ExtremeAreaShare = DIVIDE(COALESCE([_30_ExtremeArea], 0), [_03_ReportedArea])
-		formatString: 0.00%
-		displayFolder: 03 - Impact Concentration
-		lineageTag: b8d4e3c1-aa1d-436f-a618-a3a7e62d6528
-
 	/// Peak eligible 2021–2025 area year for one district or municipality within one district. An exact tie selects the earliest year.
-	measure _32_PeakCycleYear =
+	measure 'Peak Burned Area Year - Strategic Cycle' =
 			VAR HasGeography =
 			    CALCULATE(
 			        HASONEVALUE(fact_fires[district])
@@ -373,7 +303,7 @@ table _Measures
 			        HasGeography,
 			        VAR AnnualArea =
 			            CALCULATETABLE(
-			                ADDCOLUMNS(VALUES(fact_fires[alert_year]), "@Area", [_03_ReportedArea]),
+			                ADDCOLUMNS(VALUES(fact_fires[alert_year]), "@Area", [Reported Burned Area]),
 			                REMOVEFILTERS(
 			                    fact_fires[alert_year], fact_fires[strategic_period], fact_fires[strategic_period_sort],
 			                    fact_fires[alert_date_utc], fact_fires[alert_utc], fact_fires[alert_local],
@@ -393,17 +323,17 @@ table _Measures
 			        RETURN MAXX(Peak, fact_fires[alert_year])
 			    )
 		formatString: 0
-		displayFolder: 04 - Monitoring Priorities
+		displayFolder: 04 - Operational Optimisation\Geography
 		lineageTag: 64eae258-8b74-48f5-ad28-29090a54e1e1
 
 	/// Reported area in the selected geography's peak cycle year. Blank at national totals or for ambiguous geographies.
-	measure _33_PeakCycleArea =
-			VAR PeakYear = [_32_PeakCycleYear]
+	measure 'Burned Area in Peak Strategic Cycle Year' =
+			VAR PeakYear = [Peak Burned Area Year - Strategic Cycle]
 			RETURN
 			    IF(
 			        NOT ISBLANK(PeakYear),
 			        CALCULATE(
-			            [_03_ReportedArea],
+			            [Reported Burned Area],
 			            REMOVEFILTERS(
 			                fact_fires[alert_year], fact_fires[strategic_period], fact_fires[strategic_period_sort],
 			                fact_fires[alert_date_utc], fact_fires[alert_utc], fact_fires[alert_local],
@@ -417,30 +347,30 @@ table _Measures
 			        )
 			    )
 		formatString: #,##0.00
-		displayFolder: 04 - Monitoring Priorities
+		displayFolder: 04 - Operational Optimisation\Geography
 		lineageTag: 29a0bcde-1edd-4972-9a8d-c260ff6834c5
 
 	/// Selected geography's cycle area excluding its peak year, divided by four calendar years.
-	measure _34_CycleAnnualAreaExcludingPeak =
-			VAR PeakArea = [_33_PeakCycleArea]
+	measure 'Annual Burned Area - Cycle Excluding Peak Year' =
+			VAR PeakArea = [Burned Area in Peak Strategic Cycle Year]
 			RETURN
-			    IF(NOT ISBLANK(PeakArea), DIVIDE([_14_CycleArea] - PeakArea, 4))
+			    IF(NOT ISBLANK(PeakArea), DIVIDE([Reported Burned Area - Strategic Cycle] - PeakArea, 4))
 		formatString: #,##0.00
-		displayFolder: 04 - Monitoring Priorities
+		displayFolder: 04 - Operational Optimisation\Geography
 		lineageTag: b5dda412-c919-45f4-9209-b7f4368e8daf
 
 	/// Four-year cycle annual area after removing the peak, relative to the complete reference annual area.
-	measure _35_AreaChangeExcludingPeak =
-			VAR CurrentValue = [_34_CycleAnnualAreaExcludingPeak]
-			VAR ReferenceValue = [_22_ReferenceAnnualArea]
+	measure 'Annual Burned Area Change Excluding Cycle Peak %' =
+			VAR CurrentValue = [Annual Burned Area - Cycle Excluding Peak Year]
+			VAR ReferenceValue = [Annual Reported Burned Area - Reference Period]
 			RETURN
 			    IF(NOT ISBLANK(CurrentValue), DIVIDE(CurrentValue - ReferenceValue, ReferenceValue))
 		formatString: +0.00%;-0.00%;0.00%
-		displayFolder: 04 - Monitoring Priorities
+		displayFolder: 04 - Operational Optimisation\Geography
 		lineageTag: c766caea-3c93-4549-bf46-075710fee078
 
 	/// One when a single geography recorded fewer events and more area. Blank without an eligible geography or comparison.
-	measure _36_DivergentDistrict =
+	measure 'Fewer Fires and More Burned Area Flag' =
 			VAR HasGeography =
 			    CALCULATE(
 			        HASONEVALUE(fact_fires[district])
@@ -455,204 +385,192 @@ table _Measures
 			            fact_fires[first_intervention_utc], fact_fires[reported_end_utc]
 			        )
 			    )
-			VAR EventsDelta = [_12_EventChange]
-			VAR AreaDelta = [_15_AreaChange]
+			VAR EventsDelta = [Recorded Fire Count Change %]
+			VAR AreaDelta = [Reported Burned Area Change %]
 			RETURN
 			    IF(
 			        HasGeography && NOT ISBLANK(EventsDelta) && NOT ISBLANK(AreaDelta),
 			        IF(EventsDelta < 0 && AreaDelta > 0, 1, 0)
 			    )
 		formatString: 0
-		displayFolder: 04 - Monitoring Priorities
+		displayFolder: 04 - Operational Optimisation\Geography
 		lineageTag: bcd80ab5-0f93-45af-b630-faf8aa89e717
 
 	/// One when a divergent geography still exceeds reference annual area after removing its peak cycle year.
-	measure _37_PersistentAreaIncrease =
-			VAR Divergent = [_36_DivergentDistrict]
-			VAR AfterPeakChange = [_35_AreaChangeExcludingPeak]
+	measure 'Persistent Burned Area Increase Flag' =
+			VAR Divergent = [Fewer Fires and More Burned Area Flag]
+			VAR AfterPeakChange = [Annual Burned Area Change Excluding Cycle Peak %]
 			RETURN
 			    IF(
 			        NOT ISBLANK(Divergent) && NOT ISBLANK(AfterPeakChange),
 			        IF(Divergent = 1 && AfterPeakChange > 0, 1, 0)
 			    )
 		formatString: 0
-		displayFolder: 04 - Monitoring Priorities
+		displayFolder: 04 - Operational Optimisation\Geography
 		lineageTag: 70928f6d-4149-47a5-bd9c-74bf621cb319
 
 	/// Cause-group share of all recorded events, including missing and indeterminate groups in the denominator.
-	measure _38_CauseEventShare = DIVIDE([_01_RecordedEvents], CALCULATE([_01_RecordedEvents], REMOVEFILTERS(fact_fires[cause_group])))
+	measure 'Recorded Cause Share of Fires %' = DIVIDE([Recorded Fire Count], CALCULATE([Recorded Fire Count], REMOVEFILTERS(fact_fires[cause_group])))
 		formatString: 0.00%
-		displayFolder: 05 - Service Opportunities
+		displayFolder: 03 - Recorded Causes\Shares and Severity
 		lineageTag: 8874b3d8-2df0-4226-ba4e-963474b166e2
 
 	/// Cause-group share of reported hectares, including missing and indeterminate groups in the denominator.
-	measure _39_CauseAreaShare = DIVIDE([_03_ReportedArea], CALCULATE([_03_ReportedArea], REMOVEFILTERS(fact_fires[cause_group])))
+	measure 'Recorded Cause Share of Burned Area %' = DIVIDE([Reported Burned Area], CALCULATE([Reported Burned Area], REMOVEFILTERS(fact_fires[cause_group])))
 		formatString: 0.00%
-		displayFolder: 05 - Service Opportunities
+		displayFolder: 03 - Recorded Causes\Shares and Severity
 		lineageTag: b003047a-cece-4a38-a478-41d3f8c5277b
 
 	/// Cause-group area share minus event share in percentage points.
-	measure _40_CauseAreaEventGapPP =
-			VAR AreaShare = [_39_CauseAreaShare]
-			VAR EventShare = [_38_CauseEventShare]
+	measure 'Cause Area Minus Fire Count Share pp' =
+			VAR AreaShare = [Recorded Cause Share of Burned Area %]
+			VAR EventShare = [Recorded Cause Share of Fires %]
 			RETURN
 			    IF(NOT ISBLANK(AreaShare) && NOT ISBLANK(EventShare), 100 * (AreaShare - EventShare))
 		formatString: +0.00" pp";-0.00" pp";0.00" pp"
-		displayFolder: 05 - Service Opportunities
+		displayFolder: 03 - Recorded Causes\Shares and Severity
 		lineageTag: a597ad2b-13a4-44e4-a947-fcf2766379e4
 
 	/// Share of selected recorded events with a usable cause code under the shared definition.
-	measure _41_CauseCodeCoverage = DIVIDE(CALCULATE([_01_RecordedEvents], KEEPFILTERS(fact_fires[has_usable_cause_code] = TRUE())), [_01_RecordedEvents])
+	measure 'Usable Cause Code Coverage %' = DIVIDE(CALCULATE([Recorded Fire Count], KEEPFILTERS(fact_fires[has_usable_cause_code] = TRUE())), [Recorded Fire Count])
 		formatString: 0.00%
-		displayFolder: 05 - Service Opportunities
+		displayFolder: 03 - Recorded Causes\Coverage
 		lineageTag: 8409a05b-9a18-4ec4-97b4-d1ebd6bfc107
 
-	/// Share of selected events with a populated cause group. Indeterminadas is a populated group.
-	measure _42_CauseGroupCoverage =
-			VAR PopulatedEvents =
-			    CALCULATE(
-			        [_01_RecordedEvents],
-			        KEEPFILTERS(LEN(TRIM(fact_fires[cause_group])) > 0)
-			    )
-			RETURN DIVIDE(PopulatedEvents, [_01_RecordedEvents])
-		formatString: 0.00%
-		displayFolder: 05 - Service Opportunities
-		lineageTag: 69af296b-3fbe-49ed-a09e-479068c81fcd
-
 	/// Cause-group share of all large events, including missing and indeterminate groups in the denominator.
-	measure _43_CauseLargeEventShare = DIVIDE([_06_LargeEvents], CALCULATE([_06_LargeEvents], REMOVEFILTERS(fact_fires[cause_group])))
+	measure 'Recorded Cause Share of Large Fires %' = DIVIDE([Large Fire Count], CALCULATE([Large Fire Count], REMOVEFILTERS(fact_fires[cause_group])))
 		formatString: 0.00%
-		displayFolder: 05 - Service Opportunities
+		displayFolder: 03 - Recorded Causes\Shares and Severity
 		lineageTag: 2caccb94-d0b8-46a6-be6d-30f53cd6d190
 
 	/// Share of selected events with a daily FWI observation.
-	measure _44_FWIObservationCoverage = DIVIDE(CALCULATE([_01_RecordedEvents], KEEPFILTERS(NOT ISBLANK(fact_fires[daily_fwi]))), [_01_RecordedEvents])
+	measure 'Daily FWI Observation Coverage %' = DIVIDE(CALCULATE([Recorded Fire Count], KEEPFILTERS(NOT ISBLANK(fact_fires[daily_fwi]))), [Recorded Fire Count])
 		formatString: 0.00%
-		displayFolder: 06 - Supporting Evidence
+		displayFolder: 04 - Operational Optimisation\Environmental Conditions
 		lineageTag: 20a32cd7-48e4-4256-a890-b960d68be1eb
 
 	/// Share of selected events with both daily FWI and NDVI observations.
-	measure _45_FWINdviCoverage =
+	measure 'Daily FWI and NDVI Coverage %' =
 			VAR JointObservations =
 			    CALCULATE(
-			        [_01_RecordedEvents],
+			        [Recorded Fire Count],
 			        KEEPFILTERS(NOT ISBLANK(fact_fires[daily_fwi]) && NOT ISBLANK(fact_fires[ndvi]))
 			    )
-			RETURN DIVIDE(JointObservations, [_01_RecordedEvents])
+			RETURN DIVIDE(JointObservations, [Recorded Fire Count])
 		formatString: 0.00%
-		displayFolder: 06 - Supporting Evidence
+		displayFolder: 04 - Operational Optimisation\Environmental Conditions
 		lineageTag: 176bc03b-c44a-4477-90f6-ec3dfc4fc105
 
 	/// Reported-area share by daily FWI band. Clears the band and its sort key for the denominator.
-	measure _46_AreaShareByFWIBand = DIVIDE([_03_ReportedArea], CALCULATE([_03_ReportedArea], REMOVEFILTERS(fact_fires[fwi_band], fact_fires[fwi_band_sort])))
+	measure 'Daily FWI Band Share of Burned Area %' = DIVIDE([Reported Burned Area], CALCULATE([Reported Burned Area], REMOVEFILTERS(fact_fires[fwi_band], fact_fires[fwi_band_sort])))
 		formatString: 0.00%
-		displayFolder: 06 - Supporting Evidence
+		displayFolder: 04 - Operational Optimisation\Environmental Conditions
 		lineageTag: 8b8d6f11-6a6d-406f-b34b-713813d149ad
 
 	/// Distinct events with positive uncapped recorded intervention time, from 1 through 119 minutes.
-	measure _47_EligibleInterventionEvents = CALCULATE([_01_RecordedEvents], KEEPFILTERS(fact_fires[intervention_minutes] >= 1 && fact_fires[intervention_minutes] < 120))
+	measure 'Recorded Fires with Eligible Intervention Time' = CALCULATE([Recorded Fire Count], KEEPFILTERS(fact_fires[intervention_minutes] >= 1 && fact_fires[intervention_minutes] < 120))
 		formatString: #,##0
-		displayFolder: 06 - Supporting Evidence
+		displayFolder: 04 - Operational Optimisation\Intervention Coverage
 		lineageTag: b4a7ae17-9de7-4e10-b687-10912e9ddffd
 
 	/// Positive uncapped first-intervention observations divided by all selected events. Zero and 120-minute records are separate bands.
-	measure _48_InterventionCoverage = DIVIDE([_47_EligibleInterventionEvents], [_01_RecordedEvents])
+	measure 'Eligible Intervention Time Coverage %' = DIVIDE([Recorded Fires with Eligible Intervention Time], [Recorded Fire Count])
 		formatString: 0.00%
-		displayFolder: 06 - Supporting Evidence
+		displayFolder: 04 - Operational Optimisation\Intervention Coverage
 		lineageTag: bd4e56da-5fa7-4e4a-afb5-730d7a7f5398
 
 	/// Median recorded first-intervention time in minutes among positive uncapped observations.
-	measure _49_MedianInterventionMinutes = CALCULATE(MEDIAN(fact_fires[intervention_minutes]), KEEPFILTERS(fact_fires[intervention_minutes] >= 1 && fact_fires[intervention_minutes] < 120))
+	measure 'Median Eligible Intervention Time' = CALCULATE(MEDIAN(fact_fires[intervention_minutes]), KEEPFILTERS(fact_fires[intervention_minutes] >= 1 && fact_fires[intervention_minutes] < 120))
 		formatString: 0.0
-		displayFolder: 06 - Supporting Evidence
+		displayFolder: 04 - Operational Optimisation\Intervention Coverage
 		lineageTag: 4e5289d1-967e-44ef-a55c-561b7f1b07f8
 
 	/// Recorded code-711 events divided by all recorded events. Blank if cause codes are unavailable.
-	measure _50_ReignitionShareOfEvents = DIVIDE([_02_RecordedReignitions], [_01_RecordedEvents])
+	measure 'Recorded Reignition Share of Fires %' = DIVIDE([Recorded Reignition Count], [Recorded Fire Count])
 		formatString: 0.00%
-		displayFolder: 06 - Supporting Evidence
+		displayFolder: 05 - Post-Fire Monitoring\Recorded Reignition Alerts
 		lineageTag: b7b10235-0e57-4801-9857-d317098ac61d
 
 	/// Recorded child alerts linked to an exact parent identifier.
-	measure _51_ExactParentMatches = CALCULATE([_01_RecordedEvents], KEEPFILTERS(fact_fires[parent_exact_match] = TRUE()))
+	measure 'Child Alerts with Exact Parent Match' = CALCULATE([Recorded Fire Count], KEEPFILTERS(fact_fires[parent_exact_match] = TRUE()))
 		formatString: #,##0
-		displayFolder: 06 - Supporting Evidence
+		displayFolder: 05 - Post-Fire Monitoring\Recorded Reignition Alerts
 		lineageTag: ff4557c5-5bd2-456d-b7ba-a28b248b8e51
 
 	/// Recorded child alerts with an exact parent match that passes chronology and locality checks.
-	measure _52_ValidParentLinks = CALCULATE([_01_RecordedEvents], KEEPFILTERS(fact_fires[parent_link_valid] = TRUE()))
+	measure 'Child Alerts with Valid Parent Link' = CALCULATE([Recorded Fire Count], KEEPFILTERS(fact_fires[parent_link_valid] = TRUE()))
 		formatString: #,##0
-		displayFolder: 06 - Supporting Evidence
+		displayFolder: 05 - Post-Fire Monitoring\Recorded Reignition Alerts
 		lineageTag: 168937e0-6dd8-48ce-aa34-ca4310969359
 
 	/// Recorded child alerts with eligible elapsed time from the reported parent end.
-	measure _53_TimedReignitionAlerts = CALCULATE([_01_RecordedEvents], KEEPFILTERS(fact_fires[parent_end_timing_valid] = TRUE()))
+	measure 'Timing-Eligible Reignition Alert Count' = CALCULATE([Recorded Fire Count], KEEPFILTERS(fact_fires[parent_end_timing_valid] = TRUE()))
 		formatString: #,##0
-		displayFolder: 06 - Supporting Evidence
+		displayFolder: 05 - Post-Fire Monitoring\Child Link Timing
 		lineageTag: cf46d438-36d4-47b2-bc88-f02008dd8cd0
 
 	/// Median hours from reported parent end to child alert among timing-eligible links.
-	measure _54_MedianPostEndHours = CALCULATE(MEDIAN(fact_fires[post_end_gap_hours]), KEEPFILTERS(fact_fires[parent_end_timing_valid] = TRUE()))
+	measure 'Median Hours from Parent End to Linked Alert' = CALCULATE(MEDIAN(fact_fires[post_end_gap_hours]), KEEPFILTERS(fact_fires[parent_end_timing_valid] = TRUE()))
 		formatString: #,##0.00
-		displayFolder: 06 - Supporting Evidence
+		displayFolder: 05 - Post-Fire Monitoring\Child Link Timing
 		lineageTag: 2f5dfff5-c8f4-465e-8240-17b7699c89a3
 
 	/// Timing-eligible child alerts within 24 hours after reported parent end, including the upper boundary.
-	measure _55_TimedAlertsWithin24h = CALCULATE([_53_TimedReignitionAlerts], KEEPFILTERS(fact_fires[post_end_gap_hours] <= 24))
+	measure 'Timing-Eligible Alerts Within 24 Hours' = CALCULATE([Timing-Eligible Reignition Alert Count], KEEPFILTERS(fact_fires[post_end_gap_hours] <= 24))
 		formatString: #,##0
-		displayFolder: 06 - Supporting Evidence
+		displayFolder: 05 - Post-Fire Monitoring\Child Link Timing
 		lineageTag: afb8e25d-1a3c-4a45-9171-1d63428d6a87
 
 	/// Timing-eligible child alerts within 48 hours after reported parent end, including the upper boundary.
-	measure _56_TimedAlertsWithin48h = CALCULATE([_53_TimedReignitionAlerts], KEEPFILTERS(fact_fires[post_end_gap_hours] <= 48))
+	measure 'Timing-Eligible Alerts Within 48 Hours' = CALCULATE([Timing-Eligible Reignition Alert Count], KEEPFILTERS(fact_fires[post_end_gap_hours] <= 48))
 		formatString: #,##0
-		displayFolder: 06 - Supporting Evidence
+		displayFolder: 05 - Post-Fire Monitoring\Child Link Timing
 		lineageTag: c28c739f-7278-4b9a-bc3c-2316f917fff1
 
 	/// Timing-eligible child alerts within 72 hours after reported parent end, including the upper boundary.
-	measure _57_TimedAlertsWithin72h = CALCULATE([_53_TimedReignitionAlerts], KEEPFILTERS(fact_fires[post_end_gap_hours] <= 72))
+	measure 'Timing-Eligible Alerts Within 72 Hours' = CALCULATE([Timing-Eligible Reignition Alert Count], KEEPFILTERS(fact_fires[post_end_gap_hours] <= 72))
 		formatString: #,##0
-		displayFolder: 06 - Supporting Evidence
+		displayFolder: 05 - Post-Fire Monitoring\Child Link Timing
 		lineageTag: 0cb4da99-938b-4e06-971c-4d4558c2c0b4
 
 	/// Share of timing-eligible child alerts within 24 hours after reported parent end.
-	measure _58_TimedAlertShareWithin24h = DIVIDE([_55_TimedAlertsWithin24h], [_53_TimedReignitionAlerts])
+	measure 'Timing-Eligible Alert Share Within 24 Hours %' = DIVIDE([Timing-Eligible Alerts Within 24 Hours], [Timing-Eligible Reignition Alert Count])
 		formatString: 0.00%
-		displayFolder: 06 - Supporting Evidence
+		displayFolder: 05 - Post-Fire Monitoring\Child Link Timing
 		lineageTag: 4b148b6a-469a-4087-afd0-727bdea13f61
 
 	/// Share of timing-eligible child alerts within 48 hours after reported parent end.
-	measure _59_TimedAlertShareWithin48h = DIVIDE([_56_TimedAlertsWithin48h], [_53_TimedReignitionAlerts])
+	measure 'Timing-Eligible Alert Share Within 48 Hours %' = DIVIDE([Timing-Eligible Alerts Within 48 Hours], [Timing-Eligible Reignition Alert Count])
 		formatString: 0.00%
-		displayFolder: 06 - Supporting Evidence
+		displayFolder: 05 - Post-Fire Monitoring\Child Link Timing
 		lineageTag: 9a6173e2-f7aa-4760-9e87-bfe00a451513
 
 	/// Share of timing-eligible child alerts within 72 hours after reported parent end.
-	measure _60_TimedAlertShareWithin72h = DIVIDE([_57_TimedAlertsWithin72h], [_53_TimedReignitionAlerts])
+	measure 'Timing-Eligible Alert Share Within 72 Hours %' = DIVIDE([Timing-Eligible Alerts Within 72 Hours], [Timing-Eligible Reignition Alert Count])
 		formatString: 0.00%
-		displayFolder: 06 - Supporting Evidence
+		displayFolder: 05 - Post-Fire Monitoring\Child Link Timing
 		lineageTag: b55c5fc0-b0a8-4662-bf32-da7c70151e7e
 
 	/// Selected alerts carrying the upstream first-timed-alert flag for each parent and child period. Filtering does not rerank alerts.
-	measure _61_EarliestTimedAlerts = CALCULATE([_53_TimedReignitionAlerts], KEEPFILTERS(fact_fires[is_first_timed_alert] = TRUE()))
+	measure 'First Timing-Eligible Alert Count by Child Period' = CALCULATE([Timing-Eligible Reignition Alert Count], KEEPFILTERS(fact_fires[is_first_timed_alert] = TRUE()))
 		formatString: #,##0
-		displayFolder: 06 - Supporting Evidence
+		displayFolder: 05 - Post-Fire Monitoring\Child Link Timing
 		lineageTag: 3517774e-ae35-40e9-acde-79f1c9c7d2e0
 
 	/// Fixed child-period earliest timed alerts within 48 hours after reported parent end.
-	measure _62_EarliestTimedAlertsWithin48h = CALCULATE([_61_EarliestTimedAlerts], KEEPFILTERS(fact_fires[post_end_gap_hours] <= 48))
+	measure 'First Timing-Eligible Alerts Within 48 Hours by Child Period' = CALCULATE([First Timing-Eligible Alert Count by Child Period], KEEPFILTERS(fact_fires[post_end_gap_hours] <= 48))
 		formatString: #,##0
-		displayFolder: 06 - Supporting Evidence
+		displayFolder: 05 - Post-Fire Monitoring\Child Link Timing
 		lineageTag: d4c9a36e-5787-461c-bd2c-a4b32ff66763
 
 	/// Share of eligible earliest timed alerts within 48 hours. Uses the fixed child-period flag.
-	measure _63_EarliestTimedAlertShareWithin48h = DIVIDE([_62_EarliestTimedAlertsWithin48h], [_61_EarliestTimedAlerts])
+	measure 'First Timing-Eligible Alert Share Within 48 Hours by Child Period %' = DIVIDE([First Timing-Eligible Alerts Within 48 Hours by Child Period], [First Timing-Eligible Alert Count by Child Period])
 		formatString: 0.00%
-		displayFolder: 06 - Supporting Evidence
+		displayFolder: 05 - Post-Fire Monitoring\Child Link Timing
 		lineageTag: 907de11c-02de-41e7-8cd7-69f01cf8a2cf
 
 	/// June–August local alerts within one selected illustrative shift, including its start and excluding its end.
-	measure _64_SummerAlertsInSchedule =
+	measure 'Summer Alert Count Within Selected Shift' =
 			VAR StartHour = SELECTEDVALUE(_SummerSchedules[StartHour], 0)
 			VAR EndHour = SELECTEDVALUE(_SummerSchedules[EndHour], 0)
 			RETURN
@@ -660,7 +578,7 @@ table _Measures
 			        StartHour < EndHour,
 			        COALESCE(
 			            CALCULATE(
-			                [_01_RecordedEvents],
+			                [Recorded Fire Count],
 			                REMOVEFILTERS(
 			                    fact_fires[alert_date_utc], fact_fires[alert_utc], fact_fires[alert_local],
 			                    fact_fires[alert_month_utc], fact_fires[alert_month_name_utc], fact_fires[alert_month_local], fact_fires[alert_month_name_local],
@@ -675,11 +593,11 @@ table _Measures
 			        )
 			    )
 		formatString: #,##0
-		displayFolder: 06 - Supporting Evidence
+		displayFolder: 04 - Operational Optimisation\Temporal Patterns
 		lineageTag: f1888a29-4ec8-44f1-9bd2-629c2cac619b
 
 	/// June–August local alerts classified large upstream and aligned with one selected shift.
-	measure _65_LargeSummerAlertsInSchedule =
+	measure 'Large Summer Alert Count Within Selected Shift' =
 			VAR StartHour = SELECTEDVALUE(_SummerSchedules[StartHour], 0)
 			VAR EndHour = SELECTEDVALUE(_SummerSchedules[EndHour], 0)
 			RETURN
@@ -687,7 +605,7 @@ table _Measures
 			        StartHour < EndHour,
 			        COALESCE(
 			            CALCULATE(
-			                [_06_LargeEvents],
+			                [Large Fire Count],
 			                REMOVEFILTERS(
 			                    fact_fires[alert_date_utc], fact_fires[alert_utc], fact_fires[alert_local],
 			                    fact_fires[alert_month_utc], fact_fires[alert_month_name_utc], fact_fires[alert_month_local], fact_fires[alert_month_name_local],
@@ -702,15 +620,15 @@ table _Measures
 			        )
 			    )
 		formatString: #,##0
-		displayFolder: 06 - Supporting Evidence
+		displayFolder: 04 - Operational Optimisation\Temporal Patterns
 		lineageTag: d2660d43-a624-44cc-82f6-1f59dc6fbd9a
 
 	/// In-shift large summer alerts divided by all local-summer large alerts in the selected year or period.
-	measure _66_LargeSummerAlertShareInSchedule =
+	measure 'Large Summer Alert Share Within Selected Shift %' =
 			DIVIDE(
-			    [_65_LargeSummerAlertsInSchedule],
+			    [Large Summer Alert Count Within Selected Shift],
 			    CALCULATE(
-			        [_06_LargeEvents],
+			        [Large Fire Count],
 			        REMOVEFILTERS(
 			            fact_fires[alert_date_utc], fact_fires[alert_utc], fact_fires[alert_local],
 			            fact_fires[alert_month_utc], fact_fires[alert_month_name_utc], fact_fires[alert_month_local], fact_fires[alert_month_name_local],
@@ -722,11 +640,11 @@ table _Measures
 			    )
 			)
 		formatString: 0.00%
-		displayFolder: 06 - Supporting Evidence
+		displayFolder: 04 - Operational Optimisation\Temporal Patterns
 		lineageTag: fdc5b3b3-9f45-40f2-913d-2300994a1f64
 
 	/// Reported area associated with in-shift summer alerts divided by all local-summer reported area.
-	measure _67_SummerAreaShareInSchedule =
+	measure 'Summer Burned Area Share Within Selected Shift %' =
 			VAR StartHour = SELECTEDVALUE(_SummerSchedules[StartHour], 0)
 			VAR EndHour = SELECTEDVALUE(_SummerSchedules[EndHour], 0)
 			RETURN
@@ -734,7 +652,7 @@ table _Measures
 			        StartHour < EndHour,
 			        VAR InScheduleArea =
 			            CALCULATE(
-			                [_03_ReportedArea],
+			                [Reported Burned Area],
 			                REMOVEFILTERS(
 			                    fact_fires[alert_date_utc], fact_fires[alert_utc], fact_fires[alert_local],
 			                    fact_fires[alert_month_utc], fact_fires[alert_month_name_utc], fact_fires[alert_month_local], fact_fires[alert_month_name_local],
@@ -747,7 +665,7 @@ table _Measures
 			            )
 			        VAR SummerArea =
 			            CALCULATE(
-			                [_03_ReportedArea],
+			                [Reported Burned Area],
 			                REMOVEFILTERS(
 			                    fact_fires[alert_date_utc], fact_fires[alert_utc], fact_fires[alert_local],
 			                    fact_fires[alert_month_utc], fact_fires[alert_month_name_utc], fact_fires[alert_month_local], fact_fires[alert_month_name_local],
@@ -760,62 +678,56 @@ table _Measures
 			        RETURN DIVIDE(COALESCE(InScheduleArea, 0), SummerArea)
 			    )
 		formatString: 0.00%
-		displayFolder: 06 - Supporting Evidence
+		displayFolder: 04 - Operational Optimisation\Temporal Patterns
 		lineageTag: fd165b77-91af-4ccb-9e70-f2d11c455b30
 
 	/// Share of national large fires in the current strategic period(s).
-	measure _71_NationalLargeEventShare =
+	measure 'Share of National Large Fires %' =
 			VAR Periods = VALUES(fact_fires[strategic_period])
 			RETURN
-			    DIVIDE([_06_LargeEvents], CALCULATE([_06_LargeEvents], REMOVEFILTERS(fact_fires), Periods))
+			    DIVIDE([Large Fire Count], CALCULATE([Large Fire Count], REMOVEFILTERS(fact_fires), Periods))
 		formatString: 0.00%
-		displayFolder: 08 - Large-Fire Burden
+		displayFolder: 00 - Base Measures
 		lineageTag: e5221f75-bdbc-5008-9e48-a0b453440ed0
 
 	/// Share of national large-fire hectares in the current strategic period(s).
-	measure _72_NationalLargeAreaShare =
+	measure 'Share of National Large Fire Burned Area %' =
 			VAR Periods = VALUES(fact_fires[strategic_period])
 			RETURN
-			    DIVIDE([_28_LargeEventArea], CALCULATE([_28_LargeEventArea], REMOVEFILTERS(fact_fires), Periods))
+			    DIVIDE([Reported Burned Area of Large Fires], CALCULATE([Reported Burned Area of Large Fires], REMOVEFILTERS(fact_fires), Periods))
 		formatString: 0.00%
-		displayFolder: 08 - Large-Fire Burden
+		displayFolder: 00 - Base Measures
 		lineageTag: d60b17a5-4c47-5191-8620-fe771989913c
 
-	/// Large fires divided by all recorded events in the current population.
-	measure _73_LargeRateOfRecordedEvents = DIVIDE([_06_LargeEvents], [_01_RecordedEvents])
-		formatString: 0.00%
-		displayFolder: 08 - Large-Fire Burden
-		lineageTag: 6154da75-38da-52a4-8f8c-ba0222b61926
-
 	/// Distinct matched parents of timing-eligible recorded child alerts.
-	measure _74_DistinctTimedParents =
+	measure 'Distinct Parents of Timing-Eligible Alerts' =
 			CALCULATE(
 			    DISTINCTCOUNTNOBLANK(fact_fires[parent_sgif_id]),
 			    KEEPFILTERS(fact_fires[parent_end_timing_valid] = TRUE())
 			)
 		formatString: #,##0
-		displayFolder: 06 - Supporting Evidence
+		displayFolder: 05 - Post-Fire Monitoring\Parent Cohorts and Rates
 		lineageTag: e0355d4c-ea23-5c1c-8b3d-c9468e167088
 
 	/// Median reported hectares for events marked large upstream, strictly above 100 ha.
-	measure _75_MedianLargeFireSize = CALCULATE([_05_MedianFireSize], KEEPFILTERS(fact_fires[is_large] = TRUE()))
+	measure 'Median Large Fire Size' = CALCULATE([Median Fire Size], KEEPFILTERS(fact_fires[is_large] = TRUE()))
 		formatString: #,##0.0000
-		displayFolder: 08 - Large-Fire Burden
+		displayFolder: 00 - Base Measures
 		lineageTag: bf68690c-24ca-5dc4-a829-e77919b3c0fa
 
 	/// Category area per recorded event, clearing the principal size label and sort only.
-	measure _76_SizeCategoryMeanContribution =
-			VAR AllSizeEvents = CALCULATE([_01_RecordedEvents], REMOVEFILTERS(fact_fires[principal_size], fact_fires[principal_size_sort]))
+	measure 'Size Category Contribution to National Mean Size' =
+			VAR AllSizeEvents = CALCULATE([Recorded Fire Count], REMOVEFILTERS(fact_fires[principal_size], fact_fires[principal_size_sort]))
 			RETURN
-			    DIVIDE([_03_ReportedArea], AllSizeEvents)
+			    DIVIDE([Reported Burned Area], AllSizeEvents)
 		formatString: #,##0.0000
-		displayFolder: 08 - Large-Fire Burden
+		displayFolder: 02 - Large-Fire Contribution\Mean Size Decomposition
 		lineageTag: 7d8fdcbb-c1fe-5c85-bfc7-eb5fa9ef5c88
 
 	/// Mean eligible reported fire size in the full reference.
-	measure _77_ReferenceMeanFireSize =
+	measure 'Mean Fire Size - Reference Period' =
 			CALCULATE(
-			    [_04_MeanFireSize],
+			    [Mean Fire Size],
 			    REMOVEFILTERS(
 			        fact_fires[alert_year], fact_fires[strategic_period], fact_fires[strategic_period_sort],
 			        fact_fires[alert_date_utc], fact_fires[alert_utc], fact_fires[alert_local],
@@ -828,13 +740,13 @@ table _Measures
 			    TREATAS({ 2016, 2017, 2018, 2019, 2020 }, fact_fires[alert_year])
 			)
 		formatString: #,##0.0000
-		displayFolder: 02 - Strategic Performance
+		displayFolder: 01 - Strategic Performance\Reference and Cycle
 		lineageTag: aee814c2-250c-5f3b-96a2-685a9a4df327
 
 	/// Mean eligible reported fire size in the full cycle.
-	measure _78_CycleMeanFireSize =
+	measure 'Mean Fire Size - Strategic Cycle' =
 			CALCULATE(
-			    [_04_MeanFireSize],
+			    [Mean Fire Size],
 			    REMOVEFILTERS(
 			        fact_fires[alert_year], fact_fires[strategic_period], fact_fires[strategic_period_sort],
 			        fact_fires[alert_date_utc], fact_fires[alert_utc], fact_fires[alert_local],
@@ -847,72 +759,72 @@ table _Measures
 			    TREATAS({ 2021, 2022, 2023, 2024, 2025 }, fact_fires[alert_year])
 			)
 		formatString: #,##0.0000
-		displayFolder: 02 - Strategic Performance
+		displayFolder: 01 - Strategic Performance\Reference and Cycle
 		lineageTag: c1056b55-601d-5035-a516-3dda1c55e299
 
 	/// Reference value for the selected scorecard indicator.
-	measure _79_StrategicReferenceValue = SWITCH(SELECTEDVALUE(_StrategicIndicators[IndicatorOrder]), 1, [_10_ReferenceEvents], 2, [_13_ReferenceArea], 3, [_77_ReferenceMeanFireSize])
-		displayFolder: 02 - Strategic Performance
+	measure 'Strategic Indicator Value - Reference Period' = SWITCH(SELECTEDVALUE(_StrategicIndicators[IndicatorOrder]), 1, [Recorded Fire Count - Reference Period], 2, [Reported Burned Area - Reference Period], 3, [Mean Fire Size - Reference Period])
+		displayFolder: 01 - Strategic Performance\Reference and Cycle
 		lineageTag: ad2cd106-7045-5de6-a0a3-884248d1236e
 
 		formatStringDefinition = SWITCH(SELECTEDVALUE(_StrategicIndicators[IndicatorOrder]), 1, "#,##0", 2, "#,##0.00", "#,##0.0000")
 
 	/// Cycle value for the selected scorecard indicator.
-	measure _80_StrategicCycleValue = SWITCH(SELECTEDVALUE(_StrategicIndicators[IndicatorOrder]), 1, [_11_CycleEvents], 2, [_14_CycleArea], 3, [_78_CycleMeanFireSize])
-		displayFolder: 02 - Strategic Performance
+	measure 'Strategic Indicator Value - Strategic Cycle' = SWITCH(SELECTEDVALUE(_StrategicIndicators[IndicatorOrder]), 1, [Recorded Fire Count - Strategic Cycle], 2, [Reported Burned Area - Strategic Cycle], 3, [Mean Fire Size - Strategic Cycle])
+		displayFolder: 01 - Strategic Performance\Reference and Cycle
 		lineageTag: d38d04c6-a345-592e-b21a-1cd829a0bc65
 
 		formatStringDefinition = SWITCH(SELECTEDVALUE(_StrategicIndicators[IndicatorOrder]), 1, "#,##0", 2, "#,##0.00", "#,##0.0000")
 
 	/// Recorded events of the principal size category divided by all recorded events in the context.
-	measure _81_PrincipalSizeEventShare = DIVIDE([_01_RecordedEvents], CALCULATE([_01_RecordedEvents], REMOVEFILTERS(fact_fires[principal_size], fact_fires[principal_size_sort])))
+	measure 'Principal Size Category Share of Fires %' = DIVIDE([Recorded Fire Count], CALCULATE([Recorded Fire Count], REMOVEFILTERS(fact_fires[principal_size], fact_fires[principal_size_sort])))
 		formatString: 0.00%
-		displayFolder: 08 - Large-Fire Burden
+		displayFolder: 02 - Large-Fire Contribution\Size Categories
 		lineageTag: 374a7356-8e1f-5b83-98f3-0f6e5fd3a715
 
 	/// Reported area of the principal size category divided by total reported area in the context.
-	measure _82_PrincipalSizeAreaShare = DIVIDE([_03_ReportedArea], CALCULATE([_03_ReportedArea], REMOVEFILTERS(fact_fires[principal_size], fact_fires[principal_size_sort])))
+	measure 'Principal Size Category Share of Burned Area %' = DIVIDE([Reported Burned Area], CALCULATE([Reported Burned Area], REMOVEFILTERS(fact_fires[principal_size], fact_fires[principal_size_sort])))
 		formatString: 0.00%
-		displayFolder: 08 - Large-Fire Burden
+		displayFolder: 02 - Large-Fire Contribution\Size Categories
 		lineageTag: f1583548-8c20-54cd-b286-d72448baae17
 
 	/// Eligible large parents with a first linked alert by the displayed checkpoint.
-	measure _83_ReignitionAffectedParents = SELECTEDVALUE(_LargeParentReignitionCurve[Affected parents])
+	measure 'Large Parents Affected by Checkpoint' = SELECTEDVALUE(_LargeParentReignitionCurve[Affected parents])
 		formatString: #,##0
-		displayFolder: 09 - Parent Follow-up
+		displayFolder: 05 - Post-Fire Monitoring\Affected Parent Timing
 		lineageTag: 9a48a193-a9d0-5737-97eb-a524399c899e
 
 	/// Fixed seven-day-eligible large parent cohort for the displayed parent period.
-	measure _84_ReignitionEligibleParents = SELECTEDVALUE(_LargeParentReignitionCurve[Eligible parents])
+	measure 'Seven-Day Eligible Large Parent Count' = SELECTEDVALUE(_LargeParentReignitionCurve[Eligible parents])
 		formatString: #,##0
-		displayFolder: 09 - Parent Follow-up
+		displayFolder: 05 - Post-Fire Monitoring\Parent Cohorts and Rates
 		lineageTag: 5eb36a64-df62-52b7-8b1e-a1d5a3500a81
 
 	/// Cumulative affected parents divided by the fixed eligible-parent cohort.
-	measure _85_CumulativeObservedReignitionRate = DIVIDE([_83_ReignitionAffectedParents], [_84_ReignitionEligibleParents])
+	measure 'Cumulative Linked Reignition Rate %' = DIVIDE([Large Parents Affected by Checkpoint], [Seven-Day Eligible Large Parent Count])
 		formatString: 0.00%
-		displayFolder: 09 - Parent Follow-up
+		displayFolder: 05 - Post-Fire Monitoring\Parent Cohorts and Rates
 		lineageTag: cbbb5504-5291-58c9-bf3f-099b04e2fa69
 
 	/// Cumulative affected parents divided by parents affected within seven days.
-	measure _86_CumulativeAffectedParentShare = DIVIDE([_83_ReignitionAffectedParents], SELECTEDVALUE(_LargeParentReignitionCurve[Affected within seven days]))
+	measure 'Cumulative Reignition Timing Share %' = DIVIDE([Large Parents Affected by Checkpoint], SELECTEDVALUE(_LargeParentReignitionCurve[Affected within seven days]))
 		formatString: 0.00%
-		displayFolder: 09 - Parent Follow-up
+		displayFolder: 05 - Post-Fire Monitoring\Affected Parent Timing
 		lineageTag: 098613f9-3d51-5cf1-91e2-f739e48de58f
 
 	/// Distinct recorded events with nonblank, nonnegative reported area.
-	measure _87_AreaEligibleEvents = CALCULATE([_01_RecordedEvents], KEEPFILTERS(NOT ISBLANK(fact_fires[reported_area_ha]) && fact_fires[reported_area_ha] >= 0))
+	measure 'Recorded Fires with Eligible Reported Area' = CALCULATE([Recorded Fire Count], KEEPFILTERS(NOT ISBLANK(fact_fires[reported_area_ha]) && fact_fires[reported_area_ha] >= 0))
 		formatString: #,##0
-		displayFolder: 01 - Core Metrics
+		displayFolder: 00 - Base Measures
 		lineageTag: 9c067689-9740-50bd-9a12-9ced788e9629
 
 	/// 2016–2020 size contribution in reported hectares per nationally recorded fire.
-	measure _88_ReferenceSizeContribution =
+	measure 'Size Contribution - Reference Period' =
 			VAR StepOrder = SELECTEDVALUE(_Q2WaterfallSteps[StepOrder])
 			VAR SizeCategory = SELECTEDVALUE(_Q2WaterfallSteps[Step])
 			RETURN
 			    CALCULATE(
-			        [_76_SizeCategoryMeanContribution],
+			        [Size Category Contribution to National Mean Size],
 			        REMOVEFILTERS(fact_fires[strategic_period_sort]),
 			        fact_fires[strategic_period] = "2016–2020",
 			        KEEPFILTERS(
@@ -924,16 +836,16 @@ table _Measures
 			        )
 			    )
 		formatString: #,##0.0000
-		displayFolder: 08 - Large-Fire Burden
+		displayFolder: 02 - Large-Fire Contribution\Mean Size Decomposition
 		lineageTag: 82d5115d-2727-51c6-a46d-7637ec44bf54
 
 	/// 2021–2025 size contribution in reported hectares per nationally recorded fire.
-	measure _89_CycleSizeContribution =
+	measure 'Size Contribution - Strategic Cycle' =
 			VAR StepOrder = SELECTEDVALUE(_Q2WaterfallSteps[StepOrder])
 			VAR SizeCategory = SELECTEDVALUE(_Q2WaterfallSteps[Step])
 			RETURN
 			    CALCULATE(
-			        [_76_SizeCategoryMeanContribution],
+			        [Size Category Contribution to National Mean Size],
 			        REMOVEFILTERS(fact_fires[strategic_period_sort]),
 			        fact_fires[strategic_period] = "2021–2025",
 			        KEEPFILTERS(
@@ -945,133 +857,100 @@ table _Measures
 			        )
 			    )
 		formatString: #,##0.0000
-		displayFolder: 08 - Large-Fire Burden
+		displayFolder: 02 - Large-Fire Contribution\Mean Size Decomposition
 		lineageTag: cb223688-7af7-5b60-8203-26e5f7ec3a37
 
 	/// Cycle contribution minus reference contribution, before rounding.
-	measure _90_SizeContributionChange = [_89_CycleSizeContribution] - [_88_ReferenceSizeContribution]
+	measure 'Change in Size Category Mean Contribution' = [Size Contribution - Strategic Cycle] - [Size Contribution - Reference Period]
 		formatString: +0.00" ha";-0.00" ha";0.00" ha"
-		displayFolder: 08 - Large-Fire Burden
+		displayFolder: 02 - Large-Fire Contribution\Mean Size Decomposition
 		lineageTag: 0d164cf2-ddbc-58b7-8898-7afc34722da6
 
 	/// Share of the national increase in contribution, with size and waterfall-step filters cleared.
-	measure _91_SizeContributionShareOfIncrease =
+	measure 'Size Contribution Share of Mean Size Increase %' =
 			VAR NationalIncrease =
 			    CALCULATE(
-			        [_90_SizeContributionChange],
+			        [Change in Size Category Mean Contribution],
 			        REMOVEFILTERS(_Q2WaterfallSteps),
 			        REMOVEFILTERS(fact_fires[principal_size], fact_fires[principal_size_sort])
 			    )
 			RETURN
-			    DIVIDE([_90_SizeContributionChange], NationalIncrease)
+			    DIVIDE([Change in Size Category Mean Contribution], NationalIncrease)
 		formatString: 0.00%
-		displayFolder: 08 - Large-Fire Burden
+		displayFolder: 02 - Large-Fire Contribution\Mean Size Decomposition
 		lineageTag: 69288141-5e70-55ae-993d-92679382db5c
 
 	/// Starting contribution and two additive steps. The visual calculates the final total.
-	measure _92_Q2WaterfallAmount =
+	measure 'Mean Size Waterfall Step Value' =
 			SWITCH(
 			    SELECTEDVALUE(_Q2WaterfallSteps[StepOrder]),
-			    1, [_88_ReferenceSizeContribution],
-			    2, [_90_SizeContributionChange],
-			    3, [_90_SizeContributionChange]
+			    1, [Size Contribution - Reference Period],
+			    2, [Change in Size Category Mean Contribution],
+			    3, [Change in Size Category Mean Contribution]
 			)
-		displayFolder: 08 - Large-Fire Burden
+		displayFolder: 99 - Technical Helpers
 		lineageTag: bf5b1d38-5550-5609-ba39-2a1c3c8609da
 
 		formatStringDefinition = IF(SELECTEDVALUE(_Q2WaterfallSteps[StepOrder]) IN { 2, 3 }, "+0.00;-0.00;0.00", "0.00")
 
 	/// National median of individually eligible large fires, including missing cause classifications.
-	measure _93_NationalMedianLargeFireSize = CALCULATE([_75_MedianLargeFireSize], REMOVEFILTERS(fact_fires[cause_display], fact_fires[cause_group]))
+	measure 'National Median Large Fire Size Across Causes' = CALCULATE([Median Large Fire Size], REMOVEFILTERS(fact_fires[cause_display], fact_fires[cause_group]))
 		formatString: #,##0.00
-		displayFolder: 08 - Large-Fire Burden
+		displayFolder: 03 - Recorded Causes\Shares and Severity
 		lineageTag: f33b6522-8367-5e68-9c6f-8f68b3f1a3bf
 
 	/// Q3 scatter point colour by displayed recorded cause.
-	measure _94_Q3CauseAccentColour = IF(SELECTEDVALUE(fact_fires[cause_display]) = "Imputable deliberate fires", "#2E8B57", "#B4B8B5")
-		displayFolder: 08 - Large-Fire Burden
+	measure 'Recorded Cause Accent Colour' = IF(SELECTEDVALUE(fact_fires[cause_display]) = "Imputable deliberate fires", "#2E8B57", "#B4B8B5")
+		displayFolder: 90 - Visual Formatting\Colours
 		lineageTag: 50cb9798-ad16-50ff-b553-34ec0af424c2
 
-	/// Q4 national median across individual large fires, independent of district.
-	measure _95_Q4NationalMedianLargeFireSize = CALCULATE([_93_NationalMedianLargeFireSize], REMOVEFILTERS(fact_fires[district]))
-		formatString: #,##0.00
-		displayFolder: 09 - Q4 Operational Intelligence
-		lineageTag: e7dc106c-fb78-5028-b80d-0ac2aa02f3a6
-
 	/// Q4 focus districts, selected for frequency and typical severity.
-	measure _96_Q4DistrictColour = IF(SELECTEDVALUE(fact_fires[district]) IN { "Vila Real", "Viseu", "Guarda" }, "#2E8B57", "#B4B8B5")
-		displayFolder: 09 - Q4 Operational Intelligence
+	measure 'Selected District Accent Colour' = IF(SELECTEDVALUE(fact_fires[district]) IN { "Vila Real", "Viseu", "Guarda" }, "#2E8B57", "#B4B8B5")
+		displayFolder: 90 - Visual Formatting\Colours
 		lineageTag: 8af0811a-c7a1-5e55-88c4-bb1c1a6e8dc4
 
 	/// Q4 count for populated cells. No eligible recorded fires leaves a blank.
-	measure _97_Q4EligibleLargeFireCount = IF([_87_AreaEligibleEvents] > 0, COALESCE([_06_LargeEvents], 0))
+	measure 'Large Fire Count in Area-Eligible Cells' = IF([Recorded Fires with Eligible Reported Area] > 0, COALESCE([Large Fire Count], 0))
 		formatString: #,##0
-		displayFolder: 09 - Q4 Operational Intelligence
+		displayFolder: 00 - Base Measures
 		lineageTag: 917eaa50-41a1-559f-9111-95653d4e099b
 
 	/// Q4 within-cell observed rate. Populated cells with no large fires are zero; an empty denominator is blank.
-	measure _98_Q4ObservedLargeFireRate = IF([_87_AreaEligibleEvents] > 0, COALESCE([_07_LargeEventShare], 0))
+	measure 'Environmental Large Fire Rate %' = IF([Recorded Fires with Eligible Reported Area] > 0, COALESCE([Large Fire Rate Among Area-Eligible Records %], 0))
 		formatString: 0.00%
-		displayFolder: 09 - Q4 Operational Intelligence
+		displayFolder: 04 - Operational Optimisation\Environmental Conditions
 		lineageTag: 26939fdc-9b7c-5b29-87d4-83d3e6f34237
 
-	/// Numeric Q4 rate with the numerator and denominator displayed in the matrix cell.
-	measure _99_Q4EnvironmentalRateCell = [_98_Q4ObservedLargeFireRate]
-		displayFolder: 09 - Q4 Operational Intelligence
-		lineageTag: 84608aeb-35e5-518b-be67-5f9feee5d2be
-
-		formatStringDefinition =
-				VAR Quote = UNICHAR(34)
-				VAR LargeCount = FORMAT([_97_Q4EligibleLargeFireCount], "0")
-				VAR EligibleCount = FORMAT([_87_AreaEligibleEvents], "0")
-				RETURN "0.00% " & Quote & LargeCount & "/" & EligibleCount & Quote
-
 	/// Ordinal daily FWI position for the Q4 bubbles.
-	measure _100_Q4FwiBandPosition = IF([_87_AreaEligibleEvents] > 0, SELECTEDVALUE(fact_fires[fwi_band_sort]))
+	measure 'Daily FWI Band Position' = IF([Recorded Fires with Eligible Reported Area] > 0, SELECTEDVALUE(fact_fires[fwi_band_sort]))
 		formatString: 0
-		displayFolder: 09 - Q4 Operational Intelligence
+		displayFolder: 99 - Technical Helpers
 		lineageTag: b94b21d5-e45e-5bba-9468-a108c27d00ee
 
 	/// Ordinal hazard position for the Q4 bubbles, excluding the existing below-zero category.
-	measure _101_Q4HazardBandPosition = IF([_87_AreaEligibleEvents] > 0 && HASONEVALUE(fact_fires[hazard_band_sort]), SELECTEDVALUE(fact_fires[hazard_band_sort]) - 1)
+	measure 'Structural Hazard Band Position' = IF([Recorded Fires with Eligible Reported Area] > 0 && HASONEVALUE(fact_fires[hazard_band_sort]), SELECTEDVALUE(fact_fires[hazard_band_sort]) - 1)
 		formatString: 0
-		displayFolder: 09 - Q4 Operational Intelligence
+		displayFolder: 99 - Technical Helpers
 		lineageTag: b7bf4343-35f2-50e8-aebc-1c9d592db8a0
 
-	/// Common descriptive environmental colours for the Q4 matrix and bubbles.
-	measure _102_Q4EnvironmentalColour =
-			VAR Rate = [_98_Q4ObservedLargeFireRate]
-			RETURN
-			    SWITCH(
-			        TRUE(),
-			        ISBLANK(Rate), "#F1F3F2",
-			        Rate = 0, "#F3FAF5",
-			        Rate < 0.01, "#D9EFE1",
-			        Rate < 0.03, "#B4DCC3",
-			        Rate < 0.07, "#79B993",
-			        "#226B44"
-			    )
-		displayFolder: 09 - Q4 Operational Intelligence
-		lineageTag: 0b23a113-b71b-55c4-a7c1-5eedec91d63c
-
 	/// Affected large parents in the selected parent period, independent of the displayed checkpoint.
-	measure _103_Q5AffectedWithinSevenDays =
+	measure 'Large Parents Affected Within Seven Days' =
 			CALCULATE(SELECTEDVALUE(_LargeParentReignitionCurve[Affected within seven days]),
 			    REMOVEFILTERS(_LargeParentReignitionCurve[Elapsed hours], _LargeParentReignitionCurve[Monitoring window]))
 		formatString: #,##0
-		displayFolder: 09 - Parent Follow-up
+		displayFolder: 05 - Post-Fire Monitoring\Affected Parent Timing
 		lineageTag: f53d83e8-0bae-5afd-9eae-097eeb01700b
 
 	/// Observed seven-day linked reignition rate for all eligible large parents.
-	measure _104_Q5LargeSevenDayRate =
-			CALCULATE([_85_CumulativeObservedReignitionRate], REMOVEFILTERS(_LargeParentReignitionCurve[Monitoring window]),
+	measure 'Seven-Day Linked Reignition Rate - Large Parents %' =
+			CALCULATE([Cumulative Linked Reignition Rate %], REMOVEFILTERS(_LargeParentReignitionCurve[Monitoring window]),
 			    _LargeParentReignitionCurve[Elapsed hours] = 168)
 		formatString: 0.00%
-		displayFolder: 09 - Parent Follow-up
+		displayFolder: 05 - Post-Fire Monitoring\Parent Cohorts and Rates
 		lineageTag: 1f999117-7f21-5088-a1ba-49adff8f5e15
 
 	/// Observed seven-day linked reignition rate for eligible parents up to 100 reported hectares.
-	measure _105_Q5SmallerSevenDayRate =
+	measure 'Seven-Day Linked Reignition Rate - Smaller Parents %' =
 			VAR ParentPeriod = SELECTEDVALUE(_LargeParentReignitionCurve[Parent period])
 			VAR Cutoff = CALCULATE(MAX(fact_fires[alert_utc]), REMOVEFILTERS(fact_fires))
 			VAR EligibleSmallerParents =
@@ -1096,7 +975,7 @@ table _Measures
 			    )
 			VAR AffectedSmallerParents =
 			    CALCULATE(
-			        [_74_DistinctTimedParents],
+			        [Distinct Parents of Timing-Eligible Alerts],
 			        REMOVEFILTERS(fact_fires),
 			        TREATAS(EligibleSmallerParents, fact_fires[parent_sgif_id]),
 			        fact_fires[is_recorded_reignition] = TRUE(),
@@ -1105,33 +984,130 @@ table _Measures
 			    )
 			RETURN DIVIDE(COALESCE(AffectedSmallerParents, 0), COUNTROWS(EligibleSmallerParents))
 		formatString: 0.00%
-		displayFolder: 09 - Parent Follow-up
+		displayFolder: 05 - Post-Fire Monitoring\Parent Cohorts and Rates
 		lineageTag: 960f9a1f-399c-5f11-988f-82d91d633415
 
 	/// Ratio of the two unrounded seven-day observed rates.
-	measure _106_Q5SevenDayRateRatio = DIVIDE([_104_Q5LargeSevenDayRate], [_105_Q5SmallerSevenDayRate])
+	measure 'Seven-Day Reignition Rate Ratio' = DIVIDE([Seven-Day Linked Reignition Rate - Large Parents %], [Seven-Day Linked Reignition Rate - Smaller Parents %])
 		formatString: 0.00"×"
-		displayFolder: 09 - Parent Follow-up
+		displayFolder: 05 - Post-Fire Monitoring\Parent Cohorts and Rates
 		lineageTag: 8ce782bf-c5d3-5bb0-923b-a650104c1780
 
-	/// Absolute rates shown alongside the relative-rate headline.
-	measure _107_Q5SevenDayRateComparison =
-			IF(NOT ISBLANK([_106_Q5SevenDayRateRatio]),
-			    FORMAT([_104_Q5LargeSevenDayRate], "0.00%") & " large vs " & FORMAT([_105_Q5SmallerSevenDayRate], "0.00%") & " smaller")
-		displayFolder: 09 - Parent Follow-up
-		lineageTag: 5a5cc000-f23b-5101-afa5-98bb5228bbcf
-
 	/// Q5 presentation series for the pilot window, including the 48-hour checkpoint.
-	measure _108_Q5PilotWindowLine = IF(SELECTEDVALUE(_LargeParentReignitionCurve[Elapsed hours]) <= 48, [_86_CumulativeAffectedParentShare])
+	measure 'Reignition Timing Share - Through 48 Hours %' = IF(SELECTEDVALUE(_LargeParentReignitionCurve[Elapsed hours]) <= 48, [Cumulative Reignition Timing Share %])
 		formatString: 0.00%
-		displayFolder: 09 - Parent Follow-up
+		displayFolder: 90 - Visual Formatting\Series
 		lineageTag: 4731bcbc-e8aa-562b-91f2-583dcdc32ea3
 
 	/// Q5 presentation series from the shared 48-hour checkpoint through seven days.
-	measure _109_Q5AfterPilotWindowLine = IF(SELECTEDVALUE(_LargeParentReignitionCurve[Elapsed hours]) >= 48, [_86_CumulativeAffectedParentShare])
+	measure 'Reignition Timing Share - From 48 Hours %' = IF(SELECTEDVALUE(_LargeParentReignitionCurve[Elapsed hours]) >= 48, [Cumulative Reignition Timing Share %])
 		formatString: 0.00%
-		displayFolder: 09 - Parent Follow-up
+		displayFolder: 90 - Visual Formatting\Series
 		lineageTag: d15c070b-48ea-568b-9b3a-2a8bf58a686c
+
+	/// Label for the final rank in a chronological dimension's visual Top N filter.
+	measure 'Local Alert Category at Selected Rank' =
+			SWITCH(
+			    TRUE(),
+			    ISFILTERED(fact_fires[alert_month_local]),
+			        VAR MonthAtRank =
+			            TOPN(1, VALUES(fact_fires[alert_month_local]),
+			                [Large Fire Count], ASC, fact_fires[alert_month_local], DESC)
+			        RETURN MAXX(MonthAtRank, CALCULATE(SELECTEDVALUE(fact_fires[alert_month_name_local]))),
+			    ISFILTERED(fact_fires[alert_weekday_local_sort]),
+			        VAR WeekdayAtRank =
+			            TOPN(1, VALUES(fact_fires[alert_weekday_local_sort]),
+			                [Large Fire Count], ASC, fact_fires[alert_weekday_local_sort], DESC)
+			        RETURN MAXX(WeekdayAtRank, CALCULATE(SELECTEDVALUE(fact_fires[alert_weekday_name_local]))),
+			    ISFILTERED(fact_fires[alert_hour_local]),
+			        VAR HourAtRank =
+			            TOPN(1, VALUES(fact_fires[alert_hour_local]),
+			                [Large Fire Count], ASC, fact_fires[alert_hour_local], DESC)
+			        RETURN CONCATENATEX(HourAtRank, FORMAT(fact_fires[alert_hour_local], "00", "en-US") & ":00")
+			)
+		displayFolder: 90 - Visual Formatting\Labels
+		lineageTag: d93d4a7d-f901-56e4-bfca-013fb56a2e60
+
+	/// Share of national large fires in the three categories selected by the visual.
+	measure 'National Large Fire Share in Top Three Alert Categories %' =
+			VAR NationalLargeFires =
+			    CALCULATE(
+			        [Large Fire Count],
+			        REMOVEFILTERS(fact_fires[alert_month_local], fact_fires[alert_month_name_local],
+			            fact_fires[alert_weekday_local_sort], fact_fires[alert_weekday_name_local],
+			            fact_fires[alert_hour_local])
+			    )
+			RETURN DIVIDE([Large Fire Count], NationalLargeFires)
+		formatString: 0.00%
+		displayFolder: 04 - Operational Optimisation\Temporal Patterns
+		lineageTag: b2c94b44-710c-57c0-95d8-52958e0bf7ff
+
+	/// Fixed Month heading displayed above the local-alert month rankings on Overview.
+	measure 'Month Column Heading' =
+			
+			"MONTH"
+		displayFolder: 90 - Visual Formatting\Labels
+		lineageTag: 6d57c1b6-ba9e-47ee-a768-e2ff021bac65
+
+	/// Fixed Weekday heading displayed above the local-alert weekday rankings on Overview.
+	measure 'Weekday Column Heading' =
+			
+			"WEEKDAY"
+		displayFolder: 90 - Visual Formatting\Labels
+		lineageTag: 20f5ee31-ebc4-4fc7-8b13-db80c76adc1c
+
+	/// Fixed Hour heading displayed above the local-alert hour rankings on Overview.
+	measure 'Local Hour Column Heading' =
+			
+			"HOUR"
+		displayFolder: 90 - Visual Formatting\Labels
+		lineageTag: 9e8d596e-2a1f-4042-bee4-d96f35239059
+
+	/// Eligible large fires in the current FWI and structural hazard scope.
+	measure 'Environmentally Eligible Large Fire Count' =
+			CALCULATE(
+			    [Large Fire Count in Area-Eligible Cells],
+			    KEEPFILTERS(NOT ISBLANK(fact_fires[daily_fwi]) && fact_fires[daily_fwi] >= 0),
+			    KEEPFILTERS(NOT ISBLANK(fact_fires[structural_hazard])
+			        && fact_fires[structural_hazard] >= 0 && fact_fires[structural_hazard] <= 5),
+			    KEEPFILTERS(fact_fires[q4_fwi_band] IN { "0–<10", "10–<20", "20–<30", "30–<50", "≥50" }),
+			    KEEPFILTERS(fact_fires[hazard_band] IN { "0–<1", "1–<2", "2–<3", "3–<4", "4–5" })
+			)
+		formatString: #,##0
+		displayFolder: 04 - Operational Optimisation\Environmental Conditions
+		lineageTag: f3ac8948-3afc-58b1-a035-303e41717e24
+
+	/// Large-fire concentration across eligible environmental combinations in the current analytical scope.
+	measure 'Environmental Large Fire Share %' =
+			VAR EligibleLargeFires =
+			    CALCULATE(
+			        [Environmentally Eligible Large Fire Count],
+			        REMOVEFILTERS(
+			            fact_fires[q4_fwi_band], fact_fires[fwi_band], fact_fires[fwi_band_sort],
+			            fact_fires[hazard_band], fact_fires[hazard_band_sort], fact_fires[q4_environment_cell]
+			        )
+			    )
+			RETURN DIVIDE([Environmentally Eligible Large Fire Count], EligibleLargeFires)
+		formatString: 0.00%
+		displayFolder: 04 - Operational Optimisation\Environmental Conditions
+		lineageTag: 80a8fc47-820c-57a2-9eef-80b2e4aa1f98
+
+	/// Sequential colour scale for concentration, with distinct zero and blank values.
+	measure 'Environmental Distribution Colour' =
+			VAR Share = [Environmental Large Fire Share %]
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(Share), "#FFFFFF",
+			        Share = 0, "#F2F6F3",
+			        Share < 0.01, "#E4F2E9",
+			        Share < 0.03, "#C9E6D3",
+			        Share < 0.07, "#9ACCB0",
+			        Share < 0.12, "#2B7E53",
+			        "#1D5A3D"
+			    )
+		displayFolder: 90 - Visual Formatting\Colours
+		lineageTag: 57f5835f-77aa-5c3c-a72f-884bf5ca6452
 
 	column Placeholder
 		lineageTag: 63066990-c4d7-4785-be91-d7f374bca651

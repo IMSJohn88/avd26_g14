@@ -4,14 +4,13 @@
   "position": {
     "x": 675,
     "y": 157,
-    "z": 27000,
+    "z": 23000,
     "height": 866,
     "width": 1209,
-    "tabOrder": 29000
+    "tabOrder": 24000
   },
   "visualGroup": {
-    "displayName": "InteractiveV2_Before",
+    "displayName": "Before evidence",
     "groupMode": "ScaleMode"
-  },
-  "isHidden": true
+  }
 }

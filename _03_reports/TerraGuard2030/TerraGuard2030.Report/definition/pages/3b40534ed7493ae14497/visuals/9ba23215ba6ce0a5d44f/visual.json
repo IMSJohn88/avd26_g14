@@ -1,5 +1,14 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "9ba23215ba6ce0a5d44f",
+  "position": {
+    "x": 970,
+    "y": 403,
+    "z": 155000,
+    "height": 35,
+    "width": 125,
+    "tabOrder": 155000
+  },
   "visual": {
     "visualType": "textbox",
     "objects": {
@@ -12,10 +21,10 @@
                   {
                     "value": "Deliberate",
                     "textStyle": {
-                      "fontSize": "13pt",
-                      "color": "#2E8B57",
                       "fontWeight": "bold",
-                      "fontFamily": "Segoe UI"
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "13pt",
+                      "color": "#2e8b57"
                     }
                   }
                 ]
@@ -139,15 +148,6 @@
         }
       ]
     }
-  },
-  "name": "9ba23215ba6ce0a5d44f",
-  "position": {
-    "x": 932,
-    "y": 372,
-    "z": 155000,
-    "height": 35,
-    "width": 125,
-    "tabOrder": 155000
   },
   "parentGroupName": "ab19baf90babf6a9aac8"
 }

@@ -1,5 +1,14 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "5ee24a9a88002cc90a10",
+  "position": {
+    "x": 873,
+    "y": 704,
+    "z": 7000,
+    "height": 91,
+    "width": 336,
+    "tabOrder": 7000
+  },
   "visual": {
     "visualType": "textbox",
     "objects": {
@@ -10,12 +19,12 @@
               {
                 "textRuns": [
                   {
-                    "value": "Peak 20.48% (17/83) · FWI ≥50, hazard 4–5 · Eligible recorded fires",
+                    "value": "188 of 352 at FWI ≥30 and hazard ≥2.",
                     "textStyle": {
-                      "fontSize": "11pt",
-                      "color": "#2B2B2B",
                       "fontWeight": "bold",
-                      "fontFamily": "Segoe UI"
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "11pt",
+                      "color": "#2b2b2b"
                     }
                   }
                 ]
@@ -23,11 +32,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "At FWI 30–<50 and hazard 4–5, 56 of 890 eligible fires exceeded 100 ha (6.29%).",
+                    "value": "Shares among large fires with valid FWI and hazard.",
                     "textStyle": {
-                      "fontSize": "10.5pt",
-                      "color": "#535D57",
-                      "fontFamily": "Segoe UI"
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "10pt",
+                      "color": "#535d57"
                     }
                   }
                 ]
@@ -151,15 +160,6 @@
         }
       ]
     }
-  },
-  "name": "5ee24a9a88002cc90a10",
-  "position": {
-    "x": 475,
-    "y": 767,
-    "z": 165000,
-    "height": 44,
-    "width": 734,
-    "tabOrder": 165000
   },
   "parentGroupName": "d88a397faa44206f9b70"
 }

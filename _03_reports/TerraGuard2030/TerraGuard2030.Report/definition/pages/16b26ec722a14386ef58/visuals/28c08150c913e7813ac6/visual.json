@@ -4,9 +4,9 @@
   "position": {
     "x": 504,
     "y": 720,
-    "width": 508,
-    "height": 328,
     "z": 9000,
+    "height": 328,
+    "width": 508,
     "tabOrder": 9000
   },
   "visual": {
@@ -28,27 +28,8 @@
               },
               "queryRef": "fact_fires.daily_fwi_5_interval",
               "nativeQueryRef": "Daily FWI interval",
-              "displayName": "Daily FWI interval",
-              "active": true
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "_07_LargeEventShare"
-                }
-              },
-              "queryRef": "_Measures._07_LargeEventShare",
-              "nativeQueryRef": "Observed large-fire rate",
-              "displayName": "Observed large-fire rate"
+              "active": true,
+              "displayName": "Daily FWI interval"
             }
           ]
         },
@@ -62,10 +43,10 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "_87_AreaEligibleEvents"
+                  "Property": "Recorded Fires with Eligible Reported Area"
                 }
               },
-              "queryRef": "_Measures._87_AreaEligibleEvents",
+              "queryRef": "_Measures.Recorded Fires with Eligible Reported Area",
               "nativeQueryRef": "Eligible recorded fires",
               "displayName": "Eligible recorded fires"
             },
@@ -77,10 +58,10 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "_06_LargeEvents"
+                  "Property": "Large Fire Count"
                 }
               },
-              "queryRef": "_Measures._06_LargeEvents",
+              "queryRef": "_Measures.Large Fire Count",
               "nativeQueryRef": "Large fires",
               "displayName": "Large fires"
             },
@@ -92,10 +73,10 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "_28_LargeEventArea"
+                  "Property": "Reported Burned Area of Large Fires"
                 }
               },
-              "queryRef": "_Measures._28_LargeEventArea",
+              "queryRef": "_Measures.Reported Burned Area of Large Fires",
               "nativeQueryRef": "Reported large-fire area (ha)",
               "displayName": "Reported large-fire area (ha)"
             },
@@ -107,10 +88,10 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "_09_MeanLargeFireSize"
+                  "Property": "Mean Large Fire Size"
                 }
               },
-              "queryRef": "_Measures._09_MeanLargeFireSize",
+              "queryRef": "_Measures.Mean Large Fire Size",
               "nativeQueryRef": "Mean large-fire size (ha)",
               "displayName": "Mean large-fire size (ha)"
             },
@@ -122,12 +103,31 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "_75_MedianLargeFireSize"
+                  "Property": "Median Large Fire Size"
                 }
               },
-              "queryRef": "_Measures._75_MedianLargeFireSize",
+              "queryRef": "_Measures.Median Large Fire Size",
               "nativeQueryRef": "Median large-fire size (ha)",
               "displayName": "Median large-fire size (ha)"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Large Fire Rate Among Area-Eligible Records %"
+                }
+              },
+              "queryRef": "_Measures.Large Fire Rate Among Area-Eligible Records %",
+              "nativeQueryRef": "Observed large-fire rate",
+              "displayName": "Observed large-fire rate"
             }
           ]
         }
@@ -306,7 +306,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },

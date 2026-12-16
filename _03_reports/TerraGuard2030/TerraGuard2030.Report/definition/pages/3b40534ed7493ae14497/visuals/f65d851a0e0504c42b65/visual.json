@@ -353,12 +353,12 @@
   },
   "name": "f65d851a0e0504c42b65",
   "position": {
-    "x": 306,
+    "x": 0,
     "y": 0,
-    "z": 179000,
+    "z": 250000,
     "height": 64,
-    "width": 291,
-    "tabOrder": 179000
+    "width": 393,
+    "tabOrder": 250000
   },
   "parentGroupName": "ab19baf90babf6a9aac8"
 }

@@ -23,10 +23,10 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "_91_SizeContributionShareOfIncrease"
+                  "Property": "Size Contribution Share of Mean Size Increase %"
                 }
               },
-              "queryRef": "_Measures._91_SizeContributionShareOfIncrease",
+              "queryRef": "_Measures.Size Contribution Share of Mean Size Increase %",
               "nativeQueryRef": "Share of overall mean-size increase",
               "displayName": "Share of overall mean-size increase",
               "format": "0.00%"
@@ -108,7 +108,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures._91_SizeContributionShareOfIncrease"
+            "metadata": "_Measures.Size Contribution Share of Mean Size Increase %"
           }
         }
       ],

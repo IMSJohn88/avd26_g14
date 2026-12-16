@@ -43,10 +43,10 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "_83_ReignitionAffectedParents"
+                  "Property": "Large Parents Affected by Checkpoint"
                 }
               },
-              "queryRef": "_Measures._83_ReignitionAffectedParents",
+              "queryRef": "_Measures.Large Parents Affected by Checkpoint",
               "nativeQueryRef": "Cumulative affected parents",
               "displayName": "Cumulative affected parents"
             },
@@ -58,10 +58,10 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "_84_ReignitionEligibleParents"
+                  "Property": "Seven-Day Eligible Large Parent Count"
                 }
               },
-              "queryRef": "_Measures._84_ReignitionEligibleParents",
+              "queryRef": "_Measures.Seven-Day Eligible Large Parent Count",
               "nativeQueryRef": "Eligible large parents",
               "displayName": "Eligible large parents"
             },
@@ -73,10 +73,10 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "_86_CumulativeAffectedParentShare"
+                  "Property": "Cumulative Reignition Timing Share %"
                 }
               },
-              "queryRef": "_Measures._86_CumulativeAffectedParentShare",
+              "queryRef": "_Measures.Cumulative Reignition Timing Share %",
               "nativeQueryRef": "Share of seven-day affected parents",
               "displayName": "Share of seven-day affected parents"
             }
@@ -92,10 +92,10 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "_85_CumulativeObservedReignitionRate"
+                  "Property": "Cumulative Linked Reignition Rate %"
                 }
               },
-              "queryRef": "_Measures._85_CumulativeObservedReignitionRate",
+              "queryRef": "_Measures.Cumulative Linked Reignition Rate %",
               "nativeQueryRef": "Cumulative observed linked reignition rate",
               "displayName": "Cumulative observed linked reignition rate"
             }
@@ -284,7 +284,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures._85_CumulativeObservedReignitionRate"
+            "metadata": "_Measures.Cumulative Linked Reignition Rate %"
           }
         }
       ]
@@ -341,7 +341,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },

@@ -3,11 +3,11 @@
   "name": "b8742b08bbfbc1e751a0",
   "position": {
     "x": 0,
-    "y": 570,
-    "z": 162000,
-    "height": 194,
-    "width": 458,
-    "tabOrder": 162000
+    "y": 120,
+    "z": 4000,
+    "height": 582,
+    "width": 366,
+    "tabOrder": 4000
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -28,27 +28,8 @@
               },
               "queryRef": "fact_fires.district",
               "nativeQueryRef": "Selected district",
-              "displayName": "Selected district",
-              "active": true
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "_06_LargeEvents"
-                }
-              },
-              "queryRef": "_Measures._06_LargeEvents",
-              "nativeQueryRef": "Large fires",
-              "displayName": "Large fires"
+              "active": true,
+              "displayName": "Selected district"
             }
           ]
         },
@@ -62,13 +43,32 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "_75_MedianLargeFireSize"
+                  "Property": "Median Large Fire Size"
                 }
               },
-              "queryRef": "_Measures._75_MedianLargeFireSize",
+              "queryRef": "_Measures.Median Large Fire Size",
               "nativeQueryRef": "Median large-fire size (ha)",
               "displayName": "Median large-fire size (ha)",
               "format": "#,##0.00"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Large Fire Count"
+                }
+              },
+              "queryRef": "_Measures.Large Fire Count",
+              "nativeQueryRef": "Large fires",
+              "displayName": "Large fires"
             }
           ]
         }
@@ -83,10 +83,23 @@
                     "Entity": "_Measures"
                   }
                 },
-                "Property": "_06_LargeEvents"
+                "Property": "Large Fire Count"
               }
             },
             "direction": "Descending"
+          },
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fact_fires"
+                  }
+                },
+                "Property": "district"
+              }
+            },
+            "direction": "Ascending"
           }
         ]
       }
@@ -112,14 +125,14 @@
             "maxMarginFactor": {
               "expr": {
                 "Literal": {
-                  "Value": "38D"
+                  "Value": "42D"
                 }
               }
             },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "13D"
+                  "Value": "12D"
                 }
               }
             },
@@ -144,7 +157,7 @@
             "innerPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "27D"
+                  "Value": "25D"
                 }
               }
             }
@@ -234,27 +247,17 @@
       "dataPoint": [
         {
           "properties": {
-            "defaultColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#9EBEAC'"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        {
-          "properties": {
             "fill": {
               "solid": {
                 "color": {
                   "expr": {
-                    "Literal": {
-                      "Value": "'#2E8B57'"
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "Selected District Accent Colour"
                     }
                   }
                 }
@@ -264,25 +267,8 @@
           "selector": {
             "data": [
               {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "fact_fires"
-                          }
-                        },
-                        "Property": "district"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Vila Real'"
-                      }
-                    }
-                  }
+                "dataViewWildcard": {
+                  "matchingOption": 1
                 }
               }
             ]
@@ -336,7 +322,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "14D"
+                  "Value": "12D"
                 }
               }
             },
@@ -416,7 +402,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'WHERE · Selected review districts'"
+                  "Value": "'WHERE · Large fires by district'"
                 }
               }
             },
@@ -523,6 +509,7 @@
       ]
     }
   },
+  "parentGroupName": "d88a397faa44206f9b70",
   "filterConfig": {
     "filters": [
       {
@@ -578,76 +565,7 @@
           ]
         },
         "isLockedInViewMode": true
-      },
-      {
-        "name": "1eff949588485a09004f",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "fact_fires"
-              }
-            },
-            "Property": "district"
-          }
-        },
-        "type": "Categorical",
-        "filter": {
-          "Version": 2,
-          "From": [
-            {
-              "Name": "x",
-              "Entity": "fact_fires",
-              "Type": 0
-            }
-          ],
-          "Where": [
-            {
-              "Condition": {
-                "In": {
-                  "Expressions": [
-                    {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Source": "x"
-                          }
-                        },
-                        "Property": "district"
-                      }
-                    }
-                  ],
-                  "Values": [
-                    [
-                      {
-                        "Literal": {
-                          "Value": "'Vila Real'"
-                        }
-                      }
-                    ],
-                    [
-                      {
-                        "Literal": {
-                          "Value": "'Viseu'"
-                        }
-                      }
-                    ],
-                    [
-                      {
-                        "Literal": {
-                          "Value": "'Guarda'"
-                        }
-                      }
-                    ]
-                  ]
-                }
-              }
-            }
-          ]
-        },
-        "isLockedInViewMode": true
       }
     ]
-  },
-  "parentGroupName": "d88a397faa44206f9b70"
+  }
 }

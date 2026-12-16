@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "f04a945ddda55e266e91",
   "position": {
-    "x": 0,
-    "y": 208,
-    "z": 161000,
-    "height": 359,
-    "width": 1209,
-    "tabOrder": 161000
+    "x": 385.12609970674487,
+    "y": 120.05955334987593,
+    "z": 3000,
+    "height": 302.48770584254453,
+    "width": 823.26550868486345,
+    "tabOrder": 3000
   },
   "visual": {
     "visualType": "pivotTable",
@@ -65,10 +65,10 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "_97_Q4EligibleLargeFireCount"
+                  "Property": "Large Fire Count in Area-Eligible Cells"
                 }
               },
-              "queryRef": "_Measures._97_Q4EligibleLargeFireCount",
+              "queryRef": "_Measures.Large Fire Count in Area-Eligible Cells",
               "nativeQueryRef": "Large-fire count",
               "displayName": "Large-fire count"
             }
@@ -147,7 +147,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10.5D"
+                  "Value": "10D"
                 }
               }
             },
@@ -192,7 +192,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10.5D"
+                  "Value": "10D"
                 }
               }
             },
@@ -238,7 +238,7 @@
             "defaultColumnWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "42D"
+                  "Value": "29D"
                 }
               }
             },
@@ -258,7 +258,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10.5D"
+                  "Value": "10D"
                 }
               }
             },
@@ -336,7 +336,7 @@
                               "Entity": "_Measures"
                             }
                           },
-                          "Property": "_97_Q4EligibleLargeFireCount"
+                          "Property": "Large Fire Count in Area-Eligible Cells"
                         }
                       },
                       "FillRule": {
@@ -401,7 +401,7 @@
                                       "Entity": "_Measures"
                                     }
                                   },
-                                  "Property": "_97_Q4EligibleLargeFireCount"
+                                  "Property": "Large Fire Count in Area-Eligible Cells"
                                 }
                               },
                               "Right": {
@@ -432,7 +432,7 @@
                 }
               }
             ],
-            "metadata": "_Measures._97_Q4EligibleLargeFireCount"
+            "metadata": "_Measures.Large Fire Count in Area-Eligible Cells"
           }
         }
       ],
@@ -442,7 +442,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "83D"
+                  "Value": "64D"
                 }
               }
             }
@@ -456,13 +456,42 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "42D"
+                  "Value": "29D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "_Measures._97_Q4EligibleLargeFireCount"
+            "metadata": "_Measures.Large Fire Count in Area-Eligible Cells"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "35.23688071298317D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "total": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "fact_fires"
+                        }
+                      },
+                      "Property": "alert_hour_local"
+                    }
+                  }
+                ]
+              }
+            ]
           }
         }
       ],
@@ -492,7 +521,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures._97_Q4EligibleLargeFireCount"
+            "metadata": "_Measures.Large Fire Count in Area-Eligible Cells"
           }
         }
       ],
@@ -516,14 +545,14 @@
             "rowSubtotalsLabel": {
               "expr": {
                 "Literal": {
-                  "Value": "'Total'"
+                  "Value": "'All'"
                 }
               }
             },
             "columnSubtotalsLabel": {
               "expr": {
                 "Literal": {
-                  "Value": "'Total'"
+                  "Value": "'All'"
                 }
               }
             }
@@ -592,7 +621,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'WHEN · Large-fire alerts by month and local hour (Europe/Lisbon)'"
+                  "Value": "'WHEN · Large-fire alerts by month and local hour'"
                 }
               }
             },

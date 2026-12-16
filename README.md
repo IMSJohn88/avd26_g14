@@ -81,7 +81,15 @@ https://raw.githubusercontent.com/IMSJohn88/avd26_g14/terraguard_dev_integration
 
 ## Current status and remaining work
 
-The five-question notebooks, semantic model and ten-chart **01 - Baseline** are implemented. **02 - Refined** and **03 - Refined Alternative** contain Q1–Q5 in PBIR and await Desktop review. Two initial executive candidates, **04 - The Page - Strategic Narrative** and **05 - The Page - Investor Briefing**, await Desktop review and final selection. The presentation and final academic report remain outstanding. [Academic requirements and deadlines](AGENTS.md#academic-evidence-and-delivery)
+The five-question notebooks, semantic model and ten-chart **Baseline** are implemented. **Refined** and **Refined Alternate** provide the explanatory charts and same-evidence alternatives.
+
+| Executive page | Use |
+| --- | --- |
+| **The Page - Overview** | Default landing page and the integrated academic executive story. It presents both sides of the investment case and the three lifecycle actions in one static composition for the academic PDF. |
+| **The Page - Detail** | Live evidence exploration. Before, During and After expand one stage at a time beside the shared investment case. During adds independent local-alert rankings and the full month–hour and weekday–hour matrices. |
+| **The Page - Vision** | Closing presentation page. It sets out which services to improve or investigate in 2026–2030 and the evidence behind each decision. |
+
+The PBIR files, visual bindings and TMDL passed static validation. The temporal rankings reconcile to the published extract. Desktop rendering, bookmark execution and PDF export still require acceptance on Windows. The presentation and final academic report remain outstanding. [Executive design and rankings](_02_notebooks/_03_nb_explanation.ipynb#final-executive-story) · [Desktop acceptance](_02_notebooks/_03_nb_explanation.ipynb#power-bi-desktop-verification) · [Academic requirements and deadlines](AGENTS.md#academic-evidence-and-delivery)
 
 ## Repository structure
 

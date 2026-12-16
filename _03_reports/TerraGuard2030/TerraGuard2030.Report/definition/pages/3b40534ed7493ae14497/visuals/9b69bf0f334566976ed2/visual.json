@@ -43,10 +43,10 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "_79_StrategicReferenceValue"
+                  "Property": "Strategic Indicator Value - Reference Period"
                 }
               },
-              "queryRef": "_Measures._79_StrategicReferenceValue",
+              "queryRef": "_Measures.Strategic Indicator Value - Reference Period",
               "nativeQueryRef": "Reference value",
               "displayName": "Reference value"
             },
@@ -58,10 +58,10 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "_80_StrategicCycleValue"
+                  "Property": "Strategic Indicator Value - Strategic Cycle"
                 }
               },
-              "queryRef": "_Measures._80_StrategicCycleValue",
+              "queryRef": "_Measures.Strategic Indicator Value - Strategic Cycle",
               "nativeQueryRef": "Cycle value",
               "displayName": "Cycle value"
             },
@@ -73,10 +73,10 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "_19_StrategicActualChange"
+                  "Property": "Strategic Indicator Observed Change %"
                 }
               },
-              "queryRef": "_Measures._19_StrategicActualChange",
+              "queryRef": "_Measures.Strategic Indicator Observed Change %",
               "nativeQueryRef": "Observed national change",
               "displayName": "Observed national change"
             },
@@ -88,10 +88,10 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "_20_StrategicTargetChange"
+                  "Property": "Fictional Investor Target %"
                 }
               },
-              "queryRef": "_Measures._20_StrategicTargetChange",
+              "queryRef": "_Measures.Fictional Investor Target %",
               "nativeQueryRef": "Fictional investor target",
               "displayName": "Fictional investor target"
             },
@@ -103,10 +103,10 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "_21_FavourableVariancePP"
+                  "Property": "Favourable Target Variance pp"
                 }
               },
-              "queryRef": "_Measures._21_FavourableVariancePP",
+              "queryRef": "_Measures.Favourable Target Variance pp",
               "nativeQueryRef": "Favourable variance (pp)",
               "displayName": "Favourable variance (pp)"
             }
@@ -122,10 +122,10 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "_19_StrategicActualChange"
+                  "Property": "Strategic Indicator Observed Change %"
                 }
               },
-              "queryRef": "_Measures._19_StrategicActualChange",
+              "queryRef": "_Measures.Strategic Indicator Observed Change %",
               "nativeQueryRef": "Observed national change",
               "displayName": "Observed national change"
             }
@@ -492,7 +492,7 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "_20_StrategicTargetChange"
+                  "Property": "Fictional Investor Target %"
                 }
               }
             },

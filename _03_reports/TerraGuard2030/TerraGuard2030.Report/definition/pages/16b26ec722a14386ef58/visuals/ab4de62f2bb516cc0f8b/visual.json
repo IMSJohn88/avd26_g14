@@ -62,10 +62,10 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "_01_RecordedEvents"
+                  "Property": "Recorded Fire Count"
                 }
               },
-              "queryRef": "_Measures._01_RecordedEvents",
+              "queryRef": "_Measures.Recorded Fire Count",
               "nativeQueryRef": "Category events",
               "displayName": "Category events"
             },
@@ -77,10 +77,10 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "_03_ReportedArea"
+                  "Property": "Reported Burned Area"
                 }
               },
-              "queryRef": "_Measures._03_ReportedArea",
+              "queryRef": "_Measures.Reported Burned Area",
               "nativeQueryRef": "Category reported area (ha)",
               "displayName": "Category reported area (ha)"
             },
@@ -92,10 +92,10 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "_81_PrincipalSizeEventShare"
+                  "Property": "Principal Size Category Share of Fires %"
                 }
               },
-              "queryRef": "_Measures._81_PrincipalSizeEventShare",
+              "queryRef": "_Measures.Principal Size Category Share of Fires %",
               "nativeQueryRef": "Category event share",
               "displayName": "Category event share"
             },
@@ -107,10 +107,10 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "_82_PrincipalSizeAreaShare"
+                  "Property": "Principal Size Category Share of Burned Area %"
                 }
               },
-              "queryRef": "_Measures._82_PrincipalSizeAreaShare",
+              "queryRef": "_Measures.Principal Size Category Share of Burned Area %",
               "nativeQueryRef": "Category area share",
               "displayName": "Category area share"
             },
@@ -122,10 +122,10 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "_04_MeanFireSize"
+                  "Property": "Mean Fire Size"
                 }
               },
-              "queryRef": "_Measures._04_MeanFireSize",
+              "queryRef": "_Measures.Mean Fire Size",
               "nativeQueryRef": "Category mean (ha)",
               "displayName": "Category mean (ha)"
             },
@@ -137,10 +137,10 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "_05_MedianFireSize"
+                  "Property": "Median Fire Size"
                 }
               },
-              "queryRef": "_Measures._05_MedianFireSize",
+              "queryRef": "_Measures.Median Fire Size",
               "nativeQueryRef": "Category median (ha)",
               "displayName": "Category median (ha)"
             }
@@ -156,10 +156,10 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "_76_SizeCategoryMeanContribution"
+                  "Property": "Size Category Contribution to National Mean Size"
                 }
               },
-              "queryRef": "_Measures._76_SizeCategoryMeanContribution",
+              "queryRef": "_Measures.Size Category Contribution to National Mean Size",
               "nativeQueryRef": "Category contribution",
               "displayName": "Category contribution"
             }
@@ -381,7 +381,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },

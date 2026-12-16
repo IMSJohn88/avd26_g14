@@ -43,10 +43,10 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "_88_ReferenceSizeContribution"
+                  "Property": "Size Contribution - Reference Period"
                 }
               },
-              "queryRef": "_Measures._88_ReferenceSizeContribution",
+              "queryRef": "_Measures.Size Contribution - Reference Period",
               "nativeQueryRef": "2016–2020 contribution",
               "displayName": "2016–2020 contribution"
             },
@@ -58,10 +58,10 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "_89_CycleSizeContribution"
+                  "Property": "Size Contribution - Strategic Cycle"
                 }
               },
-              "queryRef": "_Measures._89_CycleSizeContribution",
+              "queryRef": "_Measures.Size Contribution - Strategic Cycle",
               "nativeQueryRef": "2021–2025 contribution",
               "displayName": "2021–2025 contribution"
             },
@@ -73,10 +73,10 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "_90_SizeContributionChange"
+                  "Property": "Change in Size Category Mean Contribution"
                 }
               },
-              "queryRef": "_Measures._90_SizeContributionChange",
+              "queryRef": "_Measures.Change in Size Category Mean Contribution",
               "nativeQueryRef": "Change in contribution (ha per recorded fire)",
               "displayName": "Change in contribution (ha per recorded fire)"
             },
@@ -88,10 +88,10 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "_91_SizeContributionShareOfIncrease"
+                  "Property": "Size Contribution Share of Mean Size Increase %"
                 }
               },
-              "queryRef": "_Measures._91_SizeContributionShareOfIncrease",
+              "queryRef": "_Measures.Size Contribution Share of Mean Size Increase %",
               "nativeQueryRef": "Share of the increase",
               "displayName": "Share of the increase"
             },
@@ -103,10 +103,10 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "_77_ReferenceMeanFireSize"
+                  "Property": "Mean Fire Size - Reference Period"
                 }
               },
-              "queryRef": "_Measures._77_ReferenceMeanFireSize",
+              "queryRef": "_Measures.Mean Fire Size - Reference Period",
               "nativeQueryRef": "2016–2020 national mean (ha)",
               "displayName": "2016–2020 national mean (ha)"
             },
@@ -118,10 +118,10 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "_78_CycleMeanFireSize"
+                  "Property": "Mean Fire Size - Strategic Cycle"
                 }
               },
-              "queryRef": "_Measures._78_CycleMeanFireSize",
+              "queryRef": "_Measures.Mean Fire Size - Strategic Cycle",
               "nativeQueryRef": "2021–2025 national mean (ha)",
               "displayName": "2021–2025 national mean (ha)"
             }
@@ -137,10 +137,10 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "_92_Q2WaterfallAmount"
+                  "Property": "Mean Size Waterfall Step Value"
                 }
               },
-              "queryRef": "_Measures._92_Q2WaterfallAmount",
+              "queryRef": "_Measures.Mean Size Waterfall Step Value",
               "nativeQueryRef": "Reported ha per recorded fire",
               "displayName": "Reported ha per recorded fire"
             }
@@ -462,7 +462,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Change in mean size (ha)'"
+                  "Value": "'Change in mean size (ha) · Vertical scale starts at 12 ha'"
                 }
               }
             },

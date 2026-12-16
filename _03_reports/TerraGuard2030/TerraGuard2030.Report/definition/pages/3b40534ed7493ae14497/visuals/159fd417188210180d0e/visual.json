@@ -10,12 +10,12 @@
               {
                 "textRuns": [
                   {
-                    "value": "48 hours · 24 of 37 affected parents     |     72 hours · 30 of 37 affected parents",
+                    "value": "48 hours · 64.86% (24 of 37)     |     72 hours · 81.08% (30 of 37)",
                     "textStyle": {
-                      "fontSize": "13pt",
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "15pt",
                       "color": "#2B2B2B",
-                      "fontWeight": "bold",
-                      "fontFamily": "Segoe UI"
+                      "fontWeight": "bold"
                     }
                   }
                 ]
@@ -23,11 +23,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "The curve reaches 100% by definition across parents with an observed link within seven days.",
+                    "value": "First linked reignition after reported incident end among large parents affected within seven days.",
                     "textStyle": {
-                      "fontSize": "11pt",
-                      "color": "#535D57",
-                      "fontFamily": "Segoe UI"
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "12pt",
+                      "color": "#535D57"
                     }
                   }
                 ]

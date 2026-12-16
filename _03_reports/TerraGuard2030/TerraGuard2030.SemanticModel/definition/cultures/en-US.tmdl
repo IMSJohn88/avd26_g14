@@ -58,7 +58,7 @@ cultureInfo en-US
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "_Measures",
-			          "ConceptualProperty": "_38_CauseEventShare"
+			          "ConceptualProperty": "Recorded Cause Share of Fires %"
 			        }
 			      },
 			      "State": "Generated"
@@ -67,7 +67,7 @@ cultureInfo en-US
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "_Measures",
-			          "ConceptualProperty": "_39_CauseAreaShare"
+			          "ConceptualProperty": "Recorded Cause Share of Burned Area %"
 			        }
 			      },
 			      "State": "Generated"
@@ -76,23 +76,13 @@ cultureInfo en-US
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "_Measures",
-			          "ConceptualProperty": "_01_RecordedEvents"
+			          "ConceptualProperty": "Recorded Fire Count"
 			        }
 			      },
 			      "State": "Generated",
 			      "Terms": [
 			        {
 			          "Category events": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        },
-			        {
-			          "2021–2025 recorded fires": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -107,23 +97,13 @@ cultureInfo en-US
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "_Measures",
-			          "ConceptualProperty": "_03_ReportedArea"
+			          "ConceptualProperty": "Reported Burned Area"
 			        }
 			      },
 			      "State": "Generated",
 			      "Terms": [
 			        {
 			          "Category reported area (ha)": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        },
-			        {
-			          "2021–2025 reported area (ha)": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -138,7 +118,7 @@ cultureInfo en-US
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "_Measures",
-			          "ConceptualProperty": "_40_CauseAreaEventGapPP"
+			          "ConceptualProperty": "Cause Area Minus Fire Count Share pp"
 			        }
 			      },
 			      "State": "Generated"
@@ -147,7 +127,7 @@ cultureInfo en-US
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "_Measures",
-			          "ConceptualProperty": "_06_LargeEvents"
+			          "ConceptualProperty": "Large Fire Count"
 			        }
 			      },
 			      "State": "Generated",
@@ -178,7 +158,7 @@ cultureInfo en-US
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "_Measures",
-			          "ConceptualProperty": "_43_CauseLargeEventShare"
+			          "ConceptualProperty": "Recorded Cause Share of Large Fires %"
 			        }
 			      },
 			      "State": "Generated"
@@ -187,53 +167,13 @@ cultureInfo en-US
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "_Measures",
-			          "ConceptualProperty": "_19_StrategicActualChange"
+			          "ConceptualProperty": "Strategic Indicator Observed Change %"
 			        }
 			      },
 			      "State": "Generated",
 			      "Terms": [
 			        {
 			          "Observed national change": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        },
-			        {
-			          "Mean fire size": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        },
-			        {
-			          "Q1 observed 3": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        },
-			        {
-			          "Q1 observed 2": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        },
-			        {
-			          "Q1 observed 1": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -248,7 +188,7 @@ cultureInfo en-US
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "_Measures",
-			          "ConceptualProperty": "_20_StrategicTargetChange"
+			          "ConceptualProperty": "Fictional Investor Target %"
 			        }
 			      },
 			      "State": "Generated",
@@ -269,7 +209,7 @@ cultureInfo en-US
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "_Measures",
-			          "ConceptualProperty": "_21_FavourableVariancePP"
+			          "ConceptualProperty": "Favourable Target Variance pp"
 			        }
 			      },
 			      "State": "Generated",
@@ -290,7 +230,7 @@ cultureInfo en-US
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "_Measures",
-			          "ConceptualProperty": "_26_SizeBandEventShare"
+			          "ConceptualProperty": "Size Band Share of Recorded Fires %"
 			        }
 			      },
 			      "State": "Generated"
@@ -299,7 +239,7 @@ cultureInfo en-US
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "_Measures",
-			          "ConceptualProperty": "_27_SizeBandAreaShare"
+			          "ConceptualProperty": "Size Band Share of Reported Burned Area %"
 			        }
 			      },
 			      "State": "Generated"
@@ -308,7 +248,7 @@ cultureInfo en-US
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "_Measures",
-			          "ConceptualProperty": "_12_EventChange"
+			          "ConceptualProperty": "Recorded Fire Count Change %"
 			        }
 			      },
 			      "State": "Generated"
@@ -317,7 +257,7 @@ cultureInfo en-US
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "_Measures",
-			          "ConceptualProperty": "_15_AreaChange"
+			          "ConceptualProperty": "Reported Burned Area Change %"
 			        }
 			      },
 			      "State": "Generated"
@@ -326,7 +266,7 @@ cultureInfo en-US
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "_Measures",
-			          "ConceptualProperty": "_10_ReferenceEvents"
+			          "ConceptualProperty": "Recorded Fire Count - Reference Period"
 			        }
 			      },
 			      "State": "Generated"
@@ -335,7 +275,7 @@ cultureInfo en-US
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "_Measures",
-			          "ConceptualProperty": "_11_CycleEvents"
+			          "ConceptualProperty": "Recorded Fire Count - Strategic Cycle"
 			        }
 			      },
 			      "State": "Generated"
@@ -344,7 +284,7 @@ cultureInfo en-US
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "_Measures",
-			          "ConceptualProperty": "_13_ReferenceArea"
+			          "ConceptualProperty": "Reported Burned Area - Reference Period"
 			        }
 			      },
 			      "State": "Generated"
@@ -353,7 +293,7 @@ cultureInfo en-US
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "_Measures",
-			          "ConceptualProperty": "_14_CycleArea"
+			          "ConceptualProperty": "Reported Burned Area - Strategic Cycle"
 			        }
 			      },
 			      "State": "Generated"
@@ -362,7 +302,7 @@ cultureInfo en-US
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "_Measures",
-			          "ConceptualProperty": "_32_PeakCycleYear"
+			          "ConceptualProperty": "Peak Burned Area Year - Strategic Cycle"
 			        }
 			      },
 			      "State": "Generated"
@@ -371,7 +311,7 @@ cultureInfo en-US
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "_Measures",
-			          "ConceptualProperty": "_33_PeakCycleArea"
+			          "ConceptualProperty": "Burned Area in Peak Strategic Cycle Year"
 			        }
 			      },
 			      "State": "Generated"
@@ -380,7 +320,7 @@ cultureInfo en-US
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "_Measures",
-			          "ConceptualProperty": "_22_ReferenceAnnualArea"
+			          "ConceptualProperty": "Annual Reported Burned Area - Reference Period"
 			        }
 			      },
 			      "State": "Generated"
@@ -389,7 +329,7 @@ cultureInfo en-US
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "_Measures",
-			          "ConceptualProperty": "_34_CycleAnnualAreaExcludingPeak"
+			          "ConceptualProperty": "Annual Burned Area - Cycle Excluding Peak Year"
 			        }
 			      },
 			      "State": "Generated"
@@ -398,7 +338,7 @@ cultureInfo en-US
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "_Measures",
-			          "ConceptualProperty": "_35_AreaChangeExcludingPeak"
+			          "ConceptualProperty": "Annual Burned Area Change Excluding Cycle Peak %"
 			        }
 			      },
 			      "State": "Generated"
@@ -407,7 +347,7 @@ cultureInfo en-US
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "_Measures",
-			          "ConceptualProperty": "_36_DivergentDistrict"
+			          "ConceptualProperty": "Fewer Fires and More Burned Area Flag"
 			        }
 			      },
 			      "State": "Generated"
@@ -416,7 +356,7 @@ cultureInfo en-US
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "_Measures",
-			          "ConceptualProperty": "_37_PersistentAreaIncrease"
+			          "ConceptualProperty": "Persistent Burned Area Increase Flag"
 			        }
 			      },
 			      "State": "Generated"
@@ -470,16 +410,6 @@ cultureInfo en-US
 			            },
 			            "Weight": 0.9
 			          }
-			        },
-			        {
-			          "Structural hazard band": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
 			        }
 			      ]
 			    },
@@ -505,7 +435,7 @@ cultureInfo en-US
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "_Measures",
-			          "ConceptualProperty": "_07_LargeEventShare"
+			          "ConceptualProperty": "Large Fire Rate Among Area-Eligible Records %"
 			        }
 			      },
 			      "State": "Generated",
@@ -594,7 +524,7 @@ cultureInfo en-US
 			          }
 			        },
 			        {
-			          "Weekday": {
+			          "Local alert weekday": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -644,16 +574,6 @@ cultureInfo en-US
 			            },
 			            "Weight": 0.9
 			          }
-			        },
-			        {
-			          "Strategic cycle": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
 			        }
 			      ]
 			    },
@@ -668,16 +588,6 @@ cultureInfo en-US
 			      "Terms": [
 			        {
 			          "Fire size category": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        },
-			        {
-			          "Fire size": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -723,7 +633,7 @@ cultureInfo en-US
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "_Measures",
-			          "ConceptualProperty": "_09_MeanLargeFireSize"
+			          "ConceptualProperty": "Mean Large Fire Size"
 			        }
 			      },
 			      "State": "Generated",
@@ -744,7 +654,7 @@ cultureInfo en-US
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "_Measures",
-			          "ConceptualProperty": "_75_MedianLargeFireSize"
+			          "ConceptualProperty": "Median Large Fire Size"
 			        }
 			      },
 			      "State": "Generated",
@@ -765,7 +675,7 @@ cultureInfo en-US
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "_Measures",
-			          "ConceptualProperty": "_28_LargeEventArea"
+			          "ConceptualProperty": "Reported Burned Area of Large Fires"
 			        }
 			      },
 			      "State": "Generated",
@@ -796,7 +706,7 @@ cultureInfo en-US
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "_Measures",
-			          "ConceptualProperty": "_16_ReferenceMeanLargeFireSize"
+			          "ConceptualProperty": "Mean Large Fire Size - Reference Period"
 			        }
 			      },
 			      "State": "Generated",
@@ -817,7 +727,7 @@ cultureInfo en-US
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "_Measures",
-			          "ConceptualProperty": "_87_AreaEligibleEvents"
+			          "ConceptualProperty": "Recorded Fires with Eligible Reported Area"
 			        }
 			      },
 			      "State": "Generated",
@@ -838,7 +748,7 @@ cultureInfo en-US
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "_Measures",
-			          "ConceptualProperty": "_85_CumulativeObservedReignitionRate"
+			          "ConceptualProperty": "Cumulative Linked Reignition Rate %"
 			        }
 			      },
 			      "State": "Generated",
@@ -869,7 +779,7 @@ cultureInfo en-US
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "_Measures",
-			          "ConceptualProperty": "_83_ReignitionAffectedParents"
+			          "ConceptualProperty": "Large Parents Affected by Checkpoint"
 			        }
 			      },
 			      "State": "Generated",
@@ -900,7 +810,7 @@ cultureInfo en-US
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "_Measures",
-			          "ConceptualProperty": "_84_ReignitionEligibleParents"
+			          "ConceptualProperty": "Seven-Day Eligible Large Parent Count"
 			        }
 			      },
 			      "State": "Generated",
@@ -931,7 +841,7 @@ cultureInfo en-US
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "_Measures",
-			          "ConceptualProperty": "_86_CumulativeAffectedParentShare"
+			          "ConceptualProperty": "Cumulative Reignition Timing Share %"
 			        }
 			      },
 			      "State": "Generated",
@@ -972,7 +882,7 @@ cultureInfo en-US
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "_Measures",
-			          "ConceptualProperty": "_79_StrategicReferenceValue"
+			          "ConceptualProperty": "Strategic Indicator Value - Reference Period"
 			        }
 			      },
 			      "State": "Generated",
@@ -993,7 +903,7 @@ cultureInfo en-US
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "_Measures",
-			          "ConceptualProperty": "_80_StrategicCycleValue"
+			          "ConceptualProperty": "Strategic Indicator Value - Strategic Cycle"
 			        }
 			      },
 			      "State": "Generated",
@@ -1014,7 +924,7 @@ cultureInfo en-US
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "_Measures",
-			          "ConceptualProperty": "_76_SizeCategoryMeanContribution"
+			          "ConceptualProperty": "Size Category Contribution to National Mean Size"
 			        }
 			      },
 			      "State": "Generated",
@@ -1035,7 +945,7 @@ cultureInfo en-US
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "_Measures",
-			          "ConceptualProperty": "_81_PrincipalSizeEventShare"
+			          "ConceptualProperty": "Principal Size Category Share of Fires %"
 			        }
 			      },
 			      "State": "Generated",
@@ -1056,7 +966,7 @@ cultureInfo en-US
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "_Measures",
-			          "ConceptualProperty": "_82_PrincipalSizeAreaShare"
+			          "ConceptualProperty": "Principal Size Category Share of Burned Area %"
 			        }
 			      },
 			      "State": "Generated",
@@ -1077,7 +987,7 @@ cultureInfo en-US
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "_Measures",
-			          "ConceptualProperty": "_04_MeanFireSize"
+			          "ConceptualProperty": "Mean Fire Size"
 			        }
 			      },
 			      "State": "Generated",
@@ -1098,7 +1008,7 @@ cultureInfo en-US
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "_Measures",
-			          "ConceptualProperty": "_05_MedianFireSize"
+			          "ConceptualProperty": "Median Fire Size"
 			        }
 			      },
 			      "State": "Generated",
@@ -1150,33 +1060,13 @@ cultureInfo en-US
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "_Measures",
-			          "ConceptualProperty": "_91_SizeContributionShareOfIncrease"
+			          "ConceptualProperty": "Size Contribution Share of Mean Size Increase %"
 			        }
 			      },
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "of the increase from fires >100 ha": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        },
-			        {
 			          "Share of the increase": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        },
-			        {
-			          "Of the increase in mean fire size": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -1201,7 +1091,7 @@ cultureInfo en-US
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "_Measures",
-			          "ConceptualProperty": "_92_Q2WaterfallAmount"
+			          "ConceptualProperty": "Mean Size Waterfall Step Value"
 			        }
 			      },
 			      "State": "Generated",
@@ -1222,7 +1112,7 @@ cultureInfo en-US
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "_Measures",
-			          "ConceptualProperty": "_88_ReferenceSizeContribution"
+			          "ConceptualProperty": "Size Contribution - Reference Period"
 			        }
 			      },
 			      "State": "Generated",
@@ -1243,7 +1133,7 @@ cultureInfo en-US
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "_Measures",
-			          "ConceptualProperty": "_89_CycleSizeContribution"
+			          "ConceptualProperty": "Size Contribution - Strategic Cycle"
 			        }
 			      },
 			      "State": "Generated",
@@ -1264,7 +1154,7 @@ cultureInfo en-US
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "_Measures",
-			          "ConceptualProperty": "_90_SizeContributionChange"
+			          "ConceptualProperty": "Change in Size Category Mean Contribution"
 			        }
 			      },
 			      "State": "Generated",
@@ -1285,7 +1175,7 @@ cultureInfo en-US
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "_Measures",
-			          "ConceptualProperty": "_77_ReferenceMeanFireSize"
+			          "ConceptualProperty": "Mean Fire Size - Reference Period"
 			        }
 			      },
 			      "State": "Generated",
@@ -1306,7 +1196,7 @@ cultureInfo en-US
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "_Measures",
-			          "ConceptualProperty": "_78_CycleMeanFireSize"
+			          "ConceptualProperty": "Mean Fire Size - Strategic Cycle"
 			        }
 			      },
 			      "State": "Generated",
@@ -1348,13 +1238,13 @@ cultureInfo en-US
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "_Measures",
-			          "ConceptualProperty": "_71_NationalLargeEventShare"
+			          "ConceptualProperty": "Share of National Large Fires %"
 			        }
 			      },
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Share of national large-fire count": {
+			          "Joint local season and alert-hour share": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -1364,7 +1254,7 @@ cultureInfo en-US
 			          }
 			        },
 			        {
-			          "Joint local season and alert-hour share": {
+			          "Share of national large-fire count": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -1382,6 +1272,16 @@ cultureInfo en-US
 			            },
 			            "Weight": 0.9
 			          }
+			        },
+			        {
+			          "Share of large fires in selected districts": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
 			        }
 			      ]
 			    },
@@ -1389,7 +1289,7 @@ cultureInfo en-US
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "_Measures",
-			          "ConceptualProperty": "_72_NationalLargeAreaShare"
+			          "ConceptualProperty": "Share of National Large Fire Burned Area %"
 			        }
 			      },
 			      "State": "Generated",
@@ -1410,7 +1310,7 @@ cultureInfo en-US
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "_Measures",
-			          "ConceptualProperty": "_29_ExtremeEvents"
+			          "ConceptualProperty": "Extreme Fire Count"
 			        }
 			      },
 			      "State": "Generated",
@@ -1431,7 +1331,7 @@ cultureInfo en-US
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "_Measures",
-			          "ConceptualProperty": "_30_ExtremeArea"
+			          "ConceptualProperty": "Reported Burned Area of Extreme Fires"
 			        }
 			      },
 			      "State": "Generated",
@@ -1466,16 +1366,6 @@ cultureInfo en-US
 			            },
 			            "Weight": 0.9
 			          }
-			        },
-			        {
-			          "Daily FWI band": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
 			        }
 			      ]
 			    },
@@ -1486,46 +1376,22 @@ cultureInfo en-US
 			          "ConceptualProperty": "q4_environment_cell"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "FWI × structural hazard": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.column_98_q4observedlargefirerate": {
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "_Measures",
-			          "ConceptualProperty": "_98_Q4ObservedLargeFireRate"
+			          "ConceptualProperty": "Environmental Large Fire Rate %"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Observed large-fire rate": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.column_97_q4eligiblelargefirecount": {
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "_Measures",
-			          "ConceptualProperty": "_97_Q4EligibleLargeFireCount"
+			          "ConceptualProperty": "Large Fire Count in Area-Eligible Cells"
 			        }
 			      },
 			      "State": "Generated",
@@ -1546,7 +1412,7 @@ cultureInfo en-US
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "_Measures",
-			          "ConceptualProperty": "_109_Q5AfterPilotWindowLine"
+			          "ConceptualProperty": "Reignition Timing Share - From 48 Hours %"
 			        }
 			      },
 			      "State": "Generated",
@@ -1567,7 +1433,7 @@ cultureInfo en-US
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "_Measures",
-			          "ConceptualProperty": "_108_Q5PilotWindowLine"
+			          "ConceptualProperty": "Reignition Timing Share - Through 48 Hours %"
 			        }
 			      },
 			      "State": "Generated",
@@ -1588,7 +1454,7 @@ cultureInfo en-US
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "_Measures",
-			          "ConceptualProperty": "_103_Q5AffectedWithinSevenDays"
+			          "ConceptualProperty": "Large Parents Affected Within Seven Days"
 			        }
 			      },
 			      "State": "Generated",
@@ -1609,43 +1475,19 @@ cultureInfo en-US
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "_Measures",
-			          "ConceptualProperty": "_100_Q4FwiBandPosition"
+			          "ConceptualProperty": "Daily FWI Band Position"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Daily FWI band position": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.column_101_q4hazardbandposition": {
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "_Measures",
-			          "ConceptualProperty": "_101_Q4HazardBandPosition"
+			          "ConceptualProperty": "Structural Hazard Band Position"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Structural hazard band position": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_largeparentreignitioncurve.monitoring_window": {
 			      "Definition": {
@@ -1654,25 +1496,13 @@ cultureInfo en-US
 			          "ConceptualProperty": "Monitoring window"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Monitoring window": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.column_106_q5sevendayrateratio": {
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "_Measures",
-			          "ConceptualProperty": "_106_Q5SevenDayRateRatio"
+			          "ConceptualProperty": "Seven-Day Reignition Rate Ratio"
 			        }
 			      },
 			      "State": "Generated",
@@ -1688,6 +1518,188 @@ cultureInfo en-US
 			          }
 			        }
 			      ]
+			    },
+			    "table_measures.column_110_q4alertranklabel": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Local Alert Category at Selected Rank"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Local hour rank 1": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Local hour rank 3": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Month rank 2": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Weekday rank 3": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Local hour rank 2": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Weekday rank 1": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Weekday rank 2": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Month rank 3": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Month rank 1": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.column_111_q4alerttopthreeshare": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "National Large Fire Share in Top Three Alert Categories %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Weekday Top 3 share of national large fires": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Local hour Top 3 share of national large fires": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Month Top 3 share of national large fires": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.column_113_q4environmentallargefireshare": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Environmental Large Fire Share %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Eligible large fires at FWI ≥30 and hazard ≥2": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Share of environmentally eligible large fires": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.column_112_q4environmentallargefirecount": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Environmentally Eligible Large Fire Count"
+			        }
+			      },
+			      "State": "Generated"
 			    }
 			  }
 			}

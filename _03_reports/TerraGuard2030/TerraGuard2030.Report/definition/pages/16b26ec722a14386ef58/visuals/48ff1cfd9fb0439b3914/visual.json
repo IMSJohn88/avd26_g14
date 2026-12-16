@@ -4,9 +4,9 @@
   "position": {
     "x": 32,
     "y": 374,
-    "width": 452,
-    "height": 674,
     "z": 5000,
+    "height": 674,
+    "width": 452,
     "tabOrder": 5000
   },
   "visual": {
@@ -28,27 +28,8 @@
               },
               "queryRef": "fact_fires.district",
               "nativeQueryRef": "Mainland district",
-              "displayName": "Mainland district",
-              "active": true
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "_06_LargeEvents"
-                }
-              },
-              "queryRef": "_Measures._06_LargeEvents",
-              "nativeQueryRef": "Large fires",
-              "displayName": "Large fires"
+              "active": true,
+              "displayName": "Mainland district"
             }
           ]
         },
@@ -62,10 +43,10 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "_28_LargeEventArea"
+                  "Property": "Reported Burned Area of Large Fires"
                 }
               },
-              "queryRef": "_Measures._28_LargeEventArea",
+              "queryRef": "_Measures.Reported Burned Area of Large Fires",
               "nativeQueryRef": "Reported large-fire area (ha)",
               "displayName": "Reported large-fire area (ha)"
             },
@@ -77,10 +58,10 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "_09_MeanLargeFireSize"
+                  "Property": "Mean Large Fire Size"
                 }
               },
-              "queryRef": "_Measures._09_MeanLargeFireSize",
+              "queryRef": "_Measures.Mean Large Fire Size",
               "nativeQueryRef": "Mean large-fire size (ha)",
               "displayName": "Mean large-fire size (ha)"
             },
@@ -92,12 +73,31 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "_75_MedianLargeFireSize"
+                  "Property": "Median Large Fire Size"
                 }
               },
-              "queryRef": "_Measures._75_MedianLargeFireSize",
+              "queryRef": "_Measures.Median Large Fire Size",
               "nativeQueryRef": "Median large-fire size (ha)",
               "displayName": "Median large-fire size (ha)"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Large Fire Count"
+                }
+              },
+              "queryRef": "_Measures.Large Fire Count",
+              "nativeQueryRef": "Large fires",
+              "displayName": "Large fires"
             }
           ]
         }
@@ -112,7 +112,7 @@
                     "Entity": "_Measures"
                   }
                 },
-                "Property": "_06_LargeEvents"
+                "Property": "Large Fire Count"
               }
             },
             "direction": "Descending"
@@ -269,7 +269,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },

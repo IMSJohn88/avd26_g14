@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "6c797b59dd07e7cb2a69",
   "position": {
-    "x": 475,
-    "y": 570,
-    "z": 164000,
-    "height": 194,
-    "width": 734,
-    "tabOrder": 164000
+    "x": 762,
+    "y": 488,
+    "z": 6000,
+    "height": 220,
+    "width": 447,
+    "tabOrder": 6000
   },
   "visual": {
     "visualType": "pivotTable",
@@ -65,13 +65,13 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "_98_Q4ObservedLargeFireRate"
+                  "Property": "Environmental Large Fire Share %"
                 }
               },
-              "queryRef": "_Measures._98_Q4ObservedLargeFireRate",
-              "nativeQueryRef": "Observed large-fire rate",
-              "displayName": "Observed large-fire rate",
-              "format": "0.00%"
+              "queryRef": "_Measures.Environmental Large Fire Share %",
+              "nativeQueryRef": "Share of environmentally eligible large fires",
+              "displayName": "Share of environmentally eligible large fires",
+              "format": "0.0%"
             }
           ]
         }
@@ -128,7 +128,7 @@
             "rowPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "1D"
+                  "Value": "0D"
                 }
               }
             },
@@ -148,7 +148,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "11D"
                 }
               }
             },
@@ -193,7 +193,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "11D"
                 }
               }
             },
@@ -239,14 +239,14 @@
             "defaultColumnWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "81D"
+                  "Value": "69D"
                 }
               }
             },
             "columnAdjustment": {
               "expr": {
                 "Literal": {
-                  "Value": "'growToFit'"
+                  "Value": "'fitToContent'"
                 }
               }
             }
@@ -259,7 +259,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "11D"
                 }
               }
             },
@@ -335,7 +335,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "_102_Q4EnvironmentalColour"
+                      "Property": "Environmental Distribution Colour"
                     }
                   }
                 }
@@ -358,7 +358,7 @@
                                       "Entity": "_Measures"
                                     }
                                   },
-                                  "Property": "_98_Q4ObservedLargeFireRate"
+                                  "Property": "Environmental Large Fire Share %"
                                 }
                               },
                               "Right": {
@@ -389,7 +389,7 @@
                 }
               }
             ],
-            "metadata": "_Measures._98_Q4ObservedLargeFireRate"
+            "metadata": "_Measures.Environmental Large Fire Share %"
           }
         }
       ],
@@ -399,7 +399,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "77D"
+                  "Value": "69D"
                 }
               }
             }
@@ -413,13 +413,13 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "81D"
+                  "Value": "69D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "_Measures._98_Q4ObservedLargeFireRate"
+            "metadata": "_Measures.Environmental Large Fire Share %"
           }
         }
       ],
@@ -449,7 +449,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures._98_Q4ObservedLargeFireRate"
+            "metadata": "_Measures.Environmental Large Fire Share %"
           }
         }
       ],
@@ -535,7 +535,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'CONDITIONS · Large-fire rate by daily FWI and structural hazard'"
+                  "Value": "'CONDITIONS · Daily FWI × structural hazard'"
                 }
               }
             },
@@ -642,6 +642,7 @@
       ]
     }
   },
+  "parentGroupName": "d88a397faa44206f9b70",
   "filterConfig": {
     "filters": [
       {
@@ -983,6 +984,5 @@
         "isLockedInViewMode": true
       }
     ]
-  },
-  "parentGroupName": "d88a397faa44206f9b70"
+  }
 }

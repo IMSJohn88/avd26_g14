@@ -23,10 +23,10 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "_86_CumulativeAffectedParentShare"
+                  "Property": "Cumulative Reignition Timing Share %"
                 }
               },
-              "queryRef": "_Measures._86_CumulativeAffectedParentShare",
+              "queryRef": "_Measures.Cumulative Reignition Timing Share %",
               "nativeQueryRef": "Affected large parents by 48 hours",
               "displayName": "Affected large parents by 48 hours",
               "format": "0.0%"

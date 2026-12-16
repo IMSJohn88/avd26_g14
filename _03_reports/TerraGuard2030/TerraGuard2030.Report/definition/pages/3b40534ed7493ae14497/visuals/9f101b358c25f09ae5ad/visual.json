@@ -12,10 +12,10 @@
                   {
                     "value": "134 of 352 large fires recorded as deliberate · 2021–2025",
                     "textStyle": {
-                      "fontSize": "15pt",
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "17pt",
                       "color": "#2B2B2B",
-                      "fontWeight": "bold",
-                      "fontFamily": "Segoe UI"
+                      "fontWeight": "bold"
                     }
                   }
                 ]
@@ -25,9 +25,9 @@
                   {
                     "value": "Median 395.60 ha vs 276.02 ha nationally · about 43% higher",
                     "textStyle": {
-                      "fontSize": "14pt",
-                      "color": "#2B2B2B",
-                      "fontFamily": "Segoe UI"
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "13pt",
+                      "color": "#535D57"
                     }
                   }
                 ]
@@ -37,9 +37,9 @@
                   {
                     "value": "Potential complementary capability",
                     "textStyle": {
+                      "fontFamily": "Segoe UI",
                       "fontSize": "11pt",
-                      "color": "#535D57",
-                      "fontFamily": "Segoe UI"
+                      "color": "#535D57"
                     }
                   }
                 ]

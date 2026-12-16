@@ -23,10 +23,10 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "_71_NationalLargeEventShare"
+                  "Property": "Share of National Large Fires %"
                 }
               },
-              "queryRef": "_Measures._71_NationalLargeEventShare",
+              "queryRef": "_Measures.Share of National Large Fires %",
               "nativeQueryRef": "Deliberate share of national large fires",
               "displayName": "Deliberate share of national large fires",
               "format": "0.0%"

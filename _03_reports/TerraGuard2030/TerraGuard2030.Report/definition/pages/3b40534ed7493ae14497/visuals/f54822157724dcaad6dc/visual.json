@@ -11,6 +11,160 @@
   },
   "visual": {
     "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_LargeParentReignitionCurve"
+                    }
+                  },
+                  "Property": "Elapsed hours"
+                }
+              },
+              "queryRef": "_LargeParentReignitionCurve.Elapsed hours",
+              "nativeQueryRef": "Hours after reported incident end",
+              "active": true,
+              "displayName": "Hours after reported incident end"
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Large Parents Affected by Checkpoint"
+                }
+              },
+              "queryRef": "_Measures.Large Parents Affected by Checkpoint",
+              "nativeQueryRef": "Cumulative affected large parents",
+              "displayName": "Cumulative affected large parents"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Large Parents Affected Within Seven Days"
+                }
+              },
+              "queryRef": "_Measures.Large Parents Affected Within Seven Days",
+              "nativeQueryRef": "Affected large parents within 168 hours",
+              "displayName": "Affected large parents within 168 hours"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Cumulative Reignition Timing Share %"
+                }
+              },
+              "queryRef": "_Measures.Cumulative Reignition Timing Share %",
+              "nativeQueryRef": "Cumulative share of affected parents",
+              "displayName": "Cumulative share of affected parents"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Seven-Day Eligible Large Parent Count"
+                }
+              },
+              "queryRef": "_Measures.Seven-Day Eligible Large Parent Count",
+              "nativeQueryRef": "Eligible large parents with seven-day follow-up",
+              "displayName": "Eligible large parents with seven-day follow-up"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Cumulative Linked Reignition Rate %"
+                }
+              },
+              "queryRef": "_Measures.Cumulative Linked Reignition Rate %",
+              "nativeQueryRef": "Cumulative observed rate among eligible parents",
+              "displayName": "Cumulative observed rate among eligible parents"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Reignition Timing Share - From 48 Hours %"
+                }
+              },
+              "queryRef": "_Measures.Reignition Timing Share - From 48 Hours %",
+              "nativeQueryRef": "Cumulative share after 48 hours",
+              "displayName": "Cumulative share after 48 hours"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Reignition Timing Share - Through 48 Hours %"
+                }
+              },
+              "queryRef": "_Measures.Reignition Timing Share - Through 48 Hours %",
+              "nativeQueryRef": "Cumulative share through 48 hours",
+              "displayName": "Cumulative share through 48 hours"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_LargeParentReignitionCurve"
+                  }
+                },
+                "Property": "Elapsed hours"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
     "objects": {
       "categoryAxis": [
         {
@@ -283,7 +437,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures._109_Q5AfterPilotWindowLine"
+            "metadata": "_Measures.Reignition Timing Share - From 48 Hours %"
           }
         },
         {
@@ -336,7 +490,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures._108_Q5PilotWindowLine"
+            "metadata": "_Measures.Reignition Timing Share - Through 48 Hours %"
           }
         }
       ],
@@ -356,7 +510,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures._109_Q5AfterPilotWindowLine"
+            "metadata": "_Measures.Reignition Timing Share - From 48 Hours %"
           }
         },
         {
@@ -374,7 +528,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures._108_Q5PilotWindowLine"
+            "metadata": "_Measures.Reignition Timing Share - Through 48 Hours %"
           }
         }
       ],
@@ -664,7 +818,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'First observed linked reignition · 37 affected large parents over seven days'"
+                  "Value": "'Cumulative % of reignitions within 7 days'"
                 }
               }
             },
@@ -762,162 +916,9 @@
           }
         }
       ]
-    },
-    "query": {
-      "queryState": {
-        "Category": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_LargeParentReignitionCurve"
-                    }
-                  },
-                  "Property": "Elapsed hours"
-                }
-              },
-              "queryRef": "_LargeParentReignitionCurve.Elapsed hours",
-              "nativeQueryRef": "Hours after reported incident end",
-              "displayName": "Hours after reported incident end",
-              "active": true
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "_109_Q5AfterPilotWindowLine"
-                }
-              },
-              "queryRef": "_Measures._109_Q5AfterPilotWindowLine",
-              "nativeQueryRef": "Cumulative share after 48 hours",
-              "displayName": "Cumulative share after 48 hours"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "_108_Q5PilotWindowLine"
-                }
-              },
-              "queryRef": "_Measures._108_Q5PilotWindowLine",
-              "nativeQueryRef": "Cumulative share through 48 hours",
-              "displayName": "Cumulative share through 48 hours"
-            }
-          ]
-        },
-        "Tooltips": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "_83_ReignitionAffectedParents"
-                }
-              },
-              "queryRef": "_Measures._83_ReignitionAffectedParents",
-              "nativeQueryRef": "Cumulative affected large parents",
-              "displayName": "Cumulative affected large parents"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "_103_Q5AffectedWithinSevenDays"
-                }
-              },
-              "queryRef": "_Measures._103_Q5AffectedWithinSevenDays",
-              "nativeQueryRef": "Affected large parents within 168 hours",
-              "displayName": "Affected large parents within 168 hours"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "_86_CumulativeAffectedParentShare"
-                }
-              },
-              "queryRef": "_Measures._86_CumulativeAffectedParentShare",
-              "nativeQueryRef": "Cumulative share of affected parents",
-              "displayName": "Cumulative share of affected parents"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "_84_ReignitionEligibleParents"
-                }
-              },
-              "queryRef": "_Measures._84_ReignitionEligibleParents",
-              "nativeQueryRef": "Eligible large parents with seven-day follow-up",
-              "displayName": "Eligible large parents with seven-day follow-up"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "_85_CumulativeObservedReignitionRate"
-                }
-              },
-              "queryRef": "_Measures._85_CumulativeObservedReignitionRate",
-              "nativeQueryRef": "Cumulative observed rate among eligible parents",
-              "displayName": "Cumulative observed rate among eligible parents"
-            }
-          ]
-        }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "_LargeParentReignitionCurve"
-                  }
-                },
-                "Property": "Elapsed hours"
-              }
-            },
-            "direction": "Ascending"
-          }
-        ]
-      }
     }
   },
+  "parentGroupName": "c3733eca2328f31785d3",
   "filterConfig": {
     "filters": [
       {
@@ -975,6 +976,5 @@
         "isLockedInViewMode": true
       }
     ]
-  },
-  "parentGroupName": "c3733eca2328f31785d3"
+  }
 }

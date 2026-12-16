@@ -1,5 +1,14 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "7537d4d24f0b8ddd5259",
+  "position": {
+    "x": 110,
+    "y": 714,
+    "z": 5000,
+    "height": 89,
+    "width": 256,
+    "tabOrder": 5000
+  },
   "visual": {
     "visualType": "textbox",
     "objects": {
@@ -10,12 +19,12 @@
               {
                 "textRuns": [
                   {
-                    "value": "Median · Viseu 744.03 ha · Guarda 638.00 ha",
+                    "value": "120 of 352 in selected review districts.",
                     "textStyle": {
+                      "fontFamily": "Segoe UI",
                       "fontSize": "11pt",
                       "color": "#2B2B2B",
-                      "fontWeight": "bold",
-                      "fontFamily": "Segoe UI"
+                      "fontWeight": "bold"
                     }
                   }
                 ]
@@ -23,11 +32,23 @@
               {
                 "textRuns": [
                   {
-                    "value": "National large-fire median · 276.02 ha",
+                    "value": "Median size · Viseu 744 ha · Guarda 638 ha",
                     "textStyle": {
-                      "fontSize": "11pt",
-                      "color": "#535D57",
-                      "fontFamily": "Segoe UI"
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "10pt",
+                      "color": "#535D57"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "National median · 276 ha",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "10pt",
+                      "color": "#535D57"
                     }
                   }
                 ]
@@ -151,15 +172,6 @@
         }
       ]
     }
-  },
-  "name": "7537d4d24f0b8ddd5259",
-  "position": {
-    "x": 0,
-    "y": 767,
-    "z": 163000,
-    "height": 44,
-    "width": 458,
-    "tabOrder": 163000
   },
   "parentGroupName": "d88a397faa44206f9b70"
 }

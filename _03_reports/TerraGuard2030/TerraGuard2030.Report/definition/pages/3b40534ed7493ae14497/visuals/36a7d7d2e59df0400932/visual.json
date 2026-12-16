@@ -3,10 +3,10 @@
   "name": "36a7d7d2e59df0400932",
   "position": {
     "x": 0,
-    "y": 235,
+    "y": 235.4414617640424,
     "z": 154000,
-    "height": 490,
-    "width": 1209,
+    "height": 550.40288743514543,
+    "width": 1208.3916083916083,
     "tabOrder": 154000
   },
   "visual": {
@@ -43,10 +43,10 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "_09_MeanLargeFireSize"
+                  "Property": "Mean Large Fire Size"
                 }
               },
-              "queryRef": "_Measures._09_MeanLargeFireSize",
+              "queryRef": "_Measures.Mean Large Fire Size",
               "nativeQueryRef": "Mean large-fire size (ha)",
               "displayName": "Mean large-fire size (ha)",
               "format": "#,##0.00"
@@ -59,10 +59,10 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "_28_LargeEventArea"
+                  "Property": "Reported Burned Area of Large Fires"
                 }
               },
-              "queryRef": "_Measures._28_LargeEventArea",
+              "queryRef": "_Measures.Reported Burned Area of Large Fires",
               "nativeQueryRef": "Total reported large-fire area (ha)",
               "displayName": "Total reported large-fire area (ha)",
               "format": "#,##0.00"
@@ -75,10 +75,10 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "_71_NationalLargeEventShare"
+                  "Property": "Share of National Large Fires %"
                 }
               },
-              "queryRef": "_Measures._71_NationalLargeEventShare",
+              "queryRef": "_Measures.Share of National Large Fires %",
               "nativeQueryRef": "Share of national large-fire count",
               "displayName": "Share of national large-fire count"
             },
@@ -90,10 +90,10 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "_72_NationalLargeAreaShare"
+                  "Property": "Share of National Large Fire Burned Area %"
                 }
               },
-              "queryRef": "_Measures._72_NationalLargeAreaShare",
+              "queryRef": "_Measures.Share of National Large Fire Burned Area %",
               "nativeQueryRef": "Share of national large-fire area",
               "displayName": "Share of national large-fire area"
             },
@@ -105,10 +105,10 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "_29_ExtremeEvents"
+                  "Property": "Extreme Fire Count"
                 }
               },
-              "queryRef": "_Measures._29_ExtremeEvents",
+              "queryRef": "_Measures.Extreme Fire Count",
               "nativeQueryRef": "Fires above 1,000 ha",
               "displayName": "Fires above 1,000 ha"
             },
@@ -120,10 +120,10 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "_30_ExtremeArea"
+                  "Property": "Reported Burned Area of Extreme Fires"
                 }
               },
-              "queryRef": "_Measures._30_ExtremeArea",
+              "queryRef": "_Measures.Reported Burned Area of Extreme Fires",
               "nativeQueryRef": "Reported area of fires above 1,000 ha (ha)",
               "displayName": "Reported area of fires above 1,000 ha (ha)",
               "format": "#,##0.00"
@@ -140,10 +140,10 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "_06_LargeEvents"
+                  "Property": "Large Fire Count"
                 }
               },
-              "queryRef": "_Measures._06_LargeEvents",
+              "queryRef": "_Measures.Large Fire Count",
               "nativeQueryRef": "Large-fire count",
               "active": true,
               "displayName": "Large-fire count"
@@ -160,10 +160,10 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "_75_MedianLargeFireSize"
+                  "Property": "Median Large Fire Size"
                 }
               },
-              "queryRef": "_Measures._75_MedianLargeFireSize",
+              "queryRef": "_Measures.Median Large Fire Size",
               "nativeQueryRef": "Median large-fire size (ha)",
               "displayName": "Median large-fire size (ha)",
               "format": "#,##0.00"
@@ -436,7 +436,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "_94_Q3CauseAccentColour"
+                      "Property": "Recorded Cause Accent Colour"
                     }
                   }
                 }
@@ -492,7 +492,7 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "_93_NationalMedianLargeFireSize"
+                  "Property": "National Median Large Fire Size Across Causes"
                 }
               }
             },
@@ -572,7 +572,7 @@
             "bubbleSize": {
               "expr": {
                 "Literal": {
-                  "Value": "6D"
+                  "Value": "10D"
                 }
               }
             },
@@ -590,7 +590,7 @@
             "bubbleSize": {
               "expr": {
                 "Literal": {
-                  "Value": "14D"
+                  "Value": "17D"
                 }
               }
             }
@@ -785,6 +785,7 @@
       ]
     }
   },
+  "parentGroupName": "ab19baf90babf6a9aac8",
   "filterConfig": {
     "filters": [
       {
@@ -900,6 +901,5 @@
         "isLockedInViewMode": true
       }
     ]
-  },
-  "parentGroupName": "ab19baf90babf6a9aac8"
+  }
 }

@@ -4,13 +4,13 @@
   "position": {
     "x": 675,
     "y": 157,
-    "z": 29000,
+    "z": 25000,
     "height": 866,
     "width": 1209,
-    "tabOrder": 31000
+    "tabOrder": 26000
   },
   "visualGroup": {
-    "displayName": "InteractiveV2_After",
+    "displayName": "After evidence",
     "groupMode": "ScaleMode"
   },
   "isHidden": true

@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "509f18f1b5e93d554f8f",
   "position": {
-    "x": 0,
-    "y": 129,
-    "z": 159000,
-    "height": 78,
-    "width": 197,
-    "tabOrder": 159000
+    "x": 389,
+    "y": 423,
+    "z": 1000,
+    "height": 54,
+    "width": 112,
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -23,10 +23,10 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "_71_NationalLargeEventShare"
+                  "Property": "Share of National Large Fires %"
                 }
               },
-              "queryRef": "_Measures._71_NationalLargeEventShare",
+              "queryRef": "_Measures.Share of National Large Fires %",
               "nativeQueryRef": "Joint local season and alert-hour share",
               "displayName": "Joint local season and alert-hour share",
               "format": "0%"
@@ -56,7 +56,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "42D"
+                  "Value": "32D"
                 }
               }
             },
@@ -439,6 +439,7 @@
       ]
     }
   },
+  "parentGroupName": "d88a397faa44206f9b70",
   "filterConfig": {
     "filters": [
       {
@@ -653,6 +654,5 @@
         "isLockedInViewMode": true
       }
     ]
-  },
-  "parentGroupName": "d88a397faa44206f9b70"
+  }
 }

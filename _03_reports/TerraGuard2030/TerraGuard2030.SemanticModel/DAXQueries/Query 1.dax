@@ -2,20 +2,20 @@ EVALUATE
 SUMMARIZECOLUMNS(
     fact_fires[strategic_period],
     TREATAS({ "2016–2020", "2021–2025" }, fact_fires[strategic_period]),
-    "FWI coverage", [_44_FWIObservationCoverage], "FWI and NDVI coverage", [_45_FWINdviCoverage],
+    "FWI coverage", [Daily FWI Observation Coverage %], "FWI and NDVI coverage", [Daily FWI and NDVI Coverage %],
     "FWI 30 or higher area share",
-        CALCULATE([_46_AreaShareByFWIBand], TREATAS({ "30–<50", "≥50" }, fact_fires[fwi_band])),
-    "Eligible intervention events", [_47_EligibleInterventionEvents],
-    "Intervention coverage", [_48_InterventionCoverage],
-    "Median intervention minutes", [_49_MedianInterventionMinutes],
-    "Reignitions", [_02_RecordedReignitions], "Share of all events", [_50_ReignitionShareOfEvents],
-    "Exact parent matches", [_51_ExactParentMatches], "Valid links", [_52_ValidParentLinks],
-    "Eligible timed alerts", [_53_TimedReignitionAlerts], "Median post-end hours", [_54_MedianPostEndHours],
-    "Within 24h", [_55_TimedAlertsWithin24h], "Within 48h", [_56_TimedAlertsWithin48h],
-    "Within 72h", [_57_TimedAlertsWithin72h], "Share within 24h", [_58_TimedAlertShareWithin24h],
-    "Share within 48h", [_59_TimedAlertShareWithin48h], "Share within 72h", [_60_TimedAlertShareWithin72h],
-    "Fixed earliest alerts", [_61_EarliestTimedAlerts], "Earliest within 48h", [_62_EarliestTimedAlertsWithin48h],
-    "Earliest share within 48h", [_63_EarliestTimedAlertShareWithin48h]
+        CALCULATE([Daily FWI Band Share of Burned Area %], TREATAS({ "30–<50", "≥50" }, fact_fires[fwi_band])),
+    "Eligible intervention events", [Recorded Fires with Eligible Intervention Time],
+    "Intervention coverage", [Eligible Intervention Time Coverage %],
+    "Median intervention minutes", [Median Eligible Intervention Time],
+    "Reignitions", [Recorded Reignition Count], "Share of all events", [Recorded Reignition Share of Fires %],
+    "Exact parent matches", [Child Alerts with Exact Parent Match], "Valid links", [Child Alerts with Valid Parent Link],
+    "Eligible timed alerts", [Timing-Eligible Reignition Alert Count], "Median post-end hours", [Median Hours from Parent End to Linked Alert],
+    "Within 24h", [Timing-Eligible Alerts Within 24 Hours], "Within 48h", [Timing-Eligible Alerts Within 48 Hours],
+    "Within 72h", [Timing-Eligible Alerts Within 72 Hours], "Share within 24h", [Timing-Eligible Alert Share Within 24 Hours %],
+    "Share within 48h", [Timing-Eligible Alert Share Within 48 Hours %], "Share within 72h", [Timing-Eligible Alert Share Within 72 Hours %],
+    "Fixed earliest alerts", [First Timing-Eligible Alert Count by Child Period], "Earliest within 48h", [First Timing-Eligible Alerts Within 48 Hours by Child Period],
+    "Earliest share within 48h", [First Timing-Eligible Alert Share Within 48 Hours by Child Period %]
 )
 ORDER BY fact_fires[strategic_period]
 
@@ -24,16 +24,16 @@ SUMMARIZECOLUMNS(
     fact_fires[strategic_period], _SummerSchedules[Schedule], _SummerSchedules[StartHour],
     TREATAS({ "2016–2020", "2021–2025" }, fact_fires[strategic_period]),
     TREATAS({ 0 }, fact_fires[alert_hour_local]),
-    "Alerts in shift", [_64_SummerAlertsInSchedule],
-    "Large alerts in shift", [_65_LargeSummerAlertsInSchedule],
-    "Large alert alignment share", [_66_LargeSummerAlertShareInSchedule],
-    "Area alignment share", [_67_SummerAreaShareInSchedule]
+    "Alerts in shift", [Summer Alert Count Within Selected Shift],
+    "Large alerts in shift", [Large Summer Alert Count Within Selected Shift],
+    "Large alert alignment share", [Large Summer Alert Share Within Selected Shift %],
+    "Area alignment share", [Summer Burned Area Share Within Selected Shift %]
 )
 ORDER BY fact_fires[strategic_period], _SummerSchedules[StartHour]
 
 EVALUATE
 ROW(
-    "No schedule leaves alert count blank", ISBLANK([_64_SummerAlertsInSchedule]),
-    "No schedule leaves large-alert share blank", ISBLANK([_66_LargeSummerAlertShareInSchedule]),
-    "No schedule leaves area share blank", ISBLANK([_67_SummerAreaShareInSchedule])
+    "No schedule leaves alert count blank", ISBLANK([Summer Alert Count Within Selected Shift]),
+    "No schedule leaves large-alert share blank", ISBLANK([Large Summer Alert Share Within Selected Shift %]),
+    "No schedule leaves area share blank", ISBLANK([Summer Burned Area Share Within Selected Shift %])
 )

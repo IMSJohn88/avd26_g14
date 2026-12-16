@@ -23,10 +23,10 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "_106_Q5SevenDayRateRatio"
+                  "Property": "Seven-Day Reignition Rate Ratio"
                 }
               },
-              "queryRef": "_Measures._106_Q5SevenDayRateRatio",
+              "queryRef": "_Measures.Seven-Day Reignition Rate Ratio",
               "nativeQueryRef": "Large versus smaller seven-day linked rate",
               "displayName": "Large versus smaller seven-day linked rate"
             }
