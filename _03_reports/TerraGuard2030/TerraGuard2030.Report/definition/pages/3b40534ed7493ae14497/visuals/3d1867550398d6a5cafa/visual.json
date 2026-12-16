@@ -6,7 +6,7 @@
     "y": 194,
     "z": 141000,
     "height": 49,
-    "width": 510,
+    "width": 400,
     "tabOrder": 141000
   },
   "visual": {
@@ -21,10 +21,10 @@
                   {
                     "value": "134 large fires recorded as deliberate",
                     "textStyle": {
-                      "fontSize": "12.2pt",
-                      "color": "#2B2B2B",
                       "fontWeight": "bold",
-                      "fontFamily": "Segoe UI"
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "12.2pt",
+                      "color": "#2b2b2b"
                     }
                   }
                 ]
@@ -32,11 +32,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Median 396 ha vs 276 ha nationally",
+                    "value": "Median 396 ha vs 276 ha",
                     "textStyle": {
+                      "fontFamily": "Segoe UI",
                       "fontSize": "12.2pt",
-                      "color": "#535D57",
-                      "fontFamily": "Segoe UI"
+                      "color": "#535d57"
                     }
                   }
                 ]

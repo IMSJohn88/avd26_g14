@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "5bd56e5e256a8249a71f",
   "position": {
-    "x": 280,
-    "y": 438,
-    "z": 11000,
-    "height": 79,
-    "width": 350,
-    "tabOrder": 11000
+    "x": 210,
+    "y": 445,
+    "z": 9000,
+    "height": 100,
+    "width": 420,
+    "tabOrder": 9000
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -30,25 +30,6 @@
               "nativeQueryRef": "Strategic indicator",
               "active": true,
               "displayName": "Strategic indicator"
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "_19_StrategicActualChange"
-                }
-              },
-              "queryRef": "_Measures._19_StrategicActualChange",
-              "nativeQueryRef": "Observed national change",
-              "displayName": "Observed national change"
             }
           ]
         },
@@ -130,6 +111,25 @@
               "displayName": "Favourable variance (pp)"
             }
           ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "_19_StrategicActualChange"
+                }
+              },
+              "queryRef": "_Measures._19_StrategicActualChange",
+              "nativeQueryRef": "Observed national change",
+              "displayName": "Observed national change"
+            }
+          ]
         }
       },
       "sortDefinition": {
@@ -185,7 +185,7 @@
             "innerPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "25D"
+                  "Value": "0L"
                 }
               }
             },
@@ -193,6 +193,13 @@
               "expr": {
                 "Literal": {
                   "Value": "18D"
+                }
+              }
+            },
+            "outerPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "50L"
                 }
               }
             }
@@ -205,7 +212,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -226,7 +233,7 @@
             "end": {
               "expr": {
                 "Literal": {
-                  "Value": "0.3D"
+                  "Value": "0.4D"
                 }
               }
             },
@@ -326,7 +333,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "22D"
                 }
               }
             },
@@ -344,7 +351,14 @@
             "labelPrecision": {
               "expr": {
                 "Literal": {
-                  "Value": "2D"
+                  "Value": "0L"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'''Segoe UI Semibold'', wf_segoe-ui_semibold, helvetica, arial, sans-serif'"
                 }
               }
             }
@@ -355,6 +369,17 @@
         {
           "properties": {
             "defaultColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#2E8B57'"
+                    }
+                  }
+                }
+              }
+            },
+            "fill": {
               "solid": {
                 "color": {
                   "expr": {
@@ -407,7 +432,7 @@
             "width": {
               "expr": {
                 "Literal": {
-                  "Value": "2D"
+                  "Value": "3D"
                 }
               }
             },
@@ -435,10 +460,30 @@
                   }
                 }
               }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "30D"
+                }
+              }
             }
           },
           "selector": {
             "id": "2"
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "responsive": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
           }
         }
       ]

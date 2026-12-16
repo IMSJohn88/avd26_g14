@@ -3,11 +3,11 @@
   "name": "5ad029bba7fd8747872b",
   "position": {
     "x": 60,
-    "y": 367,
-    "z": 10000,
+    "y": 365,
+    "z": 8000,
     "height": 49,
-    "width": 214,
-    "tabOrder": 10000
+    "width": 150,
+    "tabOrder": 8000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,12 +19,12 @@
               {
                 "textRuns": [
                   {
-                    "value": "Reported burned area",
+                    "value": "Burned area",
                     "textStyle": {
-                      "fontSize": "12pt",
-                      "color": "#2B2B2B",
                       "fontWeight": "bold",
-                      "fontFamily": "Segoe UI"
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "16pt",
+                      "color": "#2b2b2b"
                     }
                   }
                 ]
@@ -34,9 +34,9 @@
                   {
                     "value": "Target −30% · Met",
                     "textStyle": {
+                      "fontFamily": "Segoe UI",
                       "fontSize": "11pt",
-                      "color": "#535D57",
-                      "fontFamily": "Segoe UI"
+                      "color": "#535d57"
                     }
                   }
                 ]

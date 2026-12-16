@@ -56,7 +56,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "39.5D"
+                  "Value": "44D"
                 }
               }
             },
@@ -439,6 +439,7 @@
       ]
     }
   },
+  "parentGroupName": "5c03f60664dbcaaae07a",
   "filterConfig": {
     "filters": [
       {
@@ -653,6 +654,5 @@
         "isLockedInViewMode": true
       }
     ]
-  },
-  "parentGroupName": "5c03f60664dbcaaae07a"
+  }
 }

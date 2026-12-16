@@ -1364,7 +1364,7 @@ cultureInfo en-US
 			          }
 			        },
 			        {
-			          "Deliberate share of national large fires": {
+			          "Joint local season and alert-hour share": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -1374,7 +1374,7 @@ cultureInfo en-US
 			          }
 			        },
 			        {
-			          "Joint local season and alert-hour share": {
+			          "Deliberate share of national large fires": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",

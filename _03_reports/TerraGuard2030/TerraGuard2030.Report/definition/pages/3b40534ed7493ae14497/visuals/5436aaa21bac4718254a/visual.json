@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "5436aaa21bac4718254a",
   "position": {
-    "x": 360,
-    "y": 933,
-    "z": 112000,
+    "x": 372,
+    "y": 930,
+    "z": 21000,
     "height": 24,
-    "width": 130,
-    "tabOrder": 112000
+    "width": 90,
+    "tabOrder": 21000
   },
   "visual": {
     "visualType": "textbox",
@@ -21,10 +21,10 @@
                   {
                     "value": ">100 ha",
                     "textStyle": {
-                      "fontSize": "11pt",
-                      "color": "#2E8B57",
                       "fontWeight": "bold",
-                      "fontFamily": "Segoe UI"
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "11pt",
+                      "color": "#2e8b57"
                     }
                   }
                 ],

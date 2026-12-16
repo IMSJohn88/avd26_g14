@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "9b69bf0f334566976ed2",
   "position": {
-    "x": 241.67832167832168,
-    "y": 266.62576133543877,
-    "z": 7000,
-    "height": 77.960748928490858,
-    "width": 411.63275434243172,
-    "tabOrder": 7000
+    "x": 210,
+    "y": 235.4414617640424,
+    "z": 5000,
+    "height": 100,
+    "width": 420,
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -199,7 +199,7 @@
             "outerPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "40L"
+                  "Value": "50L"
                 }
               }
             }
@@ -233,7 +233,7 @@
             "end": {
               "expr": {
                 "Literal": {
-                  "Value": "0.3D"
+                  "Value": "0.4D"
                 }
               }
             },
@@ -333,7 +333,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "20D"
+                  "Value": "22D"
                 }
               }
             },
@@ -351,7 +351,7 @@
             "labelPrecision": {
               "expr": {
                 "Literal": {
-                  "Value": "1L"
+                  "Value": "0L"
                 }
               }
             },
@@ -455,6 +455,13 @@
                   }
                 }
               }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "30D"
+                }
+              }
             }
           },
           "selector": {
@@ -499,7 +506,7 @@
             "width": {
               "expr": {
                 "Literal": {
-                  "Value": "2D"
+                  "Value": "3D"
                 }
               }
             },
@@ -525,6 +532,25 @@
                       "Value": "'#2B2B2B'"
                     }
                   }
+                }
+              }
+            },
+            "dataLabelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 1,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "30D"
                 }
               }
             }

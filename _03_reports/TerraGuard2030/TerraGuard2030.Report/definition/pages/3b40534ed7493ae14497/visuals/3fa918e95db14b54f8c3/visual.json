@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "3fa918e95db14b54f8c3",
   "position": {
-    "x": 525,
+    "x": 405,
     "y": 643,
-    "z": 131000,
+    "z": 125500,
     "height": 218,
-    "width": 684,
+    "width": 800,
     "tabOrder": 131000
   },
   "visual": {
@@ -172,7 +172,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -225,14 +225,14 @@
             "showAxisTitle": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
             "titleText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Hours after reported incident end'"
+                  "Value": "'Hours post-fire'"
                 }
               }
             },
@@ -270,7 +270,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -291,7 +291,7 @@
             "showAxisTitle": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -337,7 +337,7 @@
             "titleText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Affected parents (%)'"
+                  "Value": "'reignition %'"
                 }
               }
             },
@@ -756,10 +756,30 @@
                   }
                 }
               }
+            },
+            "dataLabelVerticalPosition": {
+              "expr": {
+                "Literal": {
+                  "Value": "'under'"
+                }
+              }
             }
           },
           "selector": {
             "id": "72"
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "responsive": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
           }
         }
       ]
@@ -825,7 +845,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'First linked alert · 37 affected parents · 7 days'"
+                  "Value": "'Cumulative % of reignitions within 7 days'"
                 }
               }
             },
@@ -917,6 +937,19 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualTooltip": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }

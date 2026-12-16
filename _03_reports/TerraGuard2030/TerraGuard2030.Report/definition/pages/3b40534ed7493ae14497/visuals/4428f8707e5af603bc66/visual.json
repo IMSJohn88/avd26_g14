@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "4428f8707e5af603bc66",
   "position": {
-    "x": 650,
+    "x": 565,
     "y": 703,
     "z": 137000,
     "height": 32,
@@ -21,10 +21,10 @@
                   {
                     "value": "64.9%",
                     "textStyle": {
-                      "fontSize": "15pt",
-                      "color": "#2E8B57",
                       "fontWeight": "bold",
-                      "fontFamily": "Segoe UI"
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "15pt",
+                      "color": "#2e8b57"
                     }
                   }
                 ]

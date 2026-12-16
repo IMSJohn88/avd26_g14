@@ -1,17 +1,17 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "d88a397faa44206f9b70",
-  "visualGroup": {
-    "displayName": "InteractiveV2_During",
-    "groupMode": "ScaleMode"
-  },
   "position": {
     "x": 675,
     "y": 157,
-    "z": 502000,
+    "z": 28000,
     "height": 866,
     "width": 1209,
-    "tabOrder": 502000
+    "tabOrder": 30000
+  },
+  "visualGroup": {
+    "displayName": "InteractiveV2_During",
+    "groupMode": "ScaleMode"
   },
   "isHidden": true
 }

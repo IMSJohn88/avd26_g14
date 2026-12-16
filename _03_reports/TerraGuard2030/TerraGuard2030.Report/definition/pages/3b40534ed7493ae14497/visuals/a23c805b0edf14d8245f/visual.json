@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "a23c805b0edf14d8245f",
   "position": {
-    "x": 357,
-    "y": 618,
-    "z": 17000,
-    "height": 83,
-    "width": 273,
-    "tabOrder": 17000
+    "x": 59.250169185653057,
+    "y": 620.56756147078727,
+    "z": 14000,
+    "height": 38.980374464245429,
+    "width": 430.34333408526953,
+    "tabOrder": 14000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,35 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "of the increase in overall",
+                    "value": "Increase in overall mean fire size comes from large fires",
                     "textStyle": {
+                      "fontFamily": "Segoe UI",
                       "fontSize": "13pt",
-                      "color": "#2B2B2B",
-                      "fontFamily": "Segoe UI"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "mean fire size comes",
-                    "textStyle": {
-                      "fontSize": "13pt",
-                      "color": "#2B2B2B",
-                      "fontFamily": "Segoe UI"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "from large fires.",
-                    "textStyle": {
-                      "fontSize": "13pt",
-                      "color": "#2B2B2B",
-                      "fontFamily": "Segoe UI"
+                      "color": "#2b2b2b"
                     }
                   }
                 ]

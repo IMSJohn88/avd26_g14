@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "9e2a7accc41db26381e3",
   "position": {
-    "x": 60,
-    "y": 618,
-    "z": 16000,
-    "height": 85,
-    "width": 287,
-    "tabOrder": 16000
+    "x": 480.23821339950371,
+    "y": 573.79111211369275,
+    "z": 13000,
+    "height": 85.75682382133995,
+    "width": 149.68463794270247,
+    "tabOrder": 13000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -56,7 +56,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "44D"
+                  "Value": "48D"
                 }
               }
             },
@@ -81,7 +81,7 @@
             "horizontalAlignment": {
               "expr": {
                 "Literal": {
-                  "Value": "'left'"
+                  "Value": "'right'"
                 }
               }
             },
@@ -95,6 +95,20 @@
           },
           "selector": {
             "id": "default"
+          }
+        },
+        {
+          "properties": {
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "0L"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures._91_SizeContributionShareOfIncrease"
           }
         }
       ],
