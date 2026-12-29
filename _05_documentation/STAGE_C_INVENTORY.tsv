@@ -1,0 +1,65 @@
+Original cell.figure	Original subject	Disposition	Location	Rationale
+13.1	Annual indicator panel	Main evidence	3.1	Annual counts and area expose 2017. Annualise unequal sensitivity spans.
+13.2	Period totals	Main evidence	3.1	Annual counts and area expose 2017. Annualise unequal sensitivity spans.
+17.1	Month	Main evidence	3.4	Use cycle districts, local clock and joint cell denominators.
+17.2	Season	Review scope	Historical evidence	Restrict to the approved decade, review pooling or change the unit before reuse.
+17.3	Weekday	Main evidence	3.4	Use cycle districts, local clock and joint cell denominators.
+17.4	UTC hour	Main evidence	3.4	Use cycle districts, local clock and joint cell denominators.
+22.1	District	Main evidence	3.4	Use cycle districts, local clock and joint cell denominators.
+22.2	Municipality	Review scope	Historical evidence	Restrict to the approved decade, review pooling or change the unit before reuse.
+26.1	Recorded type	Retired	Historical evidence	Peripheral to the five investment comparisons or duplicates stronger evidence.
+26.2	Source size classes	Main evidence	3.2	Use strict reported cut and common bins. Reserve the decomposition design for Chapter 4.
+26.3	Principal size classes	Main evidence	3.2	Use strict reported cut and common bins. Reserve the decomposition design for Chapter 4.
+26.4	Dominant cover	Retired	Historical evidence	Peripheral to the five investment comparisons or duplicates stronger evidence.
+28.1	Area distribution and upper tail	Main evidence	3.2	Use strict reported cut and common bins. Reserve the decomposition design for Chapter 4.
+32.1	Cause type	Supplement	Technical evidence	Preserve sensitivity checks or exposure diagnostics outside the core chapter.
+32.2	Cause group	Main evidence	3.3	Keep the missing group separate and examine group medians on the large subset.
+36.1	Temperature	Retired	Historical evidence	Peripheral to the five investment comparisons or duplicates stronger evidence.
+36.2	Humidity	Retired	Historical evidence	Peripheral to the five investment comparisons or duplicates stronger evidence.
+36.3	Wind speed	Retired	Historical evidence	Peripheral to the five investment comparisons or duplicates stronger evidence.
+36.4	Precipitation	Retired	Historical evidence	Peripheral to the five investment comparisons or duplicates stronger evidence.
+36.5	Wind direction	Retired	Historical evidence	Peripheral to the five investment comparisons or duplicates stronger evidence.
+40.1	Daily FWI	Supplement	Technical evidence	Preserve sensitivity checks or exposure diagnostics outside the core chapter.
+40.2	Hourly FWI	Supplement	Technical evidence	Preserve sensitivity checks or exposure diagnostics outside the core chapter.
+40.3	Initial spread index	Supplement	Technical evidence	Preserve sensitivity checks or exposure diagnostics outside the core chapter.
+44.1	NDVI	Retired	Historical evidence	Peripheral to the five investment comparisons or duplicates stronger evidence.
+44.2	NDII7	Retired	Historical evidence	Peripheral to the five investment comparisons or duplicates stronger evidence.
+44.3	Slope	Retired	Historical evidence	Peripheral to the five investment comparisons or duplicates stronger evidence.
+44.4	Elevation	Retired	Historical evidence	Peripheral to the five investment comparisons or duplicates stronger evidence.
+44.5	Structural hazard	Main evidence	3.4	Use cycle districts, local clock and joint cell denominators.
+44.6	Vegetation fragmentation	Retired	Historical evidence	Peripheral to the five investment comparisons or duplicates stronger evidence.
+48.1	Alert source	Retired	Historical evidence	Peripheral to the five investment comparisons or duplicates stronger evidence.
+48.2	Channel coverage	Retired	Historical evidence	Peripheral to the five investment comparisons or duplicates stronger evidence.
+52.1	Response intervals	Retired	Historical evidence	Peripheral to the five investment comparisons or duplicates stronger evidence.
+52.2	Station distance	Retired	Historical evidence	Peripheral to the five investment comparisons or duplicates stronger evidence.
+52.3	Nearby concurrent records	Retired	Historical evidence	Peripheral to the five investment comparisons or duplicates stronger evidence.
+52.4	District workload	Retired	Historical evidence	Peripheral to the five investment comparisons or duplicates stronger evidence.
+56.1	Reported duration	Supplement	Technical evidence	Preserve sensitivity checks or exposure diagnostics outside the core chapter.
+56.2	Estimated duration	Supplement	Technical evidence	Preserve sensitivity checks or exposure diagnostics outside the core chapter.
+56.3	Reignition classification	Supplement	Technical evidence	Preserve sensitivity checks or exposure diagnostics outside the core chapter.
+56.4	Parent field availability	Main evidence	3.5	Replace the child-alert base with eligible parents and the first direct timed link.
+63.1	Annual large events	Main evidence	3.1	Annual counts and area expose 2017. Annualise unequal sensitivity spans.
+63.2	Reference sensitivity	Main evidence	3.1	Annual counts and area expose 2017. Annualise unequal sensitivity spans.
+67.1	District change	Supplement	Technical evidence	Preserve sensitivity checks or exposure diagnostics outside the core chapter.
+67.2	District × season	Supplement	Technical evidence	Preserve sensitivity checks or exposure diagnostics outside the core chapter.
+67.3	District × year	Supplement	Technical evidence	Preserve sensitivity checks or exposure diagnostics outside the core chapter.
+67.4	Season × UTC hour	Main evidence	3.4	Use cycle districts, local clock and joint cell denominators.
+71.1	Cause-group shares	Main evidence	3.3	Keep the missing group separate and examine group medians on the large subset.
+71.2	Cause × season	Supplement	Technical evidence	Preserve sensitivity checks or exposure diagnostics outside the core chapter.
+76.1	FWI concentration	Main evidence	3.4	Use cycle districts, local clock and joint cell denominators.
+76.2	Vegetation × FWI	Supplement	Technical evidence	Preserve sensitivity checks or exposure diagnostics outside the core chapter.
+76.3	Moisture × FWI	Supplement	Technical evidence	Preserve sensitivity checks or exposure diagnostics outside the core chapter.
+76.4	Hazard within FWI	Main evidence	3.4	Use cycle districts, local clock and joint cell denominators.
+80.1	Alert channel composition	Retired	Historical evidence	Peripheral to the five investment comparisons or duplicates stronger evidence.
+84.1	Response × daily FWI	Retired	Historical evidence	Peripheral to the five investment comparisons or duplicates stronger evidence.
+84.2	Response × distance	Retired	Historical evidence	Peripheral to the five investment comparisons or duplicates stronger evidence.
+84.3	Response × workload	Retired	Historical evidence	Peripheral to the five investment comparisons or duplicates stronger evidence.
+88.1	Child district	Review scope	Historical evidence	Restrict to the approved decade, review pooling or change the unit before reuse.
+88.2	Child season	Review scope	Historical evidence	Restrict to the approved decade, review pooling or change the unit before reuse.
+88.3	Child conditions	Review scope	Historical evidence	Restrict to the approved decade, review pooling or change the unit before reuse.
+88.4	Annual recorded reignition	Review scope	Historical evidence	Restrict to the approved decade, review pooling or change the unit before reuse.
+93.1	Child post-end gaps	Main evidence	3.5	Replace the child-alert base with eligible parents and the first direct timed link.
+93.2	Timing by parent characteristics	Supplement	Technical evidence	Preserve sensitivity checks or exposure diagnostics outside the core chapter.
+102.1	Top causes by pooled large area	Review scope	Historical evidence	Restrict to the approved decade, review pooling or change the unit before reuse.
+105.1	Large fires by UTC alert season	Supplement	Technical evidence	Preserve sensitivity checks or exposure diagnostics outside the core chapter.
+113.1	Large-fire quantiles and decomposition	Main evidence	3.2	Use strict reported cut and common bins. Reserve the decomposition design for Chapter 4.
