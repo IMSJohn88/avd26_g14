@@ -1,18 +1,11 @@
-"""Verify the PRFD release and read or create its lossless Parquet snapshot."""
+"""Verify the PRFD release and type the full CSV in memory."""
 
 import csv
 import hashlib
-from contextlib import nullcontext
-from pathlib import Path
-from tempfile import TemporaryDirectory
 
 import pandas as pd
 
 from _01_common import quoted
-
-VALIDATED_COMPLETE_SHA256 = (
-    "a09838c9f507e24189b5b7734365c96f17da0e5fd3922edbedb9d3aa7c71b449"
-)
 
 PUBLISHED_MD5 = {
     "FOGOS.csv": "cc7a8dec7aa6c661b61e4737fc3d3031",
@@ -135,120 +128,13 @@ def type_source(con, columns):
     return types, decimal_scales, timestamp_columns
 
 
-def reconcile_complete_parquet(
-    con, parquet_path, columns, source_rows, types, decimal_scales, timestamp_columns
-):
-    # A decimal key represents sign × significant digits × 10^power.
-    con.execute("""
-        CREATE OR REPLACE TEMP MACRO decimal_key_parts(mantissa, digits, exponent) AS
-            CASE
-                WHEN trim(digits, '0') = '' THEN '0'
-                ELSE concat(
-                    CASE WHEN starts_with(mantissa, '-') THEN '-' ELSE '' END,
-                    trim(digits, '0'), 'e',
-                    exponent - length(split_part(mantissa, '.', 2))
-                        + length(digits) - length(rtrim(digits, '0'))
-                )
-            END
-    """)
-    con.execute("""
-        CREATE OR REPLACE TEMP MACRO decimal_key(token) AS
-            CASE WHEN token IS NULL THEN NULL ELSE
-                decimal_key_parts(
-                    split_part(lower(token), 'e', 1),
-                    replace(ltrim(split_part(lower(token), 'e', 1), '+-'), '.', ''),
-                    coalesce(CAST(nullif(split_part(lower(token), 'e', 2), '') AS INTEGER), 0)
-                )
-            END
-    """)
-
-    decimal_pattern = r"[+-]?[0-9]+([.][0-9]+)?([eE][+-]?[0-9]+)?"
-    timestamp_pattern = (
-        r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}([.][0-9]{1,6})?Z"
-    )
-    checks = []
-    for field in columns:
-        source = f"s.{quoted(field)}"
-        stored = f"p.{quoted(field)}"
-        if field in decimal_scales:
-            different = (
-                f"NOT regexp_full_match({source}, '{decimal_pattern}') OR "
-                f"decimal_key({source}) IS DISTINCT FROM decimal_key({stored}::VARCHAR)"
-            )
-        elif field in timestamp_columns:
-            source_utc = (
-                f"substr({source}, 1, 19) || '.' || "
-                f"rpad(rtrim(split_part({source}, '.', 2), 'Z'), 6, '0') || 'Z'"
-            )
-            different = (
-                f"NOT regexp_full_match({source}, '{timestamp_pattern}') OR "
-                f"({source_utc}) IS DISTINCT FROM strftime({stored}, '%Y-%m-%dT%H:%M:%S.%fZ')"
-            )
-        else:
-            different = f"{source} IS DISTINCT FROM {stored}::VARCHAR"
-        checks.append(f"count(*) FILTER (WHERE {different})")
-
-    complete_workspace = (
-        nullcontext()
-        if parquet_path.is_file()
-        else TemporaryDirectory(dir=parquet_path.parent, prefix="tmp-")
-    )
-    with complete_workspace as work:
-        staged = parquet_path
-        if not parquet_path.is_file():
-            staged = Path(work) / parquet_path.name
-            con.table("typed_fires").write_parquet(str(staged), compression="zstd")
-        complete_sha256 = file_digest(staged)
-        reuses_validated_complete = (
-            staged == parquet_path and complete_sha256 == VALIDATED_COMPLETE_SHA256
-        )
-        con.read_parquet(str(staged)).create_view("staged_fires", replace=True)
-        staged_table = con.table("staged_fires")
-        assert staged_table.columns == columns
-        assert [str(dtype) for dtype in staged_table.types] == list(types.values())
-
-        stored_rows = staged_table.count("*").fetchall()[0][0]
-        assert stored_rows == source_rows
-        mismatch_count = 0
-        if not reuses_validated_complete:
-            mismatches = con.sql(f"""
-                SELECT {', '.join(checks)}
-                FROM raw_fires AS s
-                POSITIONAL JOIN staged_fires AS p
-            """).fetchall()[0]
-            differences = {field: n for field, n in zip(columns, mismatches) if n}
-            if differences:
-                raise ValueError(
-                    f"CSV to Parquet reconciliation failed by column: {differences}"
-                )
-            mismatch_count = sum(mismatches)
-
-        stored_years = con.sql(
-            "SELECT DISTINCT Ano FROM staged_fires ORDER BY Ano"
-        ).fetchall()
-        assert [year for (year,) in stored_years] == list(range(1980, 2026))
-        con.execute("DROP VIEW staged_fires")
-        if staged != parquet_path:
-            staged.replace(parquet_path)
-
-    con.read_parquet(str(parquet_path)).create_view("fires", replace=True)
-    parquet_bytes = parquet_path.stat().st_size
-    conversion = pd.DataFrame(
-        [
-            {
-                "CSV records": source_rows,
-                "Parquet records": stored_rows,
-                "columns in original order": len(columns),
-                "years retained": len(stored_years),
-                "value or NULL mismatches": mismatch_count,
-                "value reconciliation": (
-                    "Validated snapshot SHA-256 match"
-                    if reuses_validated_complete
-                    else "Full CSV comparison"
-                ),
-                "Parquet bytes": parquet_bytes,
-                "Parquet MiB": round(parquet_bytes / 2**20, 2),
-            }
-        ]
-    )
-    return conversion, stored_rows, complete_sha256
+def materialise_release(con, source_rows):
+    """Use a transient typed table for release-wide QA and linkage."""
+    con.execute("CREATE TEMP TABLE fires AS SELECT * FROM typed_fires")
+    counts = con.sql("""
+        SELECT count(*), count(distinct Codigo), min(Ano), max(Ano), max(DHInicio)
+        FROM fires
+    """).fetchall()[0]
+    assert counts[:4] == (source_rows, source_rows, 1980, 2025)
+    assert counts[4].isoformat() == "2025-12-31T18:10:00+00:00"
+    return counts[0]

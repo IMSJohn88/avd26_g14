@@ -3,7 +3,7 @@
 import numpy as np
 import pandas as pd
 
-from _01_common import quoted
+from _01_common import quoted, quoted_value
 
 REIGNITION_CODE = "711"
 LARGE_FIRE_HECTARES = 100
@@ -98,4 +98,34 @@ def reconcile_metrics(table, total):
         table["M08"],
         100 * table["large_ha"] / table["M03"].replace(0.0, np.nan),
         equal_nan=True,
+    )
+
+
+MISSING = "Missing (NULL)"
+
+
+def category(field):
+    return (
+        f"CASE WHEN {field} IS NULL THEN '{MISSING}' "
+        f"WHEN trim(CAST({field} AS VARCHAR)) = '' THEN 'Blank' ELSE CAST({field} AS VARCHAR) END"
+    )
+
+
+def intervals(field, bounds, labels):
+    assert len(labels) == len(bounds) + 1 and bounds == sorted(set(bounds))
+    cases = " ".join(
+        f"WHEN {field} < {bound} THEN {quoted_value(label)}"
+        for bound, label in zip(bounds, labels)
+    )
+    return f"CASE WHEN {field} IS NULL THEN '{MISSING}' {cases} ELSE {quoted_value(labels[-1])} END"
+
+
+def source_size_classes(codes, labels):
+    return (
+        "CASE ClasseArea "
+        + " ".join(
+            f"WHEN {quoted_value(code)} THEN {quoted_value(label)}"
+            for code, label in zip(codes, labels, strict=True)
+        )
+        + f" ELSE {quoted_value(MISSING)} END"
     )

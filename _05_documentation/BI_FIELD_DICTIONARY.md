@@ -1,18 +1,18 @@
-# TerraGuard 2030 · Power BI fact table
+# TerraGuard 2030 · Event fields and Power BI compatibility
 
-`_01_data/_03_bi/fact_fires.parquet` contains one row per distinct SGIF record in mainland Portugal from 2000 to 2025, including recorded reignitions. The workflow reads `fogos_analysis.parquet` and uses the complete `fogos.parquet` only for parent linkage. The [explanatory notebook](../_02_notebooks/_03_nb_explanation.ipynb) reconciles the existing export and links to the validated export procedure. This is the single export published in `IMSJohn88/avd26_g14`. Raw and intermediate datasets remain local.
+The local analytical source is `_01_data/_02_processed/fires.parquet`. It retains one row per distinct event in 2016–2025, including recorded reignitions. The original 68 import fields retain their names, types and values. The [processed register](PROCESSED_FIELDS.tsv) lists all 107 fields. The [dataset notebook](../_02_notebooks/_01_nb_dataset.ipynb) owns the build.
 
 ## Attribution and linkage
 
 Source: Rui Lopes Almeida, Sofia Cerasoli and Abílio Pacheco Pereira (2026), *Portuguese Rural Fire Database (PRFD), 1980–2025*, version 3. Zenodo credits Pedro Venâncio for data collection and Raquel Onofre and João Moreira for data management. The underlying rural fire records are from ICNF/SGIF. [Source release and DOI](https://doi.org/10.5281/zenodo.24064308) · [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
 
-Group 14 adapted the source by selecting the 2000–2025 events and BI fields, renaming columns, deriving calendar and analytical bands, standardising timestamp representations and validating the reported parent-fire links. The release licence permits redistribution with attribution, a licence link and an indication of changes.
+The presentation build selected 2000–2025 events and BI fields. Stage A selects the two five-year windows, retains exploration fields, derives calendar and analytical bands and validates the reported parent links against the complete release. The release licence permits redistribution with attribution, a licence link and an indication of changes.
 
 SGIF keys identify fire records and can be joined to the original public database, including its more precise location data. Exact timestamps, municipalities and validated parent links can make individual incidents and related records easier to locate. The export omits names of people, exact coordinates, the fine-grained location grid and free-text notes. Cause classifications describe recorded events. Treat reports about causes as aggregate findings and keep event and parent identifiers out of default report views.
 
 ## Import context
 
-The published Parquet is the report's sole imported data file. The Power Query source uses `Web.Contents` with the repository-relative path, buffers the binary and passes it to `Parquet.Document`. Use the README for the anonymous connection and the explanatory notebook for model checks. [Open and refresh](../README.md#power-bi-data-connection) · [Model checks](../_02_notebooks/_03_nb_explanation.ipynb#power-bi-desktop-verification)
+The preserved five-page model imports the integration branch’s 2000–2025 `_01_data/_03_bi/fact_fires.parquet`. Its connection is independent of the processed notebook output. The Power Query source uses `Web.Contents` with the repository-relative path, buffers the binary and passes it to `Parquet.Document`. See [refresh status](../README.md#power-bi-data-connection) and [Desktop checks](../_03_report/_04_explanatory.ipynb#power-bi-desktop-verification).
 
 ## Retained source fields
 
@@ -62,7 +62,7 @@ The rows marked UTC conversion express the same source instant as a timezone-fre
 
 | BI field | Derivation | Type | Meaning and unit | Missing-value interpretation | Suggested use |
 | --- | --- | --- | --- | --- | --- |
-| `strategic_period` | Shared `create_events` from UTC year | Text | 2000–2015, 2016–2020 or 2021–2025 | Complete | Two-period comparison and historical context |
+| `strategic_period` | Shared `create_events` from UTC year | Text | 2016–2020 or 2021–2025 locally | Complete | Two-period comparison and historical context |
 | `strategic_period_sort` | Period order | Int16 | 1–3 | Complete | Sort strategic period |
 | `alert_date_utc` | Date part of `alert_utc` | Date | UTC alert calendar date | Complete | Calendar grouping |
 | `alert_month_name_utc` | UTC alert month | Text | Abbreviated month name | Complete | Sort by `alert_month_utc` |
@@ -112,9 +112,11 @@ The six Q4 charts use the strategic period assigned by the UTC alert year. Local
 
 The calculated `_LargeParentReignitionCurve` table has 14 rows, seven elapsed-hour checkpoints per parent period at 0, 6, 12, 24, 48, 72 and 168 hours. It uses only the existing fact table. A valid large parent has a usable non-711 classification, distinct key, recorded locality, positive area above 100 ha, valid UTC alert/end chronology and seven days before the last alert in the same release. The earliest direct validated code-711 link supplies the numerator. The model uses `parent_link_valid`, `parent_end_timing_valid` and `post_end_gap_hours`, and evaluates the first eligible link across child alert periods. The cohort follows the parent’s UTC alert period. Parents eligible at seven days are the fixed denominator at every checkpoint, including parents with no observed link. The share among parents affected within seven days is a separate measure. The child-period `is_first_timed_alert` flag serves the linkage audit independently.
 
-## Source columns left in the analytical layer
+## Additional source fields in the local table
 
-| Source columns excluded from the BI projection | Reason |
+The table below explains the historical import selection. The processed file retains the sensitivity and exploratory fields. It omits free text and the operational grid. The original parent lookup key remains available locally as `source_parent_key`. The two cohort fields and UTC cutoff are documented in the field register.
+
+| Source columns outside the existing BI import | Reason |
 | --- | --- |
 | Dia | Day is available from the UTC alert date |
 | QO, Observacoes | Fine-grained location and free text increase linkage or disclosure risk. District and municipality suffice |
@@ -129,7 +131,7 @@ The calculated `_LargeParentReignitionCurve` table has 14 rows, seven elapsed-ho
 
 ## Metric definitions
 
-The dataset notebook defines M01–M08. The principal report populations and units are summarised below. [Dataset notebook, §06](../_02_notebooks/_01_nb_dataset.ipynb)
+The dataset notebook defines M01–M08. The principal report populations and units are summarised below. [Dataset notebook, §08](../_02_notebooks/_01_nb_dataset.ipynb)
 
 | Question and measure | Population and denominator |
 | --- | --- |
@@ -141,6 +143,8 @@ The dataset notebook defines M01–M08. The principal report populations and uni
 
 ### Semantic model measure mapping
 
+The numbered references below describe the presentation-era lineage. Resolve the current names using the [measure catalogue](SEMANTIC_MODEL_MEASURE_CATALOGUE.md).
+
 | Question | Report measures and filter behavior |
 | --- | --- |
 | Q1 | `_19` compares observed changes with `_20` fictional targets, and `_21` gives favourable variance in pp. The full-period measures replace alert calendar filters, including local month and weekday, and retain other analytical context. `_77` and `_78` are the overall means. `_79` and `_80` provide reference and cycle values in indicator units. Large-fire severity remains available through `_09`, `_16`–`_18` and `_75`. |
@@ -149,4 +153,4 @@ The dataset notebook defines M01–M08. The principal report populations and uni
 | Q4 | `_06` counts large fires and `_75` gives median reported hectares. `_95` clears the district context for the national benchmark. `_97` shows zero in populated calendar or environmental cells with no large fires. `_98` uses `_07` and `_87` for the same valid FWI × hazard cell on both refined pages. Eligibility requires nonnegative daily FWI, structural hazard from 0 to 5 inclusive and nonnegative reported area. The Refined cells show percentages from `_98`. Q4 callouts and the notebook retain the counts. `_99` retains the combined format and `_100`–`_102` support the ordinal bubble axes and shared rate colours. Baseline retains the daily five-unit intervals and focused hazard comparison. |
 | Q5 | `_83` counts affected parents, `_84` counts the fixed seven-day eligible cohort, `_85` is the cumulative observed rate, and `_86` is the share among parents affected within seven days. The administrative cutoff is the latest UTC alert in the same fact release. The refined charts use `_86` and show the fixed affected cohort via `_103`. The two observed seven-day rates and their ratio use `_104`–`_106` and the headline text uses `_107`. `_108` and `_109` display the same affected-parent shares on either side of the 48-hour checkpoint. |
 
-The explanatory notebook documents design and reconciliation. The model’s saved supporting DAX query retains FWI and vegetation coverage, intervention and summer schedules, and the separate child-period linkage audit. [Desktop verification](../_02_notebooks/_03_nb_explanation.ipynb#power-bi-desktop-verification) · [Saved supporting DAX query](<../_03_reports/TerraGuard2030/TerraGuard2030.SemanticModel/DAXQueries/Query 1.dax>)
+The explanatory notebook documents design and reconciliation. The model’s saved supporting DAX query retains FWI and vegetation coverage, intervention and summer schedules, and the separate child-period linkage audit. [Desktop verification](../_03_report/_04_explanatory.ipynb#power-bi-desktop-verification) · [Saved supporting DAX query](<../_03_report/_05_page/_01_powerbi/TerraGuard2030/TerraGuard2030.SemanticModel/DAXQueries/Query 1.dax>)

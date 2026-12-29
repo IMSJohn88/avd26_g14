@@ -5,6 +5,8 @@ import pandas as pd
 
 from _01_common import quoted, quoted_value
 from _02_metrics import (
+    MISSING,
+    source_size_classes,
     COUNT_AREA,
     COUNT_CAUSES,
     COUNT_EVENTS,
@@ -16,23 +18,11 @@ from _02_metrics import (
     large_fire_count,
     large_fire_condition,
 )
-from _21_univariate import MISSING
 
 SEVERITY_MEASURES = ["Events", "Area ha", "Mean ha", "Median ha", "Large n", "Area n"]
 REIGNITION_COHORT = (
     f"CASE WHEN {REIGNITION_PREDICATE} THEN 'Code 711' ELSE 'Other recorded events' END"
 )
-
-
-def source_size_classes(codes, labels):
-    return (
-        "CASE ClasseArea "
-        + " ".join(
-            f"WHEN {quoted_value(code)} THEN {quoted_value(label)}"
-            for code, label in zip(codes, labels, strict=True)
-        )
-        + f" ELSE {quoted_value(MISSING)} END"
-    )
 
 
 def summarize(con, cross_tables, name, dimensions, metrics, *, where, large_cutoff):
@@ -591,125 +581,6 @@ def reignition_cohort_breakdowns(summarize, weather_dimensions, cohort_expr, ndv
         ["Events"],
     )
     return reign_conditions, reign_month
-
-
-def create_parent_pairs(con, complete_path):
-    con.read_parquet(str(complete_path)).create_view(
-        "reignition_parent_source", replace=True
-    )
-    assert con.sql(
-        "SELECT count(*), count(Codigo), count(DISTINCT Codigo) FROM reignition_parent_source"
-    ).fetchall()[0] == (824488, 824488, 824488)
-
-    con.sql(f"""
-        SELECT c.Codigo AS child_code, c.period, c.DHInicio AS child_alert,
-               c.Distrito AS child_district, c.Concelho AS child_municipality,
-               nullif(trim(c.Reacendimento_IncendioPai), '') AS parent_key,
-               p.Codigo AS parent_code, p.DHInicio AS parent_alert,
-               p.DHFim AS parent_end, p.DHFimEstimado AS estimated_parent_end,
-               p.Distrito AS parent_district, p.Concelho AS parent_municipality,
-               p.AreaTotal AS parent_area, p.DuracaoHoras AS parent_duration, p.fwi AS parent_fwi,
-               p.ClasseArea AS parent_source_size
-        FROM events c LEFT JOIN reignition_parent_source p
-            ON nullif(trim(c.Reacendimento_IncendioPai), '') = p.Codigo
-        WHERE c.{REIGNITION_PREDICATE}
-    """).create_view("reignition_links", replace=True)
-
-    con.sql("""
-        SELECT *,
-               CASE WHEN parent_end >= parent_alert AND parent_end < child_alert
-                    THEN epoch(child_alert - parent_end)/3600 END AS reported_end_gap_h,
-               CASE WHEN estimated_parent_end >= parent_alert AND estimated_parent_end < child_alert
-                    THEN epoch(child_alert - estimated_parent_end)/3600 END AS estimated_end_gap_h
-        FROM reignition_links
-        WHERE parent_code IS NOT NULL AND parent_code <> child_code AND parent_alert < child_alert
-          AND parent_district = child_district AND parent_municipality = child_municipality
-    """).create_view("reignition_matched_pairs", replace=True)
-
-
-def parent_link_timing(con, reference, cycle, timing_hours, tail_days):
-    period_filter = ", ".join(map(quoted_value, (reference, cycle)))
-    link_coverage = con.sql("""
-        SELECT coalesce(period, '2000–2025') AS "Period", count(*) AS "Code 711",
-               count(parent_key) AS "Parent key n", count(parent_code) AS "Exact match n"
-        FROM reignition_links GROUP BY GROUPING SETS ((period), ()) ORDER BY 1
-    """).df().set_index("Period")
-    pair_timing = con.sql(f"""
-        SELECT coalesce(period, '2000–2025') AS "Period", count(*) AS matched_links,
-               count(DISTINCT child_code) AS unique_children, count(DISTINCT parent_code) AS unique_parents,
-               count(reported_end_gap_h) AS valid_reported_end,
-               count(DISTINCT parent_code) FILTER (WHERE reported_end_gap_h IS NOT NULL) AS timed_parents,
-               count(*) FILTER (WHERE parent_end IS NULL) AS missing_reported_end,
-               count(*) FILTER (WHERE parent_end < parent_alert) AS end_before_parent_alert,
-               count(*) FILTER (WHERE parent_end > child_alert) AS child_before_reported_end,
-               count(*) FILTER (WHERE parent_end = child_alert) AS child_at_reported_end,
-               median(reported_end_gap_h) AS median_from_reported_end_h,
-               count(*) FILTER (WHERE reported_end_gap_h <= {timing_hours[0]}) AS within_24h,
-               count(*) FILTER (WHERE reported_end_gap_h <= {timing_hours[1]}) AS within_48h,
-               count(*) FILTER (WHERE reported_end_gap_h <= {timing_hours[2]}) AS within_72h,
-               count(*) FILTER (WHERE reported_end_gap_h > {tail_days}*24) AS reported_gap_over_30d,
-               count(estimated_end_gap_h) AS valid_estimated_end,
-               median(estimated_end_gap_h) AS median_from_estimated_end_h
-        FROM reignition_matched_pairs GROUP BY GROUPING SETS ((period), ()) ORDER BY 1
-    """).df().set_index("Period")
-    assert pair_timing["matched_links"].equals(pair_timing["unique_children"])
-    assert (
-        pair_timing["matched_links"]
-        .eq(
-            pair_timing[
-                [
-                    "valid_reported_end",
-                    "missing_reported_end",
-                    "end_before_parent_alert",
-                    "child_before_reported_end",
-                    "child_at_reported_end",
-                ]
-            ].sum(axis=1)
-        )
-        .all()
-    )
-    assert tuple(link_coverage.loc["2000–2025"]) == (33034, 27744, 22065)
-    assert pair_timing.at["2000–2025", "matched_links"] == 20615
-    assert pair_timing.loc[
-        cycle, ["valid_reported_end", "within_24h", "within_48h", "within_72h"]
-    ].tolist() == [1424, 476, 715, 861]
-    assert round(pair_timing.at[cycle, "median_from_reported_end_h"], 2) == 47.79
-    assert (link_coverage["Exact match n"] >= pair_timing["matched_links"]).all()
-    post_end_gaps = con.sql(f"""
-        SELECT period, parent_code, reported_end_gap_h FROM reignition_matched_pairs
-        WHERE period IN ({period_filter}) AND reported_end_gap_h IS NOT NULL
-    """).df()
-    assert len(post_end_gaps) == int(
-        pair_timing.loc[[reference, cycle], "valid_reported_end"].sum()
-    )
-    assert post_end_gaps["reported_end_gap_h"].gt(0).all()
-    return link_coverage, pair_timing, post_end_gaps
-
-
-def first_alert_per_parent(con, pair_timing, cutoff_h):
-    con.sql("""
-        SELECT *, row_number() OVER (PARTITION BY period, parent_code
-                                      ORDER BY child_alert, child_code) AS observed_rank,
-               month(parent_alert) AS parent_month
-        FROM reignition_matched_pairs WHERE reported_end_gap_h IS NOT NULL
-    """).create_view("timed_reignition_links", replace=True)
-    timing_counts = con.sql(f"""
-        WITH by_parent AS (
-            SELECT period, parent_code, count(*) AS links, min(reported_end_gap_h) AS first_h
-            FROM timed_reignition_links GROUP BY ALL
-        )
-        SELECT period AS "Period", count(*) AS "Timed parents", sum(links)::BIGINT AS "Timed alerts",
-               count(*) FILTER (WHERE links > 1) AS "Parents with multiple timed alerts",
-               median(first_h) AS "First observed median h", count(*) FILTER (WHERE first_h <= {cutoff_h}) AS "Parents within 48 h"
-        FROM by_parent GROUP BY period ORDER BY period
-    """).df().set_index("Period")
-    assert timing_counts["Timed alerts"].equals(
-        pair_timing.loc[timing_counts.index, "valid_reported_end"]
-    )
-    assert timing_counts["Timed parents"].equals(
-        pair_timing.loc[timing_counts.index, "timed_parents"]
-    )
-    return timing_counts
 
 
 def parent_timing_breakdown(

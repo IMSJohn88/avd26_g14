@@ -1,13 +1,10 @@
-"""Read-only strategic comparisons on the published event-grain BI extract."""
-
-from pathlib import Path
+"""Read-only strategic comparisons on the processed events."""
 
 import pandas as pd
 
-from _01_common import quoted, quoted_value
+from _01_common import FIRES, quoted, quoted_value
 from _02_metrics import LARGE_FIRE_HECTARES
 
-BI_FACT_PARQUET = Path("_01_data/_03_bi/fact_fires.parquet")
 REFERENCE, CYCLE = "2016–2020", "2021–2025"
 PERIODS = [REFERENCE, CYCLE]
 SIZE_CATEGORIES = ["≤100 ha", ">100 ha"]
@@ -32,7 +29,7 @@ TARGETS = {
 
 
 def load_strategic_fires(con, fact_path):
-    """Use validated export flags and derive the two-size and UTC weekday axes."""
+    """Use validated event flags and derive the two-size and UTC weekday axes."""
     con.read_parquet(str(fact_path)).create_view("bi_fires", replace=True)
     cause_labels = "\n".join(
         f"WHEN cause_group = {quoted_value(source)} THEN {quoted_value(label)}"
@@ -67,7 +64,9 @@ def load_strategic_fires(con, fact_path):
            OR (strategic_period = '{REFERENCE}') IS DISTINCT FROM (alert_year BETWEEN 2016 AND 2020)
            OR (strategic_period = '{CYCLE}') IS DISTINCT FROM (alert_year BETWEEN 2021 AND 2025)
     """).fetchall()[0][0]
-    assert missing_or_bad == 0, "Check the strategic period, area flag or population coverage"
+    assert (
+        missing_or_bad == 0
+    ), "Check the strategic period, area flag or population coverage"
 
 
 def breakdown(con, *dimensions, where="TRUE"):
@@ -105,8 +104,9 @@ def breakdown(con, *dimensions, where="TRUE"):
     """).df()
 
 
-
-def severity_distribution(con, *dimensions, large_only=False, where="TRUE", exclude_top=0):
+def severity_distribution(
+    con, *dimensions, large_only=False, where="TRUE", exclude_top=0
+):
     """Summarise eligible reported sizes, retaining zeros and count at event grain.
 
     ``where`` is a notebook-owned SQL predicate. Optional trimming removes exactly
@@ -149,26 +149,40 @@ def decompose_mean(distribution, category):
     For a category absent in one period, carry its observed mean into the missing
     period for the decomposition only: its contribution change is all composition.
     """
-    counts = distribution.pivot(index=category, columns="strategic_period", values="events").reindex(
-        columns=PERIODS, fill_value=0
-    ).fillna(0)
-    areas = distribution.pivot(index=category, columns="strategic_period", values="area").reindex(
-        columns=PERIODS, fill_value=0
-    ).fillna(0)
+    counts = (
+        distribution.pivot(index=category, columns="strategic_period", values="events")
+        .reindex(columns=PERIODS, fill_value=0)
+        .fillna(0)
+    )
+    areas = (
+        distribution.pivot(index=category, columns="strategic_period", values="area")
+        .reindex(columns=PERIODS, fill_value=0)
+        .fillna(0)
+    )
     weights = counts / counts.sum()
     means = areas / counts.where(counts.ne(0))
     reference_mean = means[REFERENCE].fillna(means[CYCLE])
     cycle_mean = means[CYCLE].fillna(means[REFERENCE])
     reference_weight, cycle_weight = weights[REFERENCE], weights[CYCLE]
-    result = pd.DataFrame({
-        "reference_contribution_ha": areas[REFERENCE] / counts[REFERENCE].sum(),
-        "cycle_contribution_ha": areas[CYCLE] / counts[CYCLE].sum(),
-        "composition_ha": (cycle_weight - reference_weight) * (reference_mean + cycle_mean) / 2,
-        "within_group_size_ha": (cycle_mean - reference_mean) * (reference_weight + cycle_weight) / 2,
-    })
-    result["change_ha"] = result.cycle_contribution_ha - result.reference_contribution_ha
+    result = pd.DataFrame(
+        {
+            "reference_contribution_ha": areas[REFERENCE] / counts[REFERENCE].sum(),
+            "cycle_contribution_ha": areas[CYCLE] / counts[CYCLE].sum(),
+            "composition_ha": (cycle_weight - reference_weight)
+            * (reference_mean + cycle_mean)
+            / 2,
+            "within_group_size_ha": (cycle_mean - reference_mean)
+            * (reference_weight + cycle_weight)
+            / 2,
+        }
+    )
+    result["change_ha"] = (
+        result.cycle_contribution_ha - result.reference_contribution_ha
+    )
     total_change = result.change_ha.sum()
-    result["share_of_change_pct"] = 100 * result.change_ha / total_change if total_change else float("nan")
+    result["share_of_change_pct"] = (
+        100 * result.change_ha / total_change if total_change else float("nan")
+    )
     return result
 
 
@@ -180,8 +194,12 @@ def strategic_scorecard(con):
     score.index = list(TARGETS)
     score["Observed change (%)"] = 100 * (score[CYCLE] / score[REFERENCE] - 1)
     score["Fictional target (%)"] = pd.Series(TARGETS) * 100
-    score["Favourable variance (pp)"] = score["Fictional target (%)"] - score["Observed change (%)"]
-    score["Result"] = score["Favourable variance (pp)"].ge(0).map({True: "Met", False: "Missed"})
+    score["Favourable variance (pp)"] = (
+        score["Fictional target (%)"] - score["Observed change (%)"]
+    )
+    score["Result"] = (
+        score["Favourable variance (pp)"].ge(0).map({True: "Met", False: "Missed"})
+    )
     return score
 
 
@@ -193,7 +211,9 @@ def period_changes(table, dimension, measures):
         if measure.endswith("_pct"):
             wide[measure, "Change (pp)"] = cycle - reference
         else:
-            wide[measure, "Change (%)"] = 100 * (cycle - reference) / reference.where(reference.ne(0))
+            wide[measure, "Change (%)"] = (
+                100 * (cycle - reference) / reference.where(reference.ne(0))
+            )
     return wide.reindex(columns=measures, level=0)
 
 
@@ -261,7 +281,11 @@ def fwi_intervals(con, *, pool_daily_tail=False, include_coverage=True):
             FROM strategic_fires UNPIVOT INCLUDE NULLS (fwi FOR metric IN (daily_fwi, hourly_fwi))
             GROUP BY ALL ORDER BY 1, 2
         """).df()
-    interval = "LEAST(FLOOR(fwi / 5)::INT * 5, 70)" if pool_daily_tail else "FLOOR(fwi / 5)::INT * 5"
+    interval = (
+        "LEAST(FLOOR(fwi / 5)::INT * 5, 70)"
+        if pool_daily_tail
+        else "FLOOR(fwi / 5)::INT * 5"
+    )
     grouped = con.sql(f"""
         SELECT strategic_period, metric, {interval} AS lower_fwi,
                COUNT(*) AS eligible, COUNT_IF(is_large)::BIGINT AS large_fires,

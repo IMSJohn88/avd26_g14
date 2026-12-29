@@ -875,7 +875,7 @@ def plot_reignition_years(cross_figures, reign_year, green, charcoal):
     show_cross_figure(
         cross_figures,
         fig,
-        "Annual recorded reignitions and cause-code coverage, 2000–2025",
+        "Annual recorded reignitions and cause-code coverage, 2016–2025",
     )
 
 

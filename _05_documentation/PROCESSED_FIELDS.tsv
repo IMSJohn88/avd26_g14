@@ -1,0 +1,108 @@
+Field	DuckDB type	Source or derivation	Role	Nulls in 2016–2025	Legacy import	Reason
+sgif_event_id	VARCHAR	Codigo	Identification	0	Yes	SGIF event key and recorded forest/agricultural fire type.
+alert_year	INTEGER	Ano	Time	0	Yes	Alert calendar and UTC alert timestamp for historical patterns and seasonality.
+alert_month_utc	INTEGER	Mes	Time	0	Yes	Alert calendar and UTC alert timestamp for historical patterns and seasonality.
+alert_hour_utc	INTEGER	Hora	Time	0	Yes	Alert calendar and UTC alert timestamp for historical patterns and seasonality.
+fire_type	VARCHAR	Tipo	Identification	0	Yes	SGIF event key and recorded forest/agricultural fire type.
+district	VARCHAR	Distrito	Geography	0	Yes	Harmonised district and municipality.
+municipality	VARCHAR	Concelho	Geography	0	Yes	Harmonised district and municipality.
+reported_area_ha	DECIMAL(29,21)	AreaTotal	Fire size	0	Yes	Reported total hectares, estimated hectares for sensitivity, and the source size class.
+estimated_area_ha	DECIMAL(29,21)	AreaTotalEstimada	Fire size	0	Yes	Reported total hectares, estimated hectares for sensitivity, and the source size class.
+source_size_class	VARCHAR	ClasseArea	Fire size	0	Yes	Reported total hectares, estimated hectares for sensitivity, and the source size class.
+cause_code	VARCHAR	CodCausa	Fire causes	11823	Yes	Harmonised cause code and the cause type and group classifications.
+cause_type	VARCHAR	TipoCausa	Fire causes	11823	Yes	Harmonised cause code and the cause type and group classifications.
+cause_group	VARCHAR	GrupoCausa	Fire causes	11823	Yes	Harmonised cause code and the cause type and group classifications.
+alert_source	VARCHAR	FonteAlerta	Detection	2996	Yes	Recorded alert source.
+intervention_minutes	INTEGER	Tempo1Intervencao	Emergency response	0	Yes	First intervention, resolution and conclusion timestamps with recorded response intervals in minutes.
+station_distance_m	INTEGER	Dist_CBS_m	Emergency response	0	Yes	Straight-line distance to nearest station and district/5 km simultaneous-fire counts using reported or estimated end times.
+simultaneous_fires_district	INTEGER	NIncSimulDistrito	Emergency response	0	Yes	Straight-line distance to nearest station and district/5 km simultaneous-fire counts using reported or estimated end times.
+nearby_fires_5km_90min	INTEGER	NIncSimul500090	Emergency response	0	Yes	Simultaneous fires within 5 km during the first 90 minutes, under reported or estimated end times.
+reported_duration_hours	DECIMAL(25,17)	DuracaoHoras	Fire duration	40	Yes	Reported and estimated duration in hours and reported and estimated extinction timestamps.
+estimated_duration_hours	DECIMAL(25,17)	DuracaoHorasEstimado	Fire duration	0	Yes	Reported and estimated duration in hours and reported and estimated extinction timestamps.
+daily_fwi	DECIMAL(32,24)	fwi	Fire danger	1	Yes	Daily fire weather, severity, spread, moisture and buildup indices.
+hourly_fwi	DECIMAL(32,24)	hFWI	Fire danger	4	Yes	Hourly fire weather, fine-fuel moisture and spread indices, plus IPMA risk class.
+daily_isi	DECIMAL(29,21)	isi	Fire danger	1	Yes	Daily fire weather, severity, spread, moisture and buildup indices.
+temperature_c	DECIMAL(25,17)	Temperatura	Meteorology	1	Yes	ERA5 alert-condition temperature, humidity and precipitation.
+relative_humidity_pct	DECIMAL(25,17)	HumidadeRelativa	Meteorology	1	Yes	ERA5 alert-condition temperature, humidity and precipitation.
+wind_speed_kmh	DECIMAL(25,17)	VentoIntensidade	Meteorology	1	Yes	Alert wind speed and direction, alongside resultant vector speed and direction.
+wind_direction_deg	DECIMAL(25,17)	VentoDirecao	Meteorology	4	Yes	Alert wind speed and direction, alongside resultant vector speed and direction.
+precipitation_mm	DECIMAL(38,30)	Precepitacao	Meteorology	1	Yes	ERA5 alert-condition temperature, humidity and precipitation.
+structural_hazard	DECIMAL(25,17)	Perigosidade	Environment	0	Yes	Origin terrain, solar exposure and structural fire hazard.
+ndvi	DECIMAL(13,5)	ndvi	Environment	3809	Yes	Pre-fire MODIS greenness, moisture, productivity and canopy measures.
+ndii7	DECIMAL(13,5)	ndii7	Environment	3809	Yes	Pre-fire MODIS greenness, moisture, productivity and canopy measures.
+altitude_m	DECIMAL(17,9)	AltitudeMedia	Environment	0	Yes	Origin terrain, solar exposure and structural fire hazard.
+slope_pct	DECIMAL(17,9)	DecliveMedio	Environment	0	Yes	Origin terrain, solar exposure and structural fire hazard.
+ruggedness_m	DECIMAL(17,9)	Rugosidade	Environment	12679	Yes	Origin terrain, solar exposure and structural fire hazard.
+alert_utc	TIMESTAMP	DHInicio	Time	0	Yes	Alert calendar and UTC alert timestamp for historical patterns and seasonality.
+first_intervention_utc	TIMESTAMP	DH1Intervencao	Emergency response	324	Yes	First intervention, resolution and conclusion timestamps with recorded response intervals in minutes.
+reported_end_utc	TIMESTAMP	DHFim	Fire duration	40	Yes	Reported and estimated duration in hours and reported and estimated extinction timestamps.
+utc_hour_band	VARCHAR	DHInicio	Calendar	0	Yes	UTC chronology, Lisbon local fields or category order
+fwi_band	VARCHAR	fwi	Weather	0	Yes	Daily FWI bands or display order
+hazard_band	VARCHAR	Perigosidade	Environment	0	Yes	Source structural hazard bands or display order
+intervention_band	VARCHAR	Tempo1Intervencao	Response	0	Yes	Recorded first response or display order
+source_parent_key	VARCHAR	Reacendimento_IncendioPai	Reignitions	104095	No	Recorded reignition flag, parent-code field, indicator of causing a reignition and associated count.
+Dia	INTEGER	Dia	Time	0	No	Alert calendar and UTC alert timestamp for historical patterns and seasonality.
+DHResolucao	TIMESTAMP WITH TIME ZONE	DHResolucao	Emergency response	8969	No	First intervention, resolution and conclusion timestamps with recorded response intervals in minutes.
+DHConclusao	TIMESTAMP WITH TIME ZONE	DHConclusao	Emergency response	16073	No	First intervention, resolution and conclusion timestamps with recorded response intervals in minutes.
+DHFimEstimado	TIMESTAMP WITH TIME ZONE	DHFimEstimado	Fire duration	0	No	Reported and estimated duration in hours and reported and estimated extinction timestamps.
+TempoResolucao	INTEGER	TempoResolucao	Emergency response	0	No	First intervention, resolution and conclusion timestamps with recorded response intervals in minutes.
+TempoRescaldo	INTEGER	TempoRescaldo	Emergency response	0	No	First intervention, resolution and conclusion timestamps with recorded response intervals in minutes.
+AreaPov	DECIMAL(29,21)	AreaPov	Fire size	0	No	Reported hectares of forest stands, shrublands and agricultural land.
+AreaMato	DECIMAL(29,21)	AreaMato	Fire size	0	No	Reported hectares of forest stands, shrublands and agricultural land.
+AreaAgric	DECIMAL(29,21)	AreaAgric	Fire size	0	No	Reported hectares of forest stands, shrublands and agricultural land.
+Reacendimento	VARCHAR	Reacendimento	Reignitions	110444	No	Recorded reignition flag, parent-code field, indicator of causing a reignition and associated count.
+OriginouReacendimento	INTEGER	OriginouReacendimento	Reignitions	0	No	Recorded reignition flag, parent-code field, indicator of causing a reignition and associated count.
+Reacendimentos	INTEGER	Reacendimentos	Reignitions	0	No	Recorded reignition flag, parent-code field, indicator of causing a reignition and associated count.
+HorasExposicaoMedia	DECIMAL(13,5)	HorasExposicaoMedia	Environment	12679	No	Origin terrain, solar exposure and structural fire hazard.
+ModFarsite	VARCHAR	ModFarsite	Environment	53202	No	Origin fuel model, fuel patch area and COS land-use class variety.
+AreaManchaModFarsite	DECIMAL(13,5)	AreaManchaModFarsite	Environment	53530	No	Origin fuel model, fuel patch area and COS land-use class variety.
+RCM	INTEGER	RCM	Fire danger	1	No	Hourly fire weather, fine-fuel moisture and spread indices, plus IPMA risk class.
+CosN5Variedade	DECIMAL(10,2)	CosN5Variedade	Environment	0	No	Origin fuel model, fuel patch area and COS land-use class variety.
+VentoIntensidade_vetor	DECIMAL(25,17)	VentoIntensidade_vetor	Meteorology	4	No	Alert wind speed and direction, alongside resultant vector speed and direction.
+VentoDirecao_vetor	INTEGER	VentoDirecao_vetor	Meteorology	4	No	Alert wind speed and direction, alongside resultant vector speed and direction.
+dsr	DECIMAL(38,30)	dsr	Fire danger	1	No	Daily fire weather, severity, spread, moisture and buildup indices.
+dc	DECIMAL(25,17)	dc	Fire danger	1	No	Daily fire weather, severity, spread, moisture and buildup indices.
+dmc	DECIMAL(29,21)	dmc	Fire danger	1	No	Daily fire weather, severity, spread, moisture and buildup indices.
+ffmc	DECIMAL(25,17)	ffmc	Fire danger	1	No	Daily fire weather, severity, spread, moisture and buildup indices.
+bui	DECIMAL(29,21)	bui	Fire danger	1	No	Daily fire weather, severity, spread, moisture and buildup indices.
+hFFMC	DECIMAL(25,17)	hFFMC	Fire danger	4	No	Hourly fire weather, fine-fuel moisture and spread indices, plus IPMA risk class.
+hISI	DECIMAL(32,24)	hISI	Fire danger	4	No	Hourly fire weather, fine-fuel moisture and spread indices, plus IPMA risk class.
+NIncSimul5000	INTEGER	NIncSimul5000	Emergency response	0	No	Straight-line distance to nearest station and district/5 km simultaneous-fire counts using reported or estimated end times.
+NIncSimul5000_Estimado	INTEGER	NIncSimul5000_Estimado	Emergency response	0	No	Straight-line distance to nearest station and district/5 km simultaneous-fire counts using reported or estimated end times.
+NIncSimulDistrito_Estimado	INTEGER	NIncSimulDistrito_Estimado	Emergency response	0	No	Straight-line distance to nearest station and district/5 km simultaneous-fire counts using reported or estimated end times.
+NIncSimul500090_Estimado	INTEGER	NIncSimul500090_Estimado	Emergency response	0	No	Simultaneous fires within 5 km during the first 90 minutes, under reported or estimated end times.
+gpp_8d	DECIMAL(13,5)	gpp_8d	Environment	5320	No	Pre-fire MODIS greenness, moisture, productivity and canopy measures.
+gpp_acum_ms	DECIMAL(25,17)	gpp_acum_ms	Environment	394	No	Pre-fire MODIS greenness, moisture, productivity and canopy measures.
+fapar	DECIMAL(13,5)	fapar	Environment	10068	No	Pre-fire MODIS greenness, moisture, productivity and canopy measures.
+lai	DECIMAL(13,5)	lai	Environment	10068	No	Pre-fire MODIS greenness, moisture, productivity and canopy measures.
+evi	DECIMAL(13,5)	evi	Environment	3809	No	Pre-fire MODIS greenness, moisture, productivity and canopy measures.
+alert_local	TIMESTAMP	DHInicio	Calendar	0	Yes	UTC chronology, Lisbon local fields or category order
+strategic_period	VARCHAR	DHInicio	Calendar	0	Yes	UTC chronology, Lisbon local fields or category order
+season_utc	VARCHAR	DHInicio	Calendar	0	Yes	UTC chronology, Lisbon local fields or category order
+source_size_label	VARCHAR	ClasseArea	Size	0	Yes	Source class or validated reported threshold and display order
+size_band	VARCHAR	AreaTotal	Size	0	Yes	Source class or validated reported threshold and display order
+is_large	BOOLEAN	AreaTotal	Size	0	Yes	Source class or validated reported threshold and display order
+is_extreme	BOOLEAN	AreaTotal	Size	0	Yes	Source class or validated reported threshold and display order
+has_usable_cause_code	BOOLEAN	CodCausa	Cause coverage	0	Yes	Usable code and three-state recorded classification
+is_recorded_reignition	BOOLEAN	CodCausa	Cause coverage	11823	Yes	Usable code and three-state recorded classification
+has_parent_key	BOOLEAN	child × release lookup	Reignitions	103482	Yes	Exact parent, chronology, locality, end timing or first timed child within child period
+parent_sgif_id	VARCHAR	child × release lookup	Reignitions	104500	Yes	Exact parent, chronology, locality, end timing or first timed child within child period
+parent_exact_match	BOOLEAN	child × release lookup	Reignitions	103482	Yes	Exact parent, chronology, locality, end timing or first timed child within child period
+parent_link_valid	BOOLEAN	child × release lookup	Reignitions	103482	Yes	Exact parent, chronology, locality, end timing or first timed child within child period
+parent_end_timing_valid	BOOLEAN	child × release lookup	Reignitions	103482	Yes	Exact parent, chronology, locality, end timing or first timed child within child period
+post_end_gap_hours	DOUBLE	child × release lookup	Reignitions	104850	Yes	Exact parent, chronology, locality, end timing or first timed child within child period
+is_first_timed_alert	BOOLEAN	child × release lookup	Reignitions	104850	Yes	Exact parent, chronology, locality, end timing or first timed child within child period
+alert_date_utc	DATE	DHInicio	Calendar	0	Yes	UTC chronology, Lisbon local fields or category order
+alert_month_name_utc	VARCHAR	DHInicio	Calendar	0	Yes	UTC chronology, Lisbon local fields or category order
+alert_month_local	SMALLINT	DHInicio	Calendar	0	Yes	UTC chronology, Lisbon local fields or category order
+alert_hour_local	SMALLINT	DHInicio	Calendar	0	Yes	UTC chronology, Lisbon local fields or category order
+strategic_period_sort	SMALLINT	DHInicio	Calendar	0	Yes	UTC chronology, Lisbon local fields or category order
+season_utc_sort	SMALLINT	DHInicio	Calendar	0	Yes	UTC chronology, Lisbon local fields or category order
+source_size_label_sort	SMALLINT	ClasseArea	Size	0	Yes	Source class or validated reported threshold and display order
+size_band_sort	SMALLINT	AreaTotal	Size	0	Yes	Source class or validated reported threshold and display order
+fwi_band_sort	SMALLINT	fwi	Weather	0	Yes	Daily FWI bands or display order
+hazard_band_sort	SMALLINT	Perigosidade	Environment	0	Yes	Source structural hazard bands or display order
+intervention_band_sort	SMALLINT	Tempo1Intervencao	Response	0	Yes	Recorded first response or display order
+eligible_parent_7d	BOOLEAN	parent_candidates	Parent follow-up	0	No	Valid parent, usable non-711 cause and ≥168 h of observation
+first_link_hours_7d	DOUBLE	parent_timed_links	Parent follow-up	107531	No	Earliest direct valid positive gap through 168 h on an eligible parent, null otherwise
+observation_end_utc	TIMESTAMP	max(DHInicio)	Observation	0	No	Latest UTC alert in the verified complete release

@@ -228,15 +228,11 @@ __marimo__/
 !/_01_data/_01_raw/
 /_01_data/_01_raw/*
 !/_01_data/_01_raw/.gitkeep
-/_00_data/_01_raw/*
-!/_00_data/_01_raw/.gitkeep
 
 # Keep data layers local and allow empty directory placeholders
 !/_01_data/_02_processed/
+/_01_data/_02_processed/*
 !/_01_data/_02_processed/.gitkeep
-!/_01_data/_03_bi/
-!/_01_data/_03_bi/.gitkeep
-!/_01_data/_03_bi/fact_fires.parquet
 
 # Power BI Desktop local state
 **/.pbi/cache.abf
@@ -247,7 +243,11 @@ __marimo__/
 
 # Temporary generation directories
 /_01_data/_02_processed/tmp*/
-/_01_data/_03_bi/tmp*/
+/_03_report/kernel-ipc-*
+
+# Keep draft packages outside shared source
+/_06_deliverables/*
+!/_06_deliverables/.gitkeep
 /.tmp/
 *.tmp
 *.swp

@@ -1,10 +1,12 @@
 """Dataset checks for source quality, projection, metrics and link eligibility."""
 
+import math
+from decimal import Decimal
+
 import pandas as pd
 
 from _01_common import quoted, quoted_value
 from _02_metrics import COUNT_REIGNITIONS, REIGNITION_CODE, large_fire_condition
-from _11_ingestion import file_digest
 
 
 def source_overview(con, stored_rows):
@@ -193,125 +195,13 @@ def source_quality_checks(con):
     """).df()
 
 
-def validate_analysis_projection(
-    con,
-    analysis_stage,
-    reused,
-    analysis_columns,
-    annual,
-    start_year,
-    end_year,
-    strategic_periods,
-    parquet_path,
-    complete_sha256,
-):
-    projected = con.table("analysis_projection")
-    prepared = con.table("analysis_stage")
-    assert prepared.columns == projected.columns == analysis_columns
-    assert prepared.types == projected.types
-
-    observed_annual = con.sql("""
-        SELECT Ano AS alert_year, count(*) AS records
-        FROM analysis_stage
-        GROUP BY Ano
-        ORDER BY Ano
-    """).df()
-    expected_annual = annual.loc[
-        annual["alert_year"].between(start_year, end_year)
-    ].reset_index(drop=True)
-    pd.testing.assert_frame_equal(observed_annual, expected_annual)
-    analysis_rows = int(observed_annual["records"].sum())
-    assert analysis_rows == 528_809
-    assert observed_annual["alert_year"].tolist() == list(
-        range(start_year, end_year + 1)
-    )
-
-    null_counts = ", ".join(
-        f"count(*) - count({quoted(field)})" for field in analysis_columns
-    )
-    expected_nulls = con.sql(
-        f"SELECT {null_counts} FROM analysis_projection"
-    ).fetchall()[0]
-    observed_nulls = con.sql(f"SELECT {null_counts} FROM analysis_stage").fetchall()[0]
-    assert observed_nulls == expected_nulls
-
-    # EXCEPT ALL preserves multiplicity, so duplicate rows affect these counts.
-    missing_rows = con.sql("""
-        SELECT count(*) FROM (
-            SELECT * FROM analysis_projection
-            EXCEPT ALL
-            SELECT * FROM analysis_stage
-        )
-    """).fetchall()[0][0]
-    extra_rows = con.sql("""
-        SELECT count(*) FROM (
-            SELECT * FROM analysis_stage
-            EXCEPT ALL
-            SELECT * FROM analysis_projection
-        )
-    """).fetchall()[0][0]
-    if missing_rows or extra_rows:
-        raise ValueError(
-            f"Projection reconciliation failed: {missing_rows} missing, {extra_rows} extra rows."
-        )
-
-    identifiers = con.sql("""
-        SELECT count(Codigo) AS present_sgif_keys,
-               count(DISTINCT Codigo) AS distinct_sgif_keys,
-               count(*) FILTER (WHERE Reacendimento = 'S') AS flagged_reignitions,
-               count(*) FILTER (WHERE Reacendimento IS NULL) AS null_reignition_flags,
-               count(*) FILTER (WHERE Reacendimento IS NOT NULL AND Reacendimento <> 'S')
-                   AS other_nonnull_reignition_flags,
-               count(*) FILTER (WHERE Reacendimento IS NULL AND Reacendimento_IncendioPai IS NOT NULL)
-                   AS null_flag_with_parent_field,
-               count(*) FILTER (WHERE AreaTotal = 0) AS zero_area_rows
-        FROM analysis_stage
-    """).df().iloc[0]
-    assert (
-        identifiers.present_sgif_keys == identifiers.distinct_sgif_keys == analysis_rows
-    )
-
-    period_rows = {
-        label: int(
-            observed_annual.loc[
-                observed_annual["alert_year"].between(start, end), "records"
-            ].sum()
-        )
-        for label, (start, end) in strategic_periods.items()
-    }
-    assert period_rows == {"2016–2020": 69_834, "2021–2025": 40_610}
-    complete_after = file_digest(parquet_path)
-    assert complete_after == complete_sha256
-
-    reconciliation = pd.Series(
-        {
-            "Records": f"{analysis_rows:,}",
-            "Original columns": len(analysis_columns),
-            "Alert years": f"{start_year}–{end_year}",
-            "Reference period records (2016–2020)": f"{period_rows['2016–2020']:,}",
-            "First cycle records (2021–2025)": f"{period_rows['2021–2025']:,}",
-            "Source rows missing from output": missing_rows,
-            "Output rows absent from source projection": extra_rows,
-            "Annual record counts": f"All {end_year - start_year + 1} years match",
-            "NULL counts": "Match for all selected columns",
-            "Complete Parquet SHA-256": "Unchanged during validation",
-            "Analytical file": (
-                "Reused and reconciled" if reused else "Created and reconciled"
-            ),
-            "Bytes": f"{analysis_stage.stat().st_size:,}",
-            "MiB": f"{analysis_stage.stat().st_size / 2**20:.2f}",
-        }
-    ).to_frame("Result")
-    return reconciliation, identifiers
-
-
 def audit_reignition_fields(con):
     con.sql(f"""
         SELECT *,
                Reacendimento IS NOT DISTINCT FROM 'S' AS direct_s,
                CodCausa IS NOT DISTINCT FROM {quoted_value(REIGNITION_CODE)} AS cause_711,
                nullif(trim(Reacendimento_IncendioPai), '') AS parent_key
-        FROM events
+        FROM events WHERE Ano BETWEEN 2016 AND 2025
     """).create_view("reignition_review")
 
     reignition_encoding = con.sql("""
@@ -327,8 +217,7 @@ def audit_reignition_fields(con):
         FROM reignition_review GROUP BY direct_flag ORDER BY direct_flag DESC
     """).df()
     assert reignition_encoding.set_index("direct_flag")["records"].to_dict() == {
-        "S": 3696,
-        "NULL": 525113,
+        "NULL": 110444
     }
     assert con.sql("""
         SELECT count(*) FROM reignition_review
@@ -352,7 +241,7 @@ def audit_reignition_fields(con):
     """).df()
 
     reignition_coverage = con.sql(f"""
-        SELECT coalesce(period, '2000–2025') AS period_label, count(*) AS records,
+        SELECT coalesce(period, '2016–2025') AS period_label, count(*) AS records,
                count(usable_cause_code) AS usable_cause_codes,
                round(100.0 * count(usable_cause_code) / count(*), 2) AS cause_coverage_pct,
                {COUNT_REIGNITIONS} AS code_711,
@@ -360,8 +249,6 @@ def audit_reignition_fields(con):
                max(Ano) FILTER (WHERE Reacendimento IS NOT NULL) AS last_year_with_direct_flag
         FROM reignition_review GROUP BY GROUPING SETS ((period), ()) ORDER BY period_label
     """).df().set_index("period_label")
-    assert reignition_coverage.at["2000–2025", "first_year_with_direct_flag"] == 2000
-    assert reignition_coverage.at["2000–2025", "last_year_with_direct_flag"] == 2000
     assert reignition_coverage.loc[["2016–2020", "2021–2025"], "code_711"].tolist() == [
         4985,
         1977,
@@ -376,11 +263,11 @@ def validate_large_fire_classes(con, large_cutoff, source_upper):
                count(*) FILTER (WHERE AreaTotal = {large_cutoff}) AS exactly_100_ha,
                count(*) FILTER (WHERE {large_fire_condition(large_cutoff, "AreaTotal")}) AS reported_over_100,
                count(*) FILTER (WHERE {large_fire_condition(large_cutoff, "AreaTotalEstimada")}) AS estimated_over_100
-        FROM analytical_source
+        FROM events
         GROUP BY ClasseArea ORDER BY min_reported_ha
     """).df()
     assert con.sql(f"""
-        SELECT count(*) FROM analytical_source
+        SELECT count(*) FROM events
         WHERE (ClasseArea IN ({', '.join(map(quoted_value, source_upper))})) IS DISTINCT FROM ({large_fire_condition(large_cutoff, "AreaTotal")})
     """).fetchall()[0][0] == 0
     return class_check
@@ -442,42 +329,189 @@ def duration_quality_by_period(con):
     """).df()
 
 
-def audit_parent_keys(con, reignition_coverage):
-    con.sql("""
-        SELECT c.Codigo AS child_code, c.period, c.direct_s, c.cause_711,
-               c.DHInicio AS child_alert, c.Distrito AS child_district, c.Concelho AS child_municipality,
-               p.Codigo AS parent_code, p.Ano AS parent_year, p.DHInicio AS parent_alert,
-               p.Distrito AS parent_district, p.Concelho AS parent_municipality,
-               p.OriginouReacendimento AS parent_origin_flag
-        FROM reignition_review c
-        LEFT JOIN fires p ON c.parent_key = p.Codigo
-        WHERE c.parent_key IS NOT NULL
-    """).create_view("reignition_links")
+# Frozen release-v3 benchmarks for the two five-year windows.
 
-    link_audit = con.sql("""
-        SELECT coalesce(period, '2000–2025') AS period_label,
-               count(*) AS parent_fields, count(DISTINCT child_code) AS distinct_children,
-               count(parent_code) AS resolved, count(*)-count(parent_code) AS unresolved,
-               count(*) FILTER (WHERE parent_year NOT BETWEEN 2000 AND 2025) AS exact_parent_outside_scope,
-               count(*) FILTER (WHERE parent_code = child_code) AS self_links,
-               count(*) FILTER (WHERE parent_code <> child_code AND parent_alert = child_alert) AS same_alert_nonself,
-               count(*) FILTER (WHERE parent_alert > child_alert) AS later_parent_alert,
-               count(*) FILTER (WHERE parent_district <> child_district
-                                      OR parent_municipality <> child_municipality) AS different_locality,
-               count(*) FILTER (WHERE parent_origin_flag = 1) AS parent_flag_yes,
-               count(*) FILTER (WHERE direct_s AND parent_code IS NOT NULL) AS direct_s_resolved,
-               count(*) FILTER (WHERE cause_711) AS code_711_with_parent_field,
-               count(*) FILTER (WHERE cause_711 AND parent_code IS NOT NULL) AS code_711_resolved
-        FROM reignition_links GROUP BY GROUPING SETS ((period), ()) ORDER BY period_label
-    """).df().set_index("period_label")
-    assert link_audit["parent_fields"].eq(link_audit["distinct_children"]).all()
-    assert (
-        link_audit["parent_fields"]
-        .eq(link_audit["resolved"] + link_audit["unresolved"])
-        .all()
+# Rows follow the original daily FWI bands, columns the five structural hazards.
+# Each cell holds (all eligible events, large fires), including true zero counts.
+MATRIX = [
+    [(769, 0), (2287, 3), (2600, 1), (2674, 11), (2778, 36)],
+    [(829, 0), (2586, 0), (2244, 4), (1811, 7), (1255, 6)],
+    [(998, 1), (3056, 3), (2614, 9), (1971, 18), (1302, 35)],
+    [(1167, 2), (3233, 18), (2375, 30), (1624, 37), (890, 56)],
+    [(227, 1), (592, 9), (326, 19), (182, 29), (83, 17)],
+]
+
+
+def validate_processed(con):
+    """Stop publication on any key, time, coverage or benchmark regression."""
+
+    def row(sql):
+        return con.sql(sql).fetchall()[0]
+
+    assert row("""
+        SELECT count(*), count(distinct sgif_event_id), min(alert_year), max(alert_year),
+               countif(reported_area_ha = 0), countif(reported_area_ha IS NULL),
+               countif(reported_area_ha < 0), countif(is_recorded_reignition IS NULL),
+               countif(parent_link_valid), countif(parent_end_timing_valid),
+               countif(is_recorded_reignition AND parent_exact_match),
+               countif(post_end_gap_hours <= 0)
+        FROM readback
+    """) == (110444, 110444, 2016, 2025, 268, 0, 0, 11823, 5677, 5594, 5944, 0)
+    assert row("""
+        SELECT count(*) FROM readback
+        WHERE alert_local IS DISTINCT FROM timezone('Europe/Lisbon', timezone('UTC', alert_utc))
+           OR alert_year IS DISTINCT FROM year(alert_utc)
+           OR alert_month_local IS DISTINCT FROM month(alert_local)
+           OR alert_hour_local IS DISTINCT FROM hour(alert_local)
+           OR is_large IS DISTINCT FROM (reported_area_ha > 100)
+           OR observation_end_utc IS DISTINCT FROM timestamp '2025-12-31 18:10:00'
+           OR (first_link_hours_7d IS NOT NULL AND
+               (NOT eligible_parent_7d OR first_link_hours_7d <= 0 OR first_link_hours_7d > 168))
+    """) == (0,)
+    # Reported area is complete in this release. Check the original all-event denominators.
+    results = con.sql("""
+        SELECT strategic_period, count(*) AS events, sum(reported_area_ha) AS hectares,
+               countif(is_recorded_reignition) AS recorded_links,
+               countif(has_usable_cause_code) AS covered, median(reported_area_ha) AS median_ha,
+               countif(is_large) AS large_n,
+               sum(reported_area_ha) FILTER (WHERE NOT is_large)/count(*) AS smaller,
+               sum(reported_area_ha) FILTER (WHERE is_large)/count(*) AS larger
+        FROM readback GROUP BY ALL ORDER BY 1
+    """).fetchall()
+    reference, cycle = results
+    assert [r[1:7] for r in results] == [
+        (69834, Decimal("861559.734339091954280"), 4985, 58968, Decimal("0.0542"), 625),
+        (
+            40610,
+            Decimal("581312.823515709767420917800"),
+            1977,
+            39653,
+            Decimal("0.06"),
+            352,
+        ),
+    ]
+    change = float(cycle[2] / cycle[1] - reference[2] / reference[1])
+    large_change = cycle[8] - reference[8]
+    observed = [
+        100 * (cycle[1] / reference[1] - 1),
+        100 * (cycle[2] / reference[2] - 1),
+        100 * (cycle[2] / cycle[1] / (reference[2] / reference[1]) - 1),
+        *reference[7:],
+        *cycle[7:],
+        change,
+        cycle[7] - reference[7],
+        large_change,
+        100 * large_change / change,
+    ]
+    expected = [
+        -41.84781052209525,
+        -32.52785612576955,
+        16.02683317687784,
+        1.3802261367546544,
+        10.957026982629771,
+        1.5616975968062694,
+        12.752826498631056,
+        1.9772709760528997,
+        0.181471460051615,
+        1.795799516001285,
+        90.82212492625189,
+    ]
+    for value, target in zip(observed, expected, strict=True):
+        assert math.isclose(value, target, abs_tol=1e-11, rel_tol=0), (value, target)
+    con.execute(
+        "CREATE OR REPLACE TEMP VIEW cycle_check AS SELECT * FROM readback WHERE alert_year>=2021"
     )
-    assert link_audit.at["2000–2025", "resolved"] == 23079
-    link_audit["code_711_exact_match_pct"] = (
-        100 * link_audit["code_711_resolved"] / reignition_coverage["code_711"]
+    cause = row("""
+        SELECT count(*), countif(cause_group='Incendiarismo - Imputáveis'),
+               median(reported_area_ha) FILTER (WHERE cause_group='Incendiarismo - Imputáveis'),
+               median(reported_area_ha),countif(cause_group IS NULL),countif(cause_group='Indeterminadas')
+        FROM cycle_check WHERE is_large
+    """)
+    assert cause == (
+        352,
+        134,
+        Decimal("395.595807881498499994112"),
+        Decimal("276.018534378838499971072"),
+        2,
+        45,
     )
-    return link_audit
+    assert row("""
+        WITH flags AS (
+            SELECT *, district IN ('Vila Real','Viseu','Guarda') AS selected,
+                   alert_month_local BETWEEN 7 AND 9 AND alert_hour_local BETWEEN 13 AND 18 AS peak,
+                   daily_fwi>=0 AND structural_hazard BETWEEN 0 AND 5 AS eligible,
+                   daily_fwi>=30 AND structural_hazard BETWEEN 2 AND 5 AS joint
+            FROM cycle_check WHERE reported_area_ha>=0
+        )
+        SELECT countif(is_large AND selected),countif(is_large AND peak),countif(eligible),
+               countif(eligible AND is_large),countif(joint),countif(is_large AND joint),
+               countif(is_large AND selected AND peak AND joint)
+        FROM flags
+    """) == (120, 176, 40473, 352, 5480, 188, 36)
+    matrix = con.sql("""
+        SELECT fwi_band_sort,hazard_band_sort,count(*),countif(is_large)
+        FROM cycle_check WHERE reported_area_ha>=0 AND daily_fwi>=0 AND structural_hazard BETWEEN 0 AND 5
+        GROUP BY ALL ORDER BY 1,2
+    """).fetchall()
+    assert [r[2:] for r in matrix] == [cell for band in MATRIX for cell in band]
+    assert con.sql("""
+        SELECT is_large,count(*),count(first_link_hours_7d)
+        FROM cycle_check WHERE eligible_parent_7d GROUP BY ALL ORDER BY 1
+    """).fetchall() == [(False, 37297, 714), (True, 330, 37)]
+    assert row("""
+        SELECT countif(first_link_hours_7d<=48),countif(first_link_hours_7d<=72),
+               countif(first_link_hours_7d<=168)
+        FROM cycle_check WHERE is_large AND eligible_parent_7d
+    """) == (24, 30, 37)
+    # Seven-day risk is defined on eligible parents. Timing shares use only affected parents.
+    large_rate, smaller_rate = row("""
+        SELECT countif(is_large AND first_link_hours_7d IS NOT NULL)/countif(is_large),
+               countif(NOT is_large AND first_link_hours_7d IS NOT NULL)/countif(NOT is_large)
+        FROM cycle_check WHERE eligible_parent_7d
+    """)
+    assert math.isclose(
+        large_rate / smaller_rate, 5.856841524488583, rel_tol=0, abs_tol=1e-12
+    )
+    assert row("""
+        SELECT countif(first_link_hours_7d IS NOT NULL AND is_large AND alert_year>=2021 AND first_link_hours_7d<=24),
+               countif(is_large AND alert_year>=2021 AND first_link_hours_7d<=6),
+               countif(is_large AND alert_year>=2021 AND first_link_hours_7d<=12),
+               countif(alert_year>=2021 AND has_usable_cause_code AND NOT is_recorded_reignition
+                       AND reported_end_utc>observation_end_utc - INTERVAL 7 DAY)
+        FROM readback
+    """) == (14, 3, 6, 12)
+    # Rebuild from ungrouped timed children. A cohort follows its parent across the
+    # period boundary and includes eligible events with no subsequent alert.
+    assert row("""
+        WITH timed AS (
+            SELECT parent_sgif_id, min(post_end_gap_hours) AS first_h
+            FROM readback
+            WHERE parent_end_timing_valid AND post_end_gap_hours > 0 AND post_end_gap_hours <= 168
+            GROUP BY parent_sgif_id
+        ), audit AS (
+            SELECT e.*, t.first_h, coalesce(
+                is_recorded_reignition IS FALSE AND has_usable_cause_code
+                AND reported_area_ha >= 0 AND reported_end_utc >= alert_utc
+                AND reported_end_utc <= observation_end_utc - INTERVAL 7 DAY
+                AND nullif(trim(district),'') IS NOT NULL AND nullif(trim(municipality),'') IS NOT NULL,
+                false) AS complete_window
+            FROM readback e LEFT JOIN timed t ON e.sgif_event_id = t.parent_sgif_id
+        )
+        SELECT countif(eligible_parent_7d IS DISTINCT FROM complete_window),
+               countif(first_link_hours_7d IS DISTINCT FROM CASE WHEN complete_window THEN first_h END)
+        FROM audit
+    """) == (0, 0)
+    return pd.DataFrame(
+        results,
+        columns=[
+            "UTC period",
+            "Events",
+            "Reported ha",
+            "Reignitions",
+            "Usable causes",
+            "Median ha",
+            "Large fires",
+            "≤100 contribution",
+            ">100 contribution",
+        ],
+    )

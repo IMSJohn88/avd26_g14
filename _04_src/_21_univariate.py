@@ -4,25 +4,14 @@ import numpy as np
 import pandas as pd
 
 from _01_common import quoted_value
-from _02_metrics import REIGNITION_PREDICATE, grouped_metrics, reconcile_metrics
-
-MISSING = "Missing (NULL)"
-
-
-def category(field):
-    return (
-        f"CASE WHEN {field} IS NULL THEN '{MISSING}' "
-        f"WHEN trim(CAST({field} AS VARCHAR)) = '' THEN 'Blank' ELSE CAST({field} AS VARCHAR) END"
-    )
-
-
-def intervals(field, bounds, labels):
-    assert len(labels) == len(bounds) + 1 and bounds == sorted(set(bounds))
-    cases = " ".join(
-        f"WHEN {field} < {bound} THEN {quoted_value(label)}"
-        for bound, label in zip(bounds, labels)
-    )
-    return f"CASE WHEN {field} IS NULL THEN '{MISSING}' {cases} ELSE {quoted_value(labels[-1])} END"
+from _02_metrics import (
+    REIGNITION_PREDICATE,
+    grouped_metrics,
+    reconcile_metrics,
+    MISSING,
+    category,
+    intervals,
+)
 
 
 def duration_band(field, bounds, labels):
@@ -143,14 +132,14 @@ def validate_grain(con):
                                  OR Dia <> day(DHInicio) OR Hora <> hour(DHInicio)) AS invalid_utc_components
         FROM source
     """).df()
-    assert len(con.table("source").columns) == 75
+    assert len(con.table("source").columns) == 73
     assert tuple(grain.iloc[0]) == (
-        528809,
-        528809,
-        528809,
-        2000,
+        110444,
+        110444,
+        110444,
+        2016,
         2025,
-        26,
+        10,
         69834,
         40610,
         0,
@@ -170,14 +159,14 @@ def validate_overall_metrics(con, overall):
         [area_sample.mean(), np.median(area_sample)],
         overall.loc[0, ["M04", "M05"]].astype(float),
     )
-    assert overall.at[0, "eligible"] == 528809
-    assert np.count_nonzero(area_sample == 0) == 16041
+    assert overall.at[0, "eligible"] == 110444
+    assert np.count_nonzero(area_sample == 0) == 268
     direct_m02, direct_covered = con.sql("""
         SELECT count(DISTINCT Codigo) FILTER (WHERE CodCausa = '711'),
                count(NULLIF(NULLIF(trim(CodCausa), ''), '0'))
         FROM source
     """).fetchall()[0]
-    assert (direct_m02, direct_covered) == (33034, 252595)
+    assert (direct_m02, direct_covered) == (6962, 98621)
     assert (overall.at[0, "M02"], overall.at[0, "cause_code_n"]) == (
         direct_m02,
         direct_covered,

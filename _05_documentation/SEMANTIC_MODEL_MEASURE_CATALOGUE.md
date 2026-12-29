@@ -1,5 +1,7 @@
 # TerraGuard 2030 · Semantic model measure catalogue
 
+> Stage A preserves the presentation model and its integration refresh. See the [implementation record](STAGE_A_IMPLEMENTATION.md) for the local data contract and outstanding Desktop tests.
+
 The Power BI model supports the five-question analysis of retrospective Portuguese national wildfire records. It keeps its six tables, including the dedicated `_Measures` home table. Measures use descriptive British English names. Display folders group calculations by analytical purpose and separate formatting and technical measures.
 
 The local report was audited across Baseline, Refined, Overview, Detail, Vision, including all three Detail bookmarks. The model distinguishes an eligible-population rate from a share of national burden, a change between periods, a target variance in percentage points and a ratio between two rates.
@@ -303,6 +305,6 @@ The mapping covers every original measure. The three old column-heading labels r
 
 ## Reproduction and Desktop acceptance
 
-The saved [supporting DAX query](<../_03_reports/TerraGuard2030/TerraGuard2030.SemanticModel/DAXQueries/Query 1.dax>) and [Power BI verification queries](../_02_notebooks/_03_nb_explanation.ipynb#power-bi-desktop-verification) use the current measure names.
+The saved [supporting DAX query](<../_03_report/_05_page/_01_powerbi/TerraGuard2030/TerraGuard2030.SemanticModel/DAXQueries/Query 1.dax>) and [Power BI verification queries](../_03_report/_04_explanatory.ipynb#power-bi-desktop-verification) use the current measure names.
 
 Static checks compare DAX expressions after replacing references, verify PBIR bindings and preserve report presentation properties. Microsoft TOM deserialisation checks the model definition. Independent checks of the published Parquet reconcile Q1–Q5. Live DAX equivalence, report rendering and bookmark behaviour require Windows Power BI Desktop or an accessible semantic model endpoint.
