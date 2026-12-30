@@ -1,15 +1,20 @@
 # TerraGuard 2030 · Semantic model measure catalogue
 
-> The presentation model retains its integration source. The [local contract](BI_FIELD_DICTIONARY.md) documents the shared analytical fields. Windows Desktop acceptance remains pending.
+## Investment priorities
 
-The Power BI model supports the five-question analysis of retrospective Portuguese national wildfire records. It keeps its six tables, including the dedicated `_Measures` home table. Measures use descriptive British English names. Display folders group calculations by analytical purpose and separate formatting and technical measures.
+Open the [saved DAX checks](<../_03_report/_05_page/_01_powerbi/TerraGuard2030/TerraGuard2030.SemanticModel/DAXQueries/Query 1.dax>) after [local refresh](../README.md#power-bi-data-connection). Run each EVALUATE block separately. The table below lists expected results for the approved release. The executive page uses five display folders and the existing strategic indicator axis. Only the two-period slopegraph groups by period. The current cycle starts with UTC alerts in 2021.
 
-The local report was audited across Baseline, Refined, Overview, Detail, Vision, including all three Detail bookmarks. The model distinguishes an eligible-population rate from a share of national burden, a change between periods, a target variance in percentage points and a ratio between two rates.
+| Question | Measures and population | Expected values |
+| --- | --- | --- |
+| Q1 | Strategic Indicator Observed Change % against Fictional Investor Target % by indicator. Comparison uses the entire earlier period as denominator. | 69,834 → 40,610 events, 861,559.73 → 581,312.82 ha and 12.3373 → 14.3145 ha per fire. Changes −41.85%, −32.53% and +16.03% against −30%, −30% and 0%. |
+| Q2 | Large contribution and Smaller contribution divide category hectares by every recorded event in each five-year window. Large share of increase uses unrounded changes. Mean comparison labels the overall mean. | >100 ha contributes 10.9570 → 12.7528 ha per fire. ≤100 ha contributes 1.3802 → 1.5617. Large fires supply 90.82% of the increase. |
+| Q3 | Deliberate events and Deliberate median use the exact named cause group in Chapter 4. Deliberate share and Classification count retain missing and indeterminate causes in Large events. | 134 of 352, 38.07% and 395.60 ha. |
+| Q4 | Summer afternoon events, Summer afternoon share and Shift count use local alert months 7–9 and local hours 13–18 inclusive. | 176 of 352, 50%. |
+| Q5 | Large and Smaller eligible, affected and rate measures use the fixed seven-day parent fields. Rate comparison and Parent comparison describe incidence. Affected count and Window comparison use By 48 hours and By 72 hours on first links. | 37/330 and 714/37,297, or 11.21% and 1.91%. Of 37 affected large parents, 24 by 48 h and 30 by 72 h. |
 
-- **Periods.** The reference is 2016–2020 and the strategic cycle is 2021–2025. Investor targets are fictional. Proposed decisions for 2026–2030 use retrospective national records.
-- **Fire size.** Large fires exceed 100 reported hectares. Eligible reported area is nonblank and nonnegative. Reported zeroes remain valid.
-- **Environment.** The environmental concentration measure divides by all environmentally eligible large fires in scope across bands. The observed large-fire rate uses eligible recorded fires within the current cell.
-- **Reignitions.** The observed seven-day rate uses the eligible parent cohort. The cumulative timing share uses affected large parents with a first linked alert within seven days.
+The following sections preserve the presentation-era dependency record. Page names, navigation and usage decisions there refer to that version. The current report has one page. Previous helper tables remain hidden for compatibility with the earlier calculations.
+
+## Presentation model history
 
 ## Display folders
 
@@ -302,9 +307,3 @@ The mapping covers every original measure. The three old column-heading labels r
 | `_112_Q4EnvironmentalLargeFireCount` | `Environmentally Eligible Large Fire Count` | Renamed and reorganised | Required by a retained model expression or its dependency chain. |
 | `_113_Q4EnvironmentalLargeFireShare` | `Environmental Large Fire Share %` | Renamed and reorganised | Referenced by retained report fields or visual configuration. |
 | `_114_Q4EnvironmentalDistributionColour` | `Environmental Distribution Colour` | Renamed and reorganised | Required for the current report presentation. |
-
-## Reproduction and Desktop acceptance
-
-The saved [supporting DAX query](<../_03_report/_05_page/_01_powerbi/TerraGuard2030/TerraGuard2030.SemanticModel/DAXQueries/Query 1.dax>) and [Power BI verification queries](../_03_report/_04_explanatory.ipynb#power-bi-desktop-verification) use the current measure names.
-
-Static checks compare DAX expressions after replacing references, verify PBIR bindings and preserve report presentation properties. Microsoft TOM deserialisation checks the model definition. Independent checks of the published Parquet reconcile Q1–Q5. Live DAX equivalence, report rendering and bookmark behaviour require Windows Power BI Desktop or an accessible semantic model endpoint.

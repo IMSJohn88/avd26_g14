@@ -26,9 +26,9 @@ Use 2016–2020 as the reference, 2021–2025 as the cycle and 2026–2030 for p
 
 The three opportunities connect evidence before, at and after fires. Each calls for feasibility assessment. [Five answers and their evidence](_03_report/_04_explanatory.ipynb)
 
-## Stage A and local reproduction
+## Local reproduction
 
-The final report uses `terraguard_dev_report`. The group completed its presentation. Stage A prepares the report evidence. The exploratory and explanatory chapters retain their existing analytical work for review. Business, data, conclusions and appendices are provisional outlines. Final assembly in Word and PDF follows chapter approval.
+The final report uses `terraguard_dev_report`. Chapters 1–4 are approved. Chapter 5 has an editable executive page and a provisional preview. Windows refresh, DAX execution and visual acceptance are pending. Conclusions, final assembly and submission follow chapter approval.
 
 Open the repository in VS Code with the existing Dev Container. The Compose service installs the pinned [Python environment](requirements.txt). Obtain both original v3 CSVs from the release below and put them in `_01_data/_01_raw/`. Their names are `FOGOS.csv` and `FOGOS-metadata.csv`. Keep both local. Start a fresh kernel for each notebook, from the project root or its own folder.
 
@@ -40,11 +40,13 @@ The full release has 824,488 events from 1980 to 2025. The shared table has 69,8
 
 ## Power BI data connection
 
-Open the [editable project](_03_report/_05_page/_01_powerbi/TerraGuard2030/TerraGuard2030.pbip) with its report and semantic model folders together. The five-page presentation design and Import connection still use the integration branch’s published dataset. Preserve anonymous Web access for this existing connection. The existing Power Query parameter and remote relative path are documented in the [BI field dictionary](_05_documentation/BI_FIELD_DICTIONARY.md). Windows Desktop refresh and rendering require separate testing. The later BI phase will introduce a configurable local path to the processed file and the single executive page.
+Open the [Power BI project](_03_report/_05_page/_01_powerbi/TerraGuard2030/TerraGuard2030.pbip) with the adjacent Report and SemanticModel directories intact. In Windows Power BI Desktop, choose **Transform data → Edit parameters**. Set `pFiresPath` to the absolute local filename ending in `_01_data\_02_processed\fires.parquet`. The shipped example assumes a checkout at `C:\TerraGuard`. Apply changes, refresh the Import model and run the [acceptance query](<_03_report/_05_page/_01_powerbi/TerraGuard2030/TerraGuard2030.SemanticModel/DAXQueries/Query 1.dax>) in DAX Query View. Compare the results with [the executive definitions](_05_documentation/SEMANTIC_MODEL_MEASURE_CATALOGUE.md).
+
+Use **Fit to page** and check the national changes, slopegraph labels and follow-up windows. After acceptance, save a local PBIX with the imported data. Open a copy offline on a second Windows profile and inspect the page before refreshing. Only a refresh requires the local source file. Keep caches, local paths and the imported data private.
 
 ## Reading order and delivery
 
-The [business](_03_report/_01_business.md) and [data](_03_report/_02_data.md) outlines precede exploration and explanation. Chapter 5 reserves `_03_report/_05_page/_02_report/` for The Page. [Conclusions](_03_report/_06_conclusion.md) and [appendices](_03_report/_07_appendices.md) close the report. Keep research code in `_04_src/` and reserve `_06_deliverables/` for approved submission files.
+The [business](_03_report/_01_business.md) and [data](_03_report/_02_data.md) outlines precede exploration and explanation. Read [The Page](_03_report/_05_page/_02_report/README.md) for the executive decision. [Conclusions](_03_report/_06_conclusion.md) and [appendices](_03_report/_07_appendices.md) close the report. Keep research code in `_04_src/` and reserve `_06_deliverables/` for approved submission files.
 
 The shared table contains linkable event keys and exact times. Keep all generated data local. Exclude course assets, practice projects, other groups’ presentations, historical binaries and working caches from the package.
 

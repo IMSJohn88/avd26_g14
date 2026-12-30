@@ -12,7 +12,12 @@ SGIF keys identify fire records and can be joined to the original public databas
 
 ## Import context
 
-The preserved five-page model imports the integration branch’s 2000–2025 `_01_data/_03_bi/fact_fires.parquet`. Its connection is independent of the processed notebook output. The Power Query source uses `Web.Contents` with the repository-relative path, buffers the binary and passes it to `Parquet.Document`. See [refresh status](../README.md#power-bi-data-connection) and [Desktop checks](../_03_report/_04_explanatory.ipynb#power-bi-desktop-verification).
+The single-page Import model reads `Parquet.Document(File.Contents(pFiresPath))` from the local 2016–2025 file. It binds 68 existing source fields plus two cohort fields. The full processed register covers all 107 columns. See [local refresh](../README.md#power-bi-data-connection) and the [executive measures](SEMANTIC_MODEL_MEASURE_CATALOGUE.md).
+
+| Additional hidden field | Power BI type | Definition |
+| --- | --- | --- |
+| `eligible_parent_7d` | Boolean | Eligible non-reignition parent with an observed end and 168 complete hours of follow-up. |
+| `first_link_hours_7d` | Decimal number | Hours from reported end to the first valid directly linked reignition alert in (0, 168]. Blank for ineligible or unaffected parents. |
 
 ## Retained source fields
 
@@ -153,4 +158,4 @@ The numbered references below describe the presentation-era lineage. Resolve the
 | Q4 | `_06` counts large fires and `_75` gives median reported hectares. `_95` clears the district context for the national benchmark. `_97` shows zero in populated calendar or environmental cells with no large fires. `_98` uses `_07` and `_87` for the same valid FWI × hazard cell on both refined pages. Eligibility requires nonnegative daily FWI, structural hazard from 0 to 5 inclusive and nonnegative reported area. The Refined cells show percentages from `_98`. Q4 callouts and the notebook retain the counts. `_99` retains the combined format and `_100`–`_102` support the ordinal bubble axes and shared rate colours. Baseline retains the daily five-unit intervals and focused hazard comparison. |
 | Q5 | `_83` counts affected parents, `_84` counts the fixed seven-day eligible cohort, `_85` is the cumulative observed rate, and `_86` is the share among parents affected within seven days. The administrative cutoff is the latest UTC alert in the same fact release. The refined charts use `_86` and show the fixed affected cohort via `_103`. The two observed seven-day rates and their ratio use `_104`–`_106` and the headline text uses `_107`. `_108` and `_109` display the same affected-parent shares on either side of the 48-hour checkpoint. |
 
-The explanatory notebook documents design and reconciliation. The model’s saved supporting DAX query retains FWI and vegetation coverage, intervention and summer schedules, and the separate child-period linkage audit. [Desktop verification](../_03_report/_04_explanatory.ipynb#power-bi-desktop-verification) · [Saved supporting DAX query](<../_03_report/_05_page/_01_powerbi/TerraGuard2030/TerraGuard2030.SemanticModel/DAXQueries/Query 1.dax>)
+The [explanatory notebook](../_03_report/_04_explanatory.ipynb) gives the analytical evidence for the five comparisons. The saved model query tests the executive page.

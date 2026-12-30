@@ -1,5 +1,6 @@
 /// Disconnected illustrative June–August local-time schedule options. Each is 1,104 hours per summer.
 table _SummerSchedules
+	isHidden
 	lineageTag: 9d83faea-6c39-43af-8c6b-e27ac3deed35
 
 	column Schedule

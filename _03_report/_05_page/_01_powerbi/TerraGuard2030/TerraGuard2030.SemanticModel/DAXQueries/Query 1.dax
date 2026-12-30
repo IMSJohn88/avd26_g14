@@ -1,39 +1,39 @@
 EVALUATE
 SUMMARIZECOLUMNS(
     fact_fires[strategic_period],
-    TREATAS({ "2016–2020", "2021–2025" }, fact_fires[strategic_period]),
-    "FWI coverage", [Daily FWI Observation Coverage %], "FWI and NDVI coverage", [Daily FWI and NDVI Coverage %],
-    "FWI 30 or higher area share",
-        CALCULATE([Daily FWI Band Share of Burned Area %], TREATAS({ "30–<50", "≥50" }, fact_fires[fwi_band])),
-    "Eligible intervention events", [Recorded Fires with Eligible Intervention Time],
-    "Intervention coverage", [Eligible Intervention Time Coverage %],
-    "Median intervention minutes", [Median Eligible Intervention Time],
-    "Reignitions", [Recorded Reignition Count], "Share of all events", [Recorded Reignition Share of Fires %],
-    "Exact parent matches", [Child Alerts with Exact Parent Match], "Valid links", [Child Alerts with Valid Parent Link],
-    "Eligible timed alerts", [Timing-Eligible Reignition Alert Count], "Median post-end hours", [Median Hours from Parent End to Linked Alert],
-    "Within 24h", [Timing-Eligible Alerts Within 24 Hours], "Within 48h", [Timing-Eligible Alerts Within 48 Hours],
-    "Within 72h", [Timing-Eligible Alerts Within 72 Hours], "Share within 24h", [Timing-Eligible Alert Share Within 24 Hours %],
-    "Share within 48h", [Timing-Eligible Alert Share Within 48 Hours %], "Share within 72h", [Timing-Eligible Alert Share Within 72 Hours %],
-    "Fixed earliest alerts", [First Timing-Eligible Alert Count by Child Period], "Earliest within 48h", [First Timing-Eligible Alerts Within 48 Hours by Child Period],
-    "Earliest share within 48h", [First Timing-Eligible Alert Share Within 48 Hours by Child Period %]
+    "Events", [Recorded Fire Count], "Area", [Reported Burned Area], "Mean", [Mean Fire Size],
+    "Small", [Smaller contribution], "Large", [Large contribution]
 )
 ORDER BY fact_fires[strategic_period]
 
 EVALUATE
 SUMMARIZECOLUMNS(
-    fact_fires[strategic_period], _SummerSchedules[Schedule], _SummerSchedules[StartHour],
-    TREATAS({ "2016–2020", "2021–2025" }, fact_fires[strategic_period]),
-    TREATAS({ 0 }, fact_fires[alert_hour_local]),
-    "Alerts in shift", [Summer Alert Count Within Selected Shift],
-    "Large alerts in shift", [Large Summer Alert Count Within Selected Shift],
-    "Large alert alignment share", [Large Summer Alert Share Within Selected Shift %],
-    "Area alignment share", [Summer Burned Area Share Within Selected Shift %]
+    _StrategicIndicators[Indicator],
+    "Observed", [Strategic Indicator Observed Change %], "Plan", [Fictional Investor Target %]
 )
-ORDER BY fact_fires[strategic_period], _SummerSchedules[StartHour]
 
 EVALUATE
 ROW(
-    "No schedule leaves alert count blank", ISBLANK([Summer Alert Count Within Selected Shift]),
-    "No schedule leaves large-alert share blank", ISBLANK([Large Summer Alert Share Within Selected Shift %]),
-    "No schedule leaves area share blank", ISBLANK([Summer Burned Area Share Within Selected Shift %])
+    "Large share of increase", [Large share of increase],
+    "Large events", [Large events],
+    "Deliberate events", [Deliberate events],
+    "Deliberate share", [Deliberate share],
+    "Deliberate median", [Deliberate median],
+    "Summer afternoon events", [Summer afternoon events],
+    "Summer afternoon share", [Summer afternoon share],
+    "Large eligible", [Large eligible],
+    "Large affected", [Large affected],
+    "Large rate", [Large rate],
+    "Smaller eligible", [Smaller eligible],
+    "Smaller affected", [Smaller affected],
+    "Smaller rate", [Smaller rate],
+    "By 48 hours", [By 48 hours],
+    "By 72 hours", [By 72 hours],
+    "Classification count", [Classification count],
+    "Shift count", [Shift count],
+    "Affected count", [Affected count],
+    "Parent comparison", [Parent comparison],
+    "Window comparison", [Window comparison],
+    "Rate comparison", [Rate comparison],
+    "Mean comparison", [Mean comparison]
 )

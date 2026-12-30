@@ -19,7 +19,7 @@ annotation __PBI_TimeIntelligenceEnabled = 0
 
 annotation PBI_ProTooling = ["DevMode","DaxQueryView_Desktop"]
 
-annotation PBI_QueryOrder = ["pRepositoryURL","fact_fires"]
+annotation PBI_QueryOrder = ["pFiresPath","fact_fires"]
 
 ref table fact_fires
 ref table _Measures

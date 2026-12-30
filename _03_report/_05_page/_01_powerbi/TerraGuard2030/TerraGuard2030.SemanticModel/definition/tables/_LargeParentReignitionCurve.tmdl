@@ -1,5 +1,6 @@
 /// Observed first valid linked alert by parent period at seven fixed elapsed times.
 table _LargeParentReignitionCurve
+	isHidden
 	lineageTag: 32ddab4a-e64e-5a59-96a8-2f88a2dc4dbe
 
 	column 'Parent period'
