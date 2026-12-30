@@ -34,7 +34,7 @@ Open the repository in VS Code with the existing Dev Container. The Compose serv
 
 1. Run [Dataset](_02_notebooks/_01_nb_dataset.ipynb) from top to bottom. The notebook verifies both hashes, applies explicit types to the full release, checks quality, resolves parents and validates the staged file. It replaces `_01_data/_02_processed/fires.parquet` only after successful readback.
 2. Run [Exploration](_03_report/_03_exploratory.ipynb) to reproduce the discovery evidence. [Explanation](_03_report/_04_explanatory.ipynb) also runs independently once the dataset exists.
-3. Review the [Stage A implementation record](_05_documentation/STAGE_A_IMPLEMENTATION.md) and [field register](_05_documentation/PROCESSED_FIELDS.tsv) before using figures in the manuscript.
+3. Review the [field register](_05_documentation/PROCESSED_FIELDS.tsv) and the notebook validation summaries before using figures in the manuscript.
 
 The full release has 824,488 events from 1980 to 2025. The shared table has 69,834 reference and 40,610 cycle records. Only 2016–2025 enters analysis. UTC alert year sets the period. Lisbon local alert time supports staffing analysis. The 2026–2030 period is prospective.
 

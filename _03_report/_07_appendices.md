@@ -9,8 +9,8 @@ Download `FOGOS.csv` and `FOGOS-metadata.csv` from the [original version 3 relea
 | Source coverage, missingness and quality treatment | Dataset notebook, Section 03 |
 | Field purposes, types and null counts | [Processed field register](../_05_documentation/PROCESSED_FIELDS.tsv) |
 | Parent matching, time windows and metric definitions | Dataset notebook, Sections 05–08 |
-| Release checksums, lineage and analytical validation | [Stage A implementation record](../_05_documentation/STAGE_A_IMPLEMENTATION.md) |
+| Release checksums and population checks | Dataset notebook, Sections 01 and 08 |
 
-## B. Chapter 3 supporting evidence
+## B. Exploratory checks
 
-The [exploratory notebook](_03_exploratory.ipynb#supplement--reproduction-and-sensitivity-checks) ends with the period checks, recorded and estimated area comparison, original cause groups, local alert distributions, environmental denominators and follow-up checks. The [evidence register](../_05_documentation/STAGE_C_EVIDENCE.md) links each question to its proposed figure and lists the historical visual alternatives.
+The [exploratory supplement](_03_exploratory.ipynb) contains the annual sensitivity, coverage checks, cause detail, FWI bands, environmental matrix and parent follow-up audit.

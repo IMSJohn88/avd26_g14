@@ -1,6 +1,6 @@
 # TerraGuard 2030 · Semantic model measure catalogue
 
-> Stage A preserves the presentation model and its integration refresh. See the [implementation record](STAGE_A_IMPLEMENTATION.md) for the local data contract and outstanding Desktop tests.
+> The presentation model retains its integration source. The [local contract](BI_FIELD_DICTIONARY.md) documents the shared analytical fields. Windows Desktop acceptance remains pending.
 
 The Power BI model supports the five-question analysis of retrospective Portuguese national wildfire records. It keeps its six tables, including the dedicated `_Measures` home table. Measures use descriptive British English names. Display folders group calculations by analytical purpose and separate formatting and technical measures.
 
