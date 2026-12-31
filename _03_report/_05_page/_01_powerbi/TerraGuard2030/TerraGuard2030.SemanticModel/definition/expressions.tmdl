@@ -1,8 +1,0 @@
-expression pFiresPath = "C:\TerraGuard\_01_data\_02_processed\fires.parquet" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
-	lineageTag: 0b4553fc-675e-41be-8507-f62ee85f4ddd
-	queryGroup: Parameters
-
-	annotation PBI_NavigationStepName = Navigation
-
-	annotation PBI_ResultType = Text
-

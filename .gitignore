@@ -224,15 +224,6 @@ __marimo__/
 # University materials and local dataset layers
 /_00_references/
 /PBI_CLASS/
-/_01_data/**
-!/_01_data/_01_raw/
-/_01_data/_01_raw/*
-!/_01_data/_01_raw/.gitkeep
-
-# Keep data layers local and allow empty directory placeholders
-!/_01_data/_02_processed/
-/_01_data/_02_processed/*
-!/_01_data/_02_processed/.gitkeep
 
 # Power BI Desktop local state
 **/.pbi/cache.abf
@@ -242,7 +233,6 @@ __marimo__/
 /_05_analysis/
 
 # Temporary generation directories
-/_01_data/_02_processed/tmp*/
 /_03_report/kernel-ipc-*
 
 # Keep draft packages outside shared source
@@ -284,3 +274,11 @@ Thumbs.db
 
 # Local AI development instructions
 /AGENTS.md
+
+# Stage A · original release, local records and working recovery copies
+/AVD_Group14/AVD_Group14_Data/*
+!/AVD_Group14/AVD_Group14_Data/.gitkeep
+/AVD_Group14/AVD_Group14_Work/Previous/
+/AVD_Group14/AVD_Group14_Work/*.pdf
+/AVD_Group14/**/kernel-ipc-*
+/_01_documentation/**/*.zip
