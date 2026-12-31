@@ -4,9 +4,9 @@
   "position": {
     "x": 975,
     "y": 214,
-    "width": 880,
-    "height": 596,
     "z": 600,
+    "height": 596,
+    "width": 880,
     "tabOrder": 600
   },
   "visual": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "_Q2WaterfallSteps.Step",
-              "nativeQueryRef": "Step"
+              "nativeQueryRef": "Step",
+              "active": true
             }
           ]
         },

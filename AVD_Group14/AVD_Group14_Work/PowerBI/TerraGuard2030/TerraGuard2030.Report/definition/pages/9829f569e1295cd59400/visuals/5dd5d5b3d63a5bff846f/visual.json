@@ -4,9 +4,9 @@
   "position": {
     "x": 50,
     "y": 209,
-    "width": 1800,
-    "height": 706,
     "z": 400,
+    "height": 706,
+    "width": 1800,
     "tabOrder": 400
   },
   "visual": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "_StrategicIndicators.Indicator",
-              "nativeQueryRef": "Indicator"
+              "nativeQueryRef": "Indicator",
+              "active": true
             }
           ]
         },

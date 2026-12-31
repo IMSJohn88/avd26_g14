@@ -1305,42 +1305,52 @@ table _Measures
 	measure 'Cycle large fires' = CALCULATE([Large Fire Count], fact_fires[alert_year] >= 2021)
 		formatString: #,0
 		displayFolder: Chapter 4
+		lineageTag: ff11068a-7818-42ce-9bc6-334b4e7bae42
 
 	measure 'Cycle median ha' = CALCULATE([Median Large Fire Size], fact_fires[alert_year] >= 2021)
 		formatString: 0.00
 		displayFolder: Chapter 4
+		lineageTag: 247c5b7f-ffa7-4035-92a8-52849b6e08e7
 
 	measure 'Cycle environmental share' = CALCULATE([Environmental Large Fire Share %], fact_fires[alert_year] >= 2021)
 		formatString: 0.00%
 		displayFolder: Chapter 4
+		lineageTag: a2d1f924-30a5-4374-9d57-9bb0bad721d4
 
 	measure 'District coverage' = DIVIDE(CALCULATE([Cycle large fires], fact_fires[district] IN {"Vila Real","Viseu","Guarda"}), [Cycle large fires])
 		formatString: 0.00%
 		displayFolder: Chapter 4
+		lineageTag: 4cc9437b-fe83-4375-9454-2b58727f06b7
 
 	measure 'Shift coverage' = DIVIDE(CALCULATE([Cycle large fires], fact_fires[alert_month_local] IN {7,8,9}, fact_fires[alert_hour_local] IN {13,14,15,16,17,18}), [Cycle large fires])
 		formatString: 0.00%
 		displayFolder: Chapter 4
+		lineageTag: d1ec0287-9583-4a49-be2f-2a5a9779c0b0
 
 	measure 'Environment coverage' = DIVIDE(CALCULATE([Cycle large fires], fact_fires[daily_fwi] >= 30, fact_fires[structural_hazard] >= 2, fact_fires[structural_hazard] <= 5), [Cycle large fires])
 		formatString: 0.00%
 		displayFolder: Chapter 4
+		lineageTag: 7773f2ad-c2a2-4558-ba3a-a8351b3bd174
 
 	measure 'Intersection coverage' = DIVIDE(CALCULATE([Cycle large fires], fact_fires[district] IN {"Vila Real","Viseu","Guarda"}, fact_fires[alert_month_local] IN {7,8,9}, fact_fires[alert_hour_local] IN {13,14,15,16,17,18}, fact_fires[daily_fwi] >= 30, fact_fires[structural_hazard] >= 2, fact_fires[structural_hazard] <= 5), [Cycle large fires])
 		formatString: 0.00%
 		displayFolder: Chapter 4
+		lineageTag: e4316103-1f47-4a95-8842-73e4be9ba52b
 
 	measure 'Large parent proportion' = [Large rate]
 		formatString: 0.00%
 		displayFolder: Chapter 4
+		lineageTag: 20c4d361-ca80-4d91-8703-6099cb9f80bc
 
 	measure 'Smaller parent proportion' = [Smaller rate]
 		formatString: 0.00%
 		displayFolder: Chapter 4
+		lineageTag: 0433fba5-48c2-47bf-8259-cc9acbbfcb64
 
 	measure 'Cycle first alerts' = CALCULATE([Large Parents Affected by Checkpoint], _LargeParentReignitionCurve[Parent period] = "2021–2025")
 		formatString: #,0
 		displayFolder: Chapter 4
+		lineageTag: e5d94126-f733-4f76-a2f3-69d0d9f4d29f
 
 	column Placeholder
 		isHidden

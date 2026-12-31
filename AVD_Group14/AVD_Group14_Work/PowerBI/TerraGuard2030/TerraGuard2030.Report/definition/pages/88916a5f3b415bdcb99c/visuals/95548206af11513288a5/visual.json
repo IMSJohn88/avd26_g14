@@ -4,9 +4,9 @@
   "position": {
     "x": 820,
     "y": 224,
-    "width": 1050,
-    "height": 611,
     "z": 600,
+    "height": 611,
+    "width": 1050,
     "tabOrder": 600
   },
   "visual": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "_LargeParentReignitionCurve.Elapsed hours",
-              "nativeQueryRef": "Elapsed hours"
+              "nativeQueryRef": "Elapsed hours",
+              "active": true
             }
           ]
         },
