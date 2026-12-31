@@ -1,0 +1,73 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "7f9cc7c535db5f4cbb31",
+  "position": {
+    "x": 730,
+    "y": 174,
+    "width": 1150,
+    "height": 361,
+    "z": 600,
+    "tabOrder": 600
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_fires"
+                    }
+                  },
+                  "Property": "alert_month_name_local"
+                }
+              },
+              "queryRef": "fact_fires.alert_month_name_local",
+              "nativeQueryRef": "alert_month_name_local"
+            }
+          ]
+        },
+        "Columns": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_fires"
+                    }
+                  },
+                  "Property": "alert_hour_local"
+                }
+              },
+              "queryRef": "fact_fires.alert_hour_local",
+              "nativeQueryRef": "alert_hour_local"
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Cycle large fires"
+                }
+              },
+              "queryRef": "_Measures.Cycle large fires",
+              "nativeQueryRef": "Cycle large fires"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "09646e8cb7455e1aa7d5",
+  "position": {
+    "x": 730,
+    "y": 594,
+    "width": 1150,
+    "height": 246,
+    "z": 800,
+    "tabOrder": 800
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_fires"
+                    }
+                  },
+                  "Property": "fwi_band"
+                }
+              },
+              "queryRef": "fact_fires.fwi_band",
+              "nativeQueryRef": "fwi_band"
+            }
+          ]
+        },
+        "Columns": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_fires"
+                    }
+                  },
+                  "Property": "hazard_band"
+                }
+              },
+              "queryRef": "fact_fires.hazard_band",
+              "nativeQueryRef": "hazard_band"
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Cycle environmental share"
+                }
+              },
+              "queryRef": "_Measures.Cycle environmental share",
+              "nativeQueryRef": "Cycle environmental share"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "width": 1920,
+  "height": 1080,
+  "displayOption": "FitToPage",
+  "name": "88916a5f3b415bdcb99c",
+  "displayName": "Q5 · Post-fire follow-up",
+  "visibility": "HiddenInViewMode"
+}

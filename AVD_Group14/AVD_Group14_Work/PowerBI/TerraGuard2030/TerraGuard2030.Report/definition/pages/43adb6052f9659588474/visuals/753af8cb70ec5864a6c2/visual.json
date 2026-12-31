@@ -1,0 +1,79 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "753af8cb70ec5864a6c2",
+  "position": {
+    "x": 730,
+    "y": 899,
+    "width": 1150,
+    "height": 96,
+    "z": 1000,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "District coverage"
+                }
+              },
+              "queryRef": "_Measures.District coverage",
+              "nativeQueryRef": "District coverage"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Shift coverage"
+                }
+              },
+              "queryRef": "_Measures.Shift coverage",
+              "nativeQueryRef": "Shift coverage"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Environment coverage"
+                }
+              },
+              "queryRef": "_Measures.Environment coverage",
+              "nativeQueryRef": "Environment coverage"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Intersection coverage"
+                }
+              },
+              "queryRef": "_Measures.Intersection coverage",
+              "nativeQueryRef": "Intersection coverage"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

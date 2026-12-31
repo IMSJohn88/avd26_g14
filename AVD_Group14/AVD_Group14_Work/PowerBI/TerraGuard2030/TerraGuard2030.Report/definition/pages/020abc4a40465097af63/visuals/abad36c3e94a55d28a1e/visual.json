@@ -1,0 +1,55 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "abad36c3e94a55d28a1e",
+  "position": {
+    "x": 975,
+    "y": 214,
+    "width": 880,
+    "height": 596,
+    "z": 600,
+    "tabOrder": 600
+  },
+  "visual": {
+    "visualType": "waterfallChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Q2WaterfallSteps"
+                    }
+                  },
+                  "Property": "Step"
+                }
+              },
+              "queryRef": "_Q2WaterfallSteps.Step",
+              "nativeQueryRef": "Step"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Mean Size Waterfall Step Value"
+                }
+              },
+              "queryRef": "_Measures.Mean Size Waterfall Step Value",
+              "nativeQueryRef": "Mean Size Waterfall Step Value"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

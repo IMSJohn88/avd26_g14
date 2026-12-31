@@ -1,0 +1,65 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "c5814431aae65cb1baf7",
+  "position": {
+    "x": 30,
+    "y": 174,
+    "width": 680,
+    "height": 796,
+    "z": 400,
+    "tabOrder": 400
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_fires"
+                    }
+                  },
+                  "Property": "district"
+                }
+              },
+              "queryRef": "fact_fires.district",
+              "nativeQueryRef": "district"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Cycle large fires"
+                }
+              },
+              "queryRef": "_Measures.Cycle large fires",
+              "nativeQueryRef": "Cycle large fires"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Cycle median ha"
+                }
+              },
+              "queryRef": "_Measures.Cycle median ha",
+              "nativeQueryRef": "Cycle median ha"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "95548206af11513288a5",
+  "position": {
+    "x": 820,
+    "y": 224,
+    "width": 1050,
+    "height": 611,
+    "z": 600,
+    "tabOrder": 600
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_LargeParentReignitionCurve"
+                    }
+                  },
+                  "Property": "Elapsed hours"
+                }
+              },
+              "queryRef": "_LargeParentReignitionCurve.Elapsed hours",
+              "nativeQueryRef": "Elapsed hours"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Cycle first alerts"
+                }
+              },
+              "queryRef": "_Measures.Cycle first alerts",
+              "nativeQueryRef": "Cycle first alerts"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

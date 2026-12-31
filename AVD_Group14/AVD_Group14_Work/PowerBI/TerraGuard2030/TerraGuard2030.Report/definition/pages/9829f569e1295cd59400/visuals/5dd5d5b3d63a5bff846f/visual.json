@@ -1,0 +1,69 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "5dd5d5b3d63a5bff846f",
+  "position": {
+    "x": 50,
+    "y": 209,
+    "width": 1800,
+    "height": 706,
+    "z": 400,
+    "tabOrder": 400
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_StrategicIndicators"
+                    }
+                  },
+                  "Property": "Indicator"
+                }
+              },
+              "queryRef": "_StrategicIndicators.Indicator",
+              "nativeQueryRef": "Indicator"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Strategic Indicator Observed Change %"
+                }
+              },
+              "queryRef": "_Measures.Strategic Indicator Observed Change %",
+              "nativeQueryRef": "Strategic Indicator Observed Change %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Fictional Investor Target %"
+                }
+              },
+              "queryRef": "_Measures.Fictional Investor Target %",
+              "nativeQueryRef": "Fictional Investor Target %"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

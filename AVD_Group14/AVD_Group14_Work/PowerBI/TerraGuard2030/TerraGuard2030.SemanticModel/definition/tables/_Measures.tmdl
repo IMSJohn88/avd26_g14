@@ -1302,6 +1302,46 @@ table _Measures
 		displayFolder: 02 Mean contributions
 		lineageTag: 745720bf-27c7-47d3-b977-aece49ea9f10
 
+	measure 'Cycle large fires' = CALCULATE([Large Fire Count], fact_fires[alert_year] >= 2021)
+		formatString: #,0
+		displayFolder: Chapter 4
+
+	measure 'Cycle median ha' = CALCULATE([Median Large Fire Size], fact_fires[alert_year] >= 2021)
+		formatString: 0.00
+		displayFolder: Chapter 4
+
+	measure 'Cycle environmental share' = CALCULATE([Environmental Large Fire Share %], fact_fires[alert_year] >= 2021)
+		formatString: 0.00%
+		displayFolder: Chapter 4
+
+	measure 'District coverage' = DIVIDE(CALCULATE([Cycle large fires], fact_fires[district] IN {"Vila Real","Viseu","Guarda"}), [Cycle large fires])
+		formatString: 0.00%
+		displayFolder: Chapter 4
+
+	measure 'Shift coverage' = DIVIDE(CALCULATE([Cycle large fires], fact_fires[alert_month_local] IN {7,8,9}, fact_fires[alert_hour_local] IN {13,14,15,16,17,18}), [Cycle large fires])
+		formatString: 0.00%
+		displayFolder: Chapter 4
+
+	measure 'Environment coverage' = DIVIDE(CALCULATE([Cycle large fires], fact_fires[daily_fwi] >= 30, fact_fires[structural_hazard] >= 2, fact_fires[structural_hazard] <= 5), [Cycle large fires])
+		formatString: 0.00%
+		displayFolder: Chapter 4
+
+	measure 'Intersection coverage' = DIVIDE(CALCULATE([Cycle large fires], fact_fires[district] IN {"Vila Real","Viseu","Guarda"}, fact_fires[alert_month_local] IN {7,8,9}, fact_fires[alert_hour_local] IN {13,14,15,16,17,18}, fact_fires[daily_fwi] >= 30, fact_fires[structural_hazard] >= 2, fact_fires[structural_hazard] <= 5), [Cycle large fires])
+		formatString: 0.00%
+		displayFolder: Chapter 4
+
+	measure 'Large parent proportion' = [Large rate]
+		formatString: 0.00%
+		displayFolder: Chapter 4
+
+	measure 'Smaller parent proportion' = [Smaller rate]
+		formatString: 0.00%
+		displayFolder: Chapter 4
+
+	measure 'Cycle first alerts' = CALCULATE([Large Parents Affected by Checkpoint], _LargeParentReignitionCurve[Parent period] = "2021–2025")
+		formatString: #,0
+		displayFolder: Chapter 4
+
 	column Placeholder
 		isHidden
 		lineageTag: 63066990-c4d7-4785-be91-d7f374bca651

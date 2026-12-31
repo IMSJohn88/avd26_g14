@@ -1,0 +1,9 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "width": 1920,
+  "height": 1080,
+  "displayOption": "FitToPage",
+  "name": "9829f569e1295cd59400",
+  "displayName": "Q1 · Investor commitments",
+  "visibility": "HiddenInViewMode"
+}

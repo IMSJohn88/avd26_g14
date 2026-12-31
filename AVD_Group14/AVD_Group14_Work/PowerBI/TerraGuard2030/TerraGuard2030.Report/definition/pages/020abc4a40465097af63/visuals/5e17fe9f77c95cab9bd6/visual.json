@@ -1,0 +1,79 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "5e17fe9f77c95cab9bd6",
+  "position": {
+    "x": 40,
+    "y": 214,
+    "width": 905,
+    "height": 596,
+    "z": 400,
+    "tabOrder": 400
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_fires"
+                    }
+                  },
+                  "Property": "principal_size"
+                }
+              },
+              "queryRef": "fact_fires.principal_size",
+              "nativeQueryRef": "principal_size"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Size Contribution - Reference Period"
+                }
+              },
+              "queryRef": "_Measures.Size Contribution - Reference Period",
+              "nativeQueryRef": "Size Contribution - Reference Period"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Size Contribution - Strategic Cycle"
+                }
+              },
+              "queryRef": "_Measures.Size Contribution - Strategic Cycle",
+              "nativeQueryRef": "Size Contribution - Strategic Cycle"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Change in Size Category Mean Contribution"
+                }
+              },
+              "queryRef": "_Measures.Change in Size Category Mean Contribution",
+              "nativeQueryRef": "Change in Size Category Mean Contribution"
+            }
+          ]
+        }
+      }
+    }
+  }
+}
