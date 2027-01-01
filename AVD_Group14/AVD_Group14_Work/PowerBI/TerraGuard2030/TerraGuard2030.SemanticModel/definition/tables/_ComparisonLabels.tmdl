@@ -1,0 +1,48 @@
+/// Independent axis labels for the two fixed Chapter 4 comparisons. No fact relationships.
+table _ComparisonLabels
+	isHidden
+	lineageTag: b046b16e-daa8-50d5-b4be-17b0100925c6
+
+	column Coverage
+		dataType: string
+		lineageTag: c677a06a-1d9f-56b1-9d82-6f97069474e5
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Coverage]
+		sortByColumn: CoverageOrder
+
+	column CoverageOrder
+		dataType: int64
+		lineageTag: bb2dc502-52ff-51c5-8ff1-4fb081068413
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [CoverageOrder]
+
+	column Cohort
+		dataType: string
+		lineageTag: 3f161058-d0fa-5b02-a4a3-1bc0693272d2
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Cohort]
+		sortByColumn: CohortOrder
+
+	column CohortOrder
+		dataType: int64
+		lineageTag: 19c6d575-8151-5af6-aeed-1849d2fdfdae
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [CohortOrder]
+
+	partition _ComparisonLabels = calculated
+		mode: import
+		source =
+				DATATABLE(
+				    "Coverage", STRING, "CoverageOrder", INTEGER, "Cohort", STRING, "CohortOrder", INTEGER,
+				    {
+				        { "Selected districts", 1, "Large parents (>100 ha)", 1 },
+				        { "Local shift", 2, "Smaller parents (≤100 ha)", 2 },
+				        { "Environmental conditions", 3, BLANK(), 0 },
+				        { "All three", 4, BLANK(), 0 }
+				    }
+				)
+

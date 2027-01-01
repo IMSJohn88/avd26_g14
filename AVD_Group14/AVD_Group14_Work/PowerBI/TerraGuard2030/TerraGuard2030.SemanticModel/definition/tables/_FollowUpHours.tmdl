@@ -1,0 +1,45 @@
+/// Disconnected event times for the two Chapter 4 timing views.
+table _FollowUpHours
+	isHidden
+	lineageTag: 75d1b22b-18ae-5ab0-83da-4a2a70d76715
+
+	column Hours
+		dataType: double
+		lineageTag: 79313e7c-c105-5a6a-ad01-d1ba468f6eb2
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Hours]
+
+	column Parents
+		dataType: int64
+		lineageTag: 09e55d65-149b-527e-b929-724f2d47d626
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Parents]
+
+	column Position
+		dataType: int64
+		lineageTag: 8ad4d976-0946-5686-a616-bea0b1ec0f78
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Position]
+
+	partition _FollowUpHours = calculated
+		mode: import
+		source =
+				VAR Events =
+				    SELECTCOLUMNS(
+				        FILTER(fact_fires, fact_fires[alert_year] >= 2021 && fact_fires[eligible_parent_7d]
+				            && fact_fires[is_large] && NOT ISBLANK(fact_fires[first_link_hours_7d])),
+				        "Hours", fact_fires[first_link_hours_7d]
+				    )
+				VAR AxisHours = DISTINCT(UNION(Events, ROW("Hours", 0.0), ROW("Hours", 168.0)))
+				RETURN
+				    GENERATE(
+				        AxisHours,
+				        VAR H = [Hours]
+				        VAR N = COALESCE(COUNTROWS(FILTER(Events, [Hours] <= H)), 0)
+				        VAR IsEvent = COUNTROWS(FILTER(Events, [Hours] = H)) > 0
+				        RETURN ROW("Parents", N, "Position", IF(IsEvent, N + IF(H > 48, 1, 0) + IF(H > 72, 1, 0)))
+				    )
+

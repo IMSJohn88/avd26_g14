@@ -27,6 +27,8 @@ ref table _StrategicIndicators
 ref table _SummerSchedules
 ref table _LargeParentReignitionCurve
 ref table _Q2WaterfallSteps
+ref table _FollowUpHours
+ref table _ComparisonLabels
 
 ref cultureInfo en-US
 

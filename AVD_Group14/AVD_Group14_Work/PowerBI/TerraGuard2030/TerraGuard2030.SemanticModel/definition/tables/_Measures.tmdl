@@ -1352,6 +1352,107 @@ table _Measures
 		displayFolder: Chapter 4
 		lineageTag: e5d94126-f733-4f76-a2f3-69d0d9f4d29f
 
+	measure 'Chapter mean' = [Mean Fire Size]
+		formatString: 0.0000
+		displayFolder: Chapter 4\Visual helpers
+		lineageTag: 66eb2f44-0098-5700-99eb-57df9d0fed06
+
+	measure 'Chapter hour colour' =
+			VAR N = [Large Fire Count in Area-Eligible Cells]
+			VAR Focus = SELECTEDVALUE(fact_fires[alert_month_local]) IN {7,8,9} && SELECTEDVALUE(fact_fires[alert_hour_local]) IN {13,14,15,16,17,18}
+			RETURN SWITCH(TRUE(), ISBLANK(N), "#FFFFFF", Focus, SWITCH(TRUE(), N >= 17, "#18543A", N >= 10, "#2E8B57", N >= 5, "#80C79B", N > 0, "#B8E1C7", "#E0F2E6"),
+			    SWITCH(TRUE(), N >= 10, "#50665F", N >= 5, "#98ACA4", N > 0, "#DCE5E1", "#F8F9F8"))
+		displayFolder: Chapter 4\Visual helpers
+		lineageTag: 08a76a93-0741-5129-91d4-6287797b0d42
+
+	measure 'Chapter conditions colour' =
+			VAR Focus = SELECTEDVALUE(fact_fires[q4_fwi_band]) IN {"30–<50","≥50"} && SELECTEDVALUE(fact_fires[hazard_band]) IN {"2–<3","3–<4","4–5"}
+			VAR Share = [Environmental Large Fire Share %]
+			RETURN IF(Focus, [Environmental Distribution Colour], SWITCH(TRUE(), Share >= 0.07, "#556560", Share >= 0.03, "#BBC7C2", Share > 0, "#E4EAE7", "#F6F7F6"))
+		displayFolder: Chapter 4\Visual helpers
+		lineageTag: fa25d5ed-989a-5b32-82c6-c86688c7900e
+
+	measure 'Chapter cumulative share' = DIVIDE(MAX(_FollowUpHours[Parents]), [Large affected])
+		formatString: 0.00%
+		displayFolder: Chapter 4\Visual helpers
+		lineageTag: f237355d-2888-548b-81ab-5cfc97674d13
+
+	measure 'Chapter dot position' = SELECTEDVALUE(_FollowUpHours[Position])
+		formatString: 0
+		displayFolder: Chapter 4\Visual helpers
+		lineageTag: 4ca2b495-79d1-5818-a0e6-701e7ba7bc86
+
+	measure 'Chapter dot row' = IF(NOT ISBLANK([Chapter dot position]), 1)
+		formatString: 0
+		displayFolder: Chapter 4\Visual helpers
+		lineageTag: 16ba7303-4a2e-558e-bcb2-b4d1652e5cf3
+
+	measure 'Chapter dot colour' = SWITCH(TRUE(), SELECTEDVALUE(_FollowUpHours[Hours]) <= 48, "#2E8B57", SELECTEDVALUE(_FollowUpHours[Hours]) <= 72, "#87958E", "#2B2B2B")
+		displayFolder: Chapter 4\Visual helpers
+		lineageTag: 0143dc06-5c03-5ebf-a4ec-a6fe3b299e54
+
+	measure 'Waterfall offset' =
+			VAR StepNumber = SELECTEDVALUE(_Q2WaterfallSteps[StepOrder])
+			VAR OpeningMean = [Mean Fire Size - Reference Period]
+			VAR SmallerChange =
+			    CALCULATE(
+			        [Mean Size Waterfall Step Value],
+			        REMOVEFILTERS(_Q2WaterfallSteps),
+			        _Q2WaterfallSteps[StepOrder] = 2
+			    )
+			RETURN SWITCH(StepNumber, 2, OpeningMean, 3, OpeningMean + SmallerChange)
+		formatString: ;;;
+		isHidden
+		displayFolder: Chapter 4\Visual helpers
+		lineageTag: 5d48c91f-63ad-5cf1-bddd-a5818522dfaf
+
+	measure 'Waterfall means' =
+			SWITCH(
+			    SELECTEDVALUE(_Q2WaterfallSteps[StepOrder]),
+			    1, [Mean Size Waterfall Step Value],
+			    4, [Mean Fire Size - Strategic Cycle]
+			)
+		formatString: 0.0000
+		isHidden
+		displayFolder: Chapter 4\Visual helpers
+		lineageTag: cb3c7e82-af20-597b-8be9-5ec3dec93ac5
+
+	measure 'Waterfall smaller change' = IF(SELECTEDVALUE(_Q2WaterfallSteps[StepOrder]) = 2, [Mean Size Waterfall Step Value])
+		formatString: +0.0000;-0.0000;0.0000
+		isHidden
+		displayFolder: Chapter 4\Visual helpers
+		lineageTag: 37cd0969-dd10-534f-9bb8-9d506e2fc49d
+
+	measure 'Waterfall large change' = IF(SELECTEDVALUE(_Q2WaterfallSteps[StepOrder]) = 3, [Mean Size Waterfall Step Value])
+		formatString: +0.0000;-0.0000;0.0000
+		isHidden
+		displayFolder: Chapter 4\Visual helpers
+		lineageTag: 10132b29-bf27-5765-8cef-55baf099ab7b
+
+	measure 'Coverage by criterion' =
+			SWITCH(
+			    SELECTEDVALUE(_ComparisonLabels[Coverage]),
+			    "Selected districts", [District coverage],
+			    "Local shift", [Shift coverage],
+			    "Environmental conditions", [Environment coverage],
+			    "All three", [Intersection coverage]
+			)
+		formatString: 0.00%
+		isHidden
+		displayFolder: Chapter 4\Visual helpers
+		lineageTag: 3408e6d9-cce4-5703-9279-dde62daa001d
+
+	measure 'Proportion by parent group' =
+			SWITCH(
+			    SELECTEDVALUE(_ComparisonLabels[Cohort]),
+			    "Large parents (>100 ha)", [Large parent proportion],
+			    "Smaller parents (≤100 ha)", [Smaller parent proportion]
+			)
+		formatString: 0.00%
+		isHidden
+		displayFolder: Chapter 4\Visual helpers
+		lineageTag: 88fc011d-b559-5940-a2a0-cd6229f42632
+
 	column Placeholder
 		isHidden
 		lineageTag: 63066990-c4d7-4785-be91-d7f374bca651
