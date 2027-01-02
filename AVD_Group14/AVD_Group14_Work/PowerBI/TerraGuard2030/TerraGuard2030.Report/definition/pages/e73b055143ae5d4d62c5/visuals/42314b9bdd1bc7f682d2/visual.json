@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "42314b9bdd1bc7f682d2",
   "position": {
-    "x": 660,
-    "y": 683,
-    "width": 580,
-    "height": 40,
+    "x": 1360,
+    "y": 450,
+    "width": 516,
+    "height": 42,
     "z": 27000,
     "tabOrder": 27000
   },
@@ -19,15 +19,16 @@
               {
                 "textRuns": [
                   {
-                    "value": "DURING",
+                    "value": "Group ha ÷ all fires in each period",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "16pt",
-                      "color": "#2E8B57",
-                      "fontWeight": "bold"
+                      "fontSize": "14pt",
+                      "color": "#52605A",
+                      "fontWeight": "normal"
                     }
                   }
-                ]
+                ],
+                "horizontalTextAlignment": "right"
               }
             ]
           }
@@ -42,6 +43,24 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             }

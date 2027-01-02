@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "73d8e3a41ad67b7e1ea9",
   "position": {
-    "x": 50,
-    "y": 635,
-    "width": 965,
-    "height": 42,
-    "z": 23000,
-    "tabOrder": 23000
+    "x": 990,
+    "y": 304,
+    "width": 297,
+    "height": 38,
+    "z": 22000,
+    "tabOrder": 22000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,15 +19,16 @@
               {
                 "textRuns": [
                   {
-                    "value": "PILOT PRIORITIES     /     2026–2030",
+                    "value": "Overall mean",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "16pt",
-                      "color": "#2E8B57",
+                      "fontSize": "15pt",
+                      "color": "#2B2B2B",
                       "fontWeight": "bold"
                     }
                   }
-                ]
+                ],
+                "horizontalTextAlignment": "left"
               }
             ]
           }
@@ -42,6 +43,24 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             }

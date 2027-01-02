@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "7c3942e30e71246a64f6",
   "position": {
-    "x": 48,
-    "y": 70,
-    "width": 1810,
-    "height": 84,
-    "z": 2000,
-    "tabOrder": 2000
+    "x": 42,
+    "y": 49,
+    "width": 1836,
+    "height": 67,
+    "z": 3000,
+    "tabOrder": 3000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,15 +19,16 @@
               {
                 "textRuns": [
                   {
-                    "value": "Fewer fires, yet more hectares burned per fire",
+                    "value": "Fewer fires are not enough.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "38pt",
+                      "fontSize": "36pt",
                       "color": "#2B2B2B",
                       "fontWeight": "bold"
                     }
                   }
-                ]
+                ],
+                "horizontalTextAlignment": "left"
               }
             ]
           }
@@ -42,6 +43,24 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             }

@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "ec71c72c6295822e9770",
   "position": {
-    "x": 50,
-    "y": 903,
-    "width": 583,
-    "height": 45,
-    "z": 33000,
-    "tabOrder": 33000
+    "x": 44,
+    "y": 512,
+    "width": 592,
+    "height": 46,
+    "z": 31000,
+    "tabOrder": 31000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,15 +19,16 @@
               {
                 "textRuns": [
                   {
-                    "value": "were classed as deliberate. Median area",
+                    "value": "BEFORE",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "16pt",
-                      "color": "#2B2B2B",
-                      "fontWeight": "normal"
+                      "fontSize": "23pt",
+                      "color": "#2E8B57",
+                      "fontWeight": "bold"
                     }
                   }
-                ]
+                ],
+                "horizontalTextAlignment": "left"
               }
             ]
           }
@@ -42,6 +43,24 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             }

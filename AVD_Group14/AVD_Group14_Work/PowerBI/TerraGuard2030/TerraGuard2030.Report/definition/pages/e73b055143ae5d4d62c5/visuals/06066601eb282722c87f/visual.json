@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "06066601eb282722c87f",
   "position": {
-    "x": 1115,
-    "y": 635,
-    "width": 760,
-    "height": 42,
-    "z": 24000,
-    "tabOrder": 24000
+    "x": 990,
+    "y": 348,
+    "width": 297,
+    "height": 38,
+    "z": 23000,
+    "tabOrder": 23000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,15 +19,16 @@
               {
                 "textRuns": [
                   {
-                    "value": "2021–2025    /    National wildfire records",
+                    "value": "Fires >100 ha",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "16pt",
-                      "color": "#586560",
-                      "fontWeight": "normal"
+                      "fontSize": "15pt",
+                      "color": "#2E8B57",
+                      "fontWeight": "bold"
                     }
                   }
-                ]
+                ],
+                "horizontalTextAlignment": "left"
               }
             ]
           }
@@ -42,6 +43,24 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             }

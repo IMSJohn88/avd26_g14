@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "1767ba60c2785cb9a4e8",
   "position": {
-    "x": 1260,
-    "y": 724,
-    "width": 599,
-    "height": 52,
+    "x": 1270,
+    "y": 523,
+    "width": 2,
+    "height": 488,
     "z": 30000,
     "tabOrder": 30000
   },
@@ -19,15 +19,16 @@
               {
                 "textRuns": [
                   {
-                    "value": "Compare 48 h and 72 h patrols",
+                    "value": "",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "22pt",
-                      "color": "#2B2B2B",
-                      "fontWeight": "bold"
+                      "fontSize": "1pt",
+                      "color": "#D7E1DB",
+                      "fontWeight": "normal"
                     }
                   }
-                ]
+                ],
+                "horizontalTextAlignment": "left"
               }
             ]
           }
@@ -41,7 +42,25 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#D7E1DB'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             }

@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "25e89a7689e865a59ccf",
   "position": {
-    "x": 1320,
-    "y": 1024,
-    "width": 560,
-    "height": 46,
-    "z": 44000,
-    "tabOrder": 44000
+    "x": 44,
+    "y": 949,
+    "width": 592,
+    "height": 76,
+    "z": 36000,
+    "tabOrder": 36000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,15 +19,16 @@
               {
                 "textRuns": [
                   {
-                    "value": "Source: PRFD v3   /   ICNF · SGIF",
+                    "value": "Investigate targeted preventive surveillance.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "15pt",
-                      "color": "#586560",
-                      "fontWeight": "normal"
+                      "fontSize": "17pt",
+                      "color": "#246B46",
+                      "fontWeight": "bold"
                     }
                   }
-                ]
+                ],
+                "horizontalTextAlignment": "left"
               }
             ]
           }
@@ -42,6 +43,24 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             }

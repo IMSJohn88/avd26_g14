@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "93a3714230e930d4cfc9",
   "position": {
-    "x": 1260,
-    "y": 683,
-    "width": 580,
-    "height": 40,
+    "x": 650,
+    "y": 523,
+    "width": 2,
+    "height": 488,
     "z": 29000,
     "tabOrder": 29000
   },
@@ -19,15 +19,16 @@
               {
                 "textRuns": [
                   {
-                    "value": "AFTER    /    7-DAY LINKED REIGNITIONS",
+                    "value": "",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "15pt",
-                      "color": "#2E8B57",
-                      "fontWeight": "bold"
+                      "fontSize": "1pt",
+                      "color": "#D7E1DB",
+                      "fontWeight": "normal"
                     }
                   }
-                ]
+                ],
+                "horizontalTextAlignment": "left"
               }
             ]
           }
@@ -41,7 +42,25 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#D7E1DB'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             }

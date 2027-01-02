@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "03ec5f7601c8d3740e30",
   "position": {
-    "x": 986,
-    "y": 344,
-    "width": 202,
-    "height": 48,
+    "x": 990,
+    "y": 185,
+    "width": 887,
+    "height": 45,
     "z": 19000,
     "tabOrder": 19000
   },
@@ -19,15 +19,16 @@
               {
                 "textRuns": [
                   {
-                    "value": ">100 ha",
+                    "value": "Large fires account for most of the rise",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "18pt",
-                      "color": "#2E8B57",
+                      "fontSize": "22pt",
+                      "color": "#2B2B2B",
                       "fontWeight": "bold"
                     }
                   }
-                ]
+                ],
+                "horizontalTextAlignment": "left"
               }
             ]
           }
@@ -42,6 +43,24 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             }

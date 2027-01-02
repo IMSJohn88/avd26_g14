@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "e6ab0994562cf4cd4c95",
   "position": {
-    "x": 830,
-    "y": 305,
-    "width": 115,
-    "height": 48,
+    "x": 44,
+    "y": 235,
+    "width": 880,
+    "height": 38,
     "z": 7000,
     "tabOrder": 7000
   },
@@ -19,15 +19,16 @@
               {
                 "textRuns": [
                   {
-                    "value": "−30%",
+                    "value": "National change   /   Dark marks show fictional investor targets.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "17pt",
-                      "color": "#2B2B2B",
-                      "fontWeight": "bold"
+                      "fontSize": "15pt",
+                      "color": "#52605A",
+                      "fontWeight": "normal"
                     }
                   }
-                ]
+                ],
+                "horizontalTextAlignment": "left"
               }
             ]
           }
@@ -42,6 +43,24 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             }

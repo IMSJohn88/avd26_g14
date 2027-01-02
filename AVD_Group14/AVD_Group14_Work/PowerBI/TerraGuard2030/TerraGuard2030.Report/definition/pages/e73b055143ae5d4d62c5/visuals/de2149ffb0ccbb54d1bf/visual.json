@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "de2149ffb0ccbb54d1bf",
   "position": {
-    "x": 660,
-    "y": 948,
-    "width": 578,
-    "height": 53,
-    "z": 38000,
-    "tabOrder": 38000
+    "x": 44,
+    "y": 603,
+    "width": 592,
+    "height": 34,
+    "z": 33000,
+    "tabOrder": 33000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,15 +19,16 @@
               {
                 "textRuns": [
                   {
-                    "value": "13:00–18:59 Lisbon time",
+                    "value": "Potential new capability",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "19pt",
-                      "color": "#2B2B2B",
-                      "fontWeight": "bold"
+                      "fontSize": "14pt",
+                      "color": "#52605A",
+                      "fontWeight": "normal"
                     }
                   }
-                ]
+                ],
+                "horizontalTextAlignment": "left"
               }
             ]
           }
@@ -42,6 +43,24 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             }

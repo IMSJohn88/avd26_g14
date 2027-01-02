@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "2c1068a698b64f50211d",
   "position": {
-    "x": 805,
-    "y": 22,
-    "width": 1070,
-    "height": 40,
-    "z": 1000,
-    "tabOrder": 1000
+    "x": 520,
+    "y": 12,
+    "width": 1356,
+    "height": 36,
+    "z": 2000,
+    "tabOrder": 2000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,15 +19,16 @@
               {
                 "textRuns": [
                   {
-                    "value": "MAINLAND PORTUGAL     /     2021–2025  vs  2016–2020     /     LARGE FIRES  >100 ha",
+                    "value": "Mainland Portugal     /     2021–2025 versus 2016–2020     /     Large fires exceed 100 reported ha",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "15pt",
-                      "color": "#586560",
-                      "fontWeight": "bold"
+                      "color": "#52605A",
+                      "fontWeight": "normal"
                     }
                   }
-                ]
+                ],
+                "horizontalTextAlignment": "right"
               }
             ]
           }
@@ -42,6 +43,24 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             }

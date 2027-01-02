@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "789f35bd4b1f2e14ff70",
   "position": {
-    "x": 1176,
-    "y": 235,
-    "width": 688,
-    "height": 46,
+    "x": 44,
+    "y": 448,
+    "width": 878,
+    "height": 43,
     "z": 17000,
     "tabOrder": 17000
   },
@@ -19,15 +19,16 @@
               {
                 "textRuns": [
                   {
-                    "value": "of the rise in mean size came from fires >100 ha.",
+                    "value": "Mean size missed the zero-growth target.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "17pt",
-                      "color": "#2B2B2B",
-                      "fontWeight": "normal"
+                      "color": "#246B46",
+                      "fontWeight": "bold"
                     }
                   }
-                ]
+                ],
+                "horizontalTextAlignment": "left"
               }
             ]
           }
@@ -42,6 +43,24 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             }

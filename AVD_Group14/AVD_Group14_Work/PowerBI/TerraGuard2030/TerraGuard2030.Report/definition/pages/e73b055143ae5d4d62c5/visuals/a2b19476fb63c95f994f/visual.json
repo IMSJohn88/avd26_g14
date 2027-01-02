@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "a2b19476fb63c95f994f",
   "position": {
-    "x": 50,
-    "y": 564,
-    "width": 875,
-    "height": 48,
+    "x": 44,
+    "y": 391,
+    "width": 255,
+    "height": 42,
     "z": 14000,
     "tabOrder": 14000
   },
@@ -19,15 +19,16 @@
               {
                 "textRuns": [
                   {
-                    "value": "Mean size missed the zero-growth target.",
+                    "value": "Mean fire size",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "17pt",
-                      "color": "#2E8B57",
+                      "fontSize": "16pt",
+                      "color": "#246B46",
                       "fontWeight": "bold"
                     }
                   }
-                ]
+                ],
+                "horizontalTextAlignment": "left"
               }
             ]
           }
@@ -42,6 +43,24 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             }

@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "a763d8d88a23e18e73cb",
   "position": {
-    "x": 665,
-    "y": 778,
-    "width": 560,
-    "height": 74,
-    "z": 35000,
-    "tabOrder": 35000
+    "x": 664,
+    "y": 643,
+    "width": 127,
+    "height": 66,
+    "z": 40000,
+    "tabOrder": 40000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "_Measures.Summer afternoon share",
-              "nativeQueryRef": "Summer afternoon share"
+              "nativeQueryRef": "Summer afternoon share",
+              "format": "0%"
             }
           ]
         }
@@ -47,7 +48,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "37D"
+                  "Value": "31D"
                 }
               }
             },
@@ -80,6 +81,13 @@
               "expr": {
                 "Literal": {
                   "Value": "1D"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "0L"
                 }
               }
             }
@@ -396,6 +404,32 @@
               "expr": {
                 "Literal": {
                   "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

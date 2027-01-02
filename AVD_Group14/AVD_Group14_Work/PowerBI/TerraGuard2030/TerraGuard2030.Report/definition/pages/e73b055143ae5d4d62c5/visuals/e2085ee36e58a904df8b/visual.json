@@ -3,11 +3,11 @@
   "name": "e2085ee36e58a904df8b",
   "position": {
     "x": 990,
-    "y": 229,
-    "width": 183,
-    "height": 58,
-    "z": 16000,
-    "tabOrder": 16000
+    "y": 233,
+    "width": 163,
+    "height": 60,
+    "z": 20000,
+    "tabOrder": 20000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "_Measures.Large share of increase",
-              "nativeQueryRef": "Large share of increase"
+              "nativeQueryRef": "Large share of increase",
+              "format": "0.00%"
             }
           ]
         }
@@ -47,7 +48,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "28D"
+                  "Value": "27D"
                 }
               }
             },
@@ -80,6 +81,13 @@
               "expr": {
                 "Literal": {
                   "Value": "1D"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "2L"
                 }
               }
             }
@@ -396,6 +404,32 @@
               "expr": {
                 "Literal": {
                   "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
